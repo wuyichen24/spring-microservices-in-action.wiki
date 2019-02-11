@@ -1,6 +1,8 @@
 ## Description
 Build an API endpoint which could return configuration parameters based on different services and different environments.
 
+## Technique
+* Spring Cloud Configuration server.
 
 ## There are 2 way to load your configuration:
 * The configuration service loads from your local file system.
