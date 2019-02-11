@@ -7,3 +7,10 @@ Build an API endpoint which could return configuration parameters based on diffe
    * Search Location is defined by an absolute path.
    * Search Location is defined by a relative path with classpath.
 * The configuration service loads from a git repository.
+
+## Verify API endpoint
+| Behavior | URL |
+|---|---|
+| Read licensing service default config | http://localhost:8888/licensingservice/default |
+| Read licensing service dev config | http://localhost:8888/licensingservice/dev |
+| Read licensing service prod config | http://localhost:8888/licensingservice/prod |
