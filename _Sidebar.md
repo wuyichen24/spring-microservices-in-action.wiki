@@ -1,5 +1,5 @@
 - [Overview](https://github.com/wuyichen24/spring-microservices-in-action/wiki)
-- [Components](https://github.com/wuyichen24/spring-microservices-in-action/Components)
+- [Components](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components)
    - [Servers]()
       - [Config](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Config-Server)
       - [Eureka](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Eureka-Server)
