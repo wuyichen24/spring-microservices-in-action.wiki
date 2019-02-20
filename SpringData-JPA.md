@@ -6,6 +6,7 @@ This topic has been separated into several parts:
 * [DAO (Data Access Object)](https://github.com/wuyichen24/spring-microservices-in-action/wiki/SpringData-JPA#dao-data-access-object)
 * [Application Starter](https://github.com/wuyichen24/spring-microservices-in-action/wiki/SpringData-JPA#application-starter)
 * [How to Use](https://github.com/wuyichen24/spring-microservices-in-action/wiki/SpringData-JPA#how-to-use)
+* [References](https://github.com/wuyichen24/spring-microservices-in-action/wiki/SpringData-JPA#references)
 
 ## Create Schema
 There are 2 ways to create a table in database which will map to a data entity class in Java:
@@ -101,3 +102,9 @@ public class LicenseService {
     /* omit other functions */
 }
 ```
+
+## References
+* [Using MySQL in Spring Boot via Spring Data JPA And Hibernate](http://blog.netgloo.com/2014/10/27/using-mysql-in-spring-boot-via-spring-data-jpa-and-hibernate/)
+* [What are the uses of @EntityScan and @EnableJpaRepositories annotations?](https://springbootdev.com/2017/11/13/what-are-the-uses-of-entityscan-and-enablejparepositories-annotations/)
+* [Spring - CrudRepository is not created](https://stackoverflow.com/questions/48579678/spring-crudrepository-is-not-created)
+* [Supported keywords inside method names](https://docs.spring.io/spring-data/data-jpa/docs/current/reference/html/#jpa.query-methods)
