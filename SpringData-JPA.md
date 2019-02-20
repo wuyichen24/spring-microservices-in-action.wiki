@@ -1,6 +1,6 @@
 Spring has a SpringData JPA module which could provide additional convenience comparing the classic combination of JPA and Hibernate.
 
-### Data Entity
+### Data Entity (Java POJO)
 First you need to define a data entity class (Java POJO) which will map to a database table.
 ```java
 @Entity
