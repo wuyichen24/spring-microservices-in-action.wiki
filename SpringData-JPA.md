@@ -43,7 +43,7 @@ public class License{
 ```
 
 ## DAO (Data Access Object)
-To define a DAO, you just need to define an interface, the magic is you don't have to implements the methods defined in this DAO interface.
+To define a DAO, you just need to define an interface. _**The magic is you don't have to implements the methods defined in this DAO interface**_.
 
 * By extending the `CrudRepository` interface, your DAO will contain basic CRUD operations (save, findOne, findAll, delete, deleteAll, exists and count) automatically. You don't have to implement those functions and you can use those functions directly.
 * For customized queries, you just need to define functions in this DAO interface based on the naming convention. You don't have to implements those functions and SpringData JPA will automatically implements those functions and generate SQL query.
