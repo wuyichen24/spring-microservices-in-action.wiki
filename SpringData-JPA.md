@@ -73,5 +73,24 @@ public class Application {
         SpringApplication.run(Application.class, args);
     }
 }
+```
 
+## How to Use
+You can call the methods directly through your DAO interface with the `@Autowired` annotation. Like:
+```java
+@Service
+public class LicenseService {
+    @Autowired
+    private LicenseRepository licenseRepository;
+	
+    public List<License> getLicensesByOrg(String organizationId) {
+        return licenseRepository.findByOrganizationId(organizationId);   // call customized query
+    }
+	
+    public void updateLicense(License license){
+        licenseRepository.save(license);                                 // call basic crud operations
+    }
+	
+    /* omit other functions */
+}
 ```
