@@ -1,6 +1,6 @@
 Spring has a SpringData JPA module which could provide additional convenience comparing the classic combination of JPA and Hibernate.
 
-### Create Schema
+## Create Schema
 There are 2 ways to create a table in database which will map to a data entity class in Java:
 #### Way 1: Use schema.sql
 Create a schema.sql file and add the `CREATE TABLE` statement into this file to define table schema. And put it the classpath resources directory ("src/resources" for this project). When your application is starting, Spring will execute the SQL statements in the schema.sql file, which will create a new table or update the existing table based on the `CREATE TABLE` statement.
@@ -16,7 +16,16 @@ CREATE TABLE IF NOT EXISTS licenses (
 -- you can define more statements if needed --
 ```
 
-### Data Entity (Java POJO)
+#### Way 2: Enable Hibernate DDL-Auto Option
+Enable Hibernate ddl-auto option in the application configuration file (application.properties file or application.yml). When your application is starting, Spring will automatically create tables in database based on the data entity classes. You can also update a table (add a column or remove a column) by updating the corresponding entity class (add a field or remove a field).
+
+**Example of application.properties**
+```properties
+# Hibernate ddl auto (create, create-drop, update)
+spring.jpa.hibernate.ddl-auto = update
+```
+
+## Data Entity (Java POJO)
 First you need to define a data entity class (Java POJO) which will map to a database table.
 ```java
 @Entity
@@ -33,7 +42,7 @@ public class License{
 }
 ```
 
-### DAO (Data Access Object)
+## DAO (Data Access Object)
 To define a DAO, you just need to define an interface, the magic is you don't have to implements the methods defined in this DAO interface.
 
 * By extending the `CrudRepository` interface, your DAO will contain basic CRUD operations (save, findOne, findAll, delete, deleteAll, exists and count) automatically. You don't have to implement those functions and you can use those functions directly.
@@ -49,7 +58,7 @@ public interface LicenseRepository extends CrudRepository<License, String>  {
 
 ```
 
-### Application Starter
+## Application Starter
 In the application starter class, you need to add 2 more annotations to let Spring know which package needs to be scanned.
 * **`@EntityScan`**: Let Spring know which package contains all the data entity classes.
 * **`@EnableJpaRepositories`**: Let Spring know which package contains all the DAO interfaces.
