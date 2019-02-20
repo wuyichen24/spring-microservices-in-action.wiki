@@ -1,6 +1,7 @@
 - [Overview](https://github.com/wuyichen24/spring-microservices-in-action/wiki)
 - [Essentials](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Essentials)
    - [Autowired](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Autowired)
+   - [SpringData JPA](https://github.com/wuyichen24/spring-microservices-in-action/wiki/SpringData-JPA)
 - [Components](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components)
    - [Servers]()
       - [Config](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Config-Server)
