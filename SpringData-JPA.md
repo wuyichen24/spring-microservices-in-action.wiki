@@ -1,5 +1,12 @@
 Spring has a SpringData JPA module which could provide additional convenience comparing the classic combination of JPA and Hibernate.
 
+This topic has been separated into several parts:
+* [Create Schema](https://github.com/wuyichen24/spring-microservices-in-action/wiki/SpringData-JPA#create-schema)
+* [Data Entity (Java POJO)](https://github.com/wuyichen24/spring-microservices-in-action/wiki/SpringData-JPA#data-entity-java-pojo)
+* [DAO (Data Access Object)](https://github.com/wuyichen24/spring-microservices-in-action/wiki/SpringData-JPA#dao-data-access-object)
+* [Application Starter](https://github.com/wuyichen24/spring-microservices-in-action/wiki/SpringData-JPA#application-starter)
+* [How to Use](https://github.com/wuyichen24/spring-microservices-in-action/wiki/SpringData-JPA#how-to-use)
+
 ## Create Schema
 There are 2 ways to create a table in database which will map to a data entity class in Java:
 #### Way 1: Use schema.sql
