@@ -1,5 +1,21 @@
 Spring has a SpringData JPA module which could provide additional convenience comparing the classic combination of JPA and Hibernate.
 
+### Create Schema
+There are 2 ways to create a table in database which will map to a data entity class in Java:
+#### Way 1: Use schema.sql
+Create a schema.sql file and add the `CREATE TABLE` statement into this file to define table schema. And put it the classpath resources directory ("src/resources" for this project). When your application is starting, Spring will execute the SQL statements in the schema.sql file, which will create a new table or update the existing table based on the `CREATE TABLE` statement.
+
+**Example of schema.sql**
+```sql
+CREATE TABLE IF NOT EXISTS licenses (
+  license_id        VARCHAR(100) PRIMARY KEY NOT NULL,
+  organization_id   TEXT NOT NULL
+  -- omit more columns --
+);
+
+-- you can define more statements if needed --
+```
+
 ### Data Entity (Java POJO)
 First you need to define a data entity class (Java POJO) which will map to a database table.
 ```java
