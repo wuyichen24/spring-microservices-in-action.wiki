@@ -1,6 +1,21 @@
 Spring has a SpringData JPA module which could provide additional convenience comparing the classic combination of JPA and Hibernate.
 
 ### Data Entity
+First you need to define a data entity class (Java POJO) which will map to a database table.
+```java
+@Entity
+@Table(name = "licenses")
+public class License{
+    @Id
+    @Column(name = "license_id", nullable = false)
+    private String licenseId;
+
+    @Column(name = "organization_id", nullable = false)
+    private String organizationId;
+   
+    /* omit setters and getters */
+}
+```
 
 ### DAO (Data Access Object)
 To define a DAO, you just need to define an interface, the magic is you don't have to implements the methods defined in this DAO interface.
