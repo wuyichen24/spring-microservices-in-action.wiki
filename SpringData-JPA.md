@@ -32,3 +32,20 @@ public interface LicenseRepository extends CrudRepository<License, String>  {
 }
 
 ```
+
+### Application Starter
+In the application starter class, you need to add 2 more annotations to let Spring know which package needs to be scanned.
+* **`@EntityScan`**: Let Spring know which package contains all the data entity classes.
+* **`@EnableJpaRepositories`**: Let Spring know which package contains all the DAO interfaces.
+
+```java
+@SpringBootApplication
+@EntityScan(basePackages = {"com.thoughtmechanix.licenses.entity"})
+@EnableJpaRepositories(basePackages = {"com.thoughtmechanix.licenses.repository"})
+public class Application {
+	public static void main(String[] args) {
+        SpringApplication.run(Application.class, args);
+    }
+}
+
+```
