@@ -3,7 +3,7 @@ Spring has a functionality of loading the parameters from the configuration file
 ## Load the application configuration file in the properties format
 In your application configuration properties file, you can define your parameters like this:
 *application.properties*
-```
+```properties
 redis.server=127.0.0.1
 redis.port=6379
 ```
