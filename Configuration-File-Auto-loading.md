@@ -11,13 +11,13 @@ In the Java class, you can use `@Component` annotation on class level and use `@
 ```java
 @Component
 public class ServiceConfig{
-	@Value("${redis.server}")
-	private String redisServer="";
+    @Value("${redis.server}")
+    private String redisServer="";
 
-	@Value("${redis.port}")
-	private String redisPort="";
+    @Value("${redis.port}")
+    private String redisPort="";
 
-	/* omit other methods */
+    /* omit other methods */
 }
 ```
 In this case, you don't have to implement the functionality of reading properties files and don't have to write the setters methods of the fields in this class too.
@@ -31,12 +31,12 @@ The only differece is you need to add `@PropertySource` annotation to your confi
 @Component
 @PropertySource("classpath:your_customize_config.properties")
 public class ServiceConfig{
-	@Value("${redis.server}")
-	private String redisServer="";
+    @Value("${redis.server}")
+    private String redisServer="";
 
-	@Value("${redis.port}")
-	private String redisPort="";
+    @Value("${redis.port}")
+    private String redisPort="";
 
-	/* omit other methods */
+    /* omit other methods */
 }
 ```
