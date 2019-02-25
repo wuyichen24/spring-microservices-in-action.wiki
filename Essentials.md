@@ -1,4 +1,4 @@
 #### All the sub-pages under this page will cover some technical essentials about Spring:
 * [Autowired](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Autowired)
 * [SpringData JPA](https://github.com/wuyichen24/spring-microservices-in-action/wiki/SpringData-JPA)
-* [Configuration File Auto-loading]()
+* [Configuration File Auto-loading](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Configuration-File-Auto-loading)
