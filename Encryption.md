@@ -31,3 +31,11 @@ sudo tar czf security_backup.tar.gz security
 # copy 2 jar files from the JCE directory to the security directory
 sudo cp -v /tmp/UnlimitedJCEPolicyJDK8/*.jar "$(/usr/libexec/java_home)/jre/lib/security"
 ```
+
+### Set up an encryption key
+Next step, you need to set up a symmetric encryption key as an environment variable.
+- If you run the config server in command-line, use need to use this command:
+```bash
+export ENCRYPT_KEY=IMSYMMETRIC
+```
+- If you run the config server in Eclipse, you need to add this environment variable into the run configuration of the application start class of the config server.
