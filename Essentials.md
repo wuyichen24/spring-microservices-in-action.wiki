@@ -2,4 +2,4 @@
 * [Autowired](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Autowired)
 * [SpringData JPA](https://github.com/wuyichen24/spring-microservices-in-action/wiki/SpringData-JPA)
 * [Configuration File Auto-loading](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Configuration-File-Auto-loading)
-* [Encryption](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Encryption)
+* [Configuration Encryption](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Configuration-Encryption)
