@@ -33,7 +33,7 @@ sudo cp -v /tmp/UnlimitedJCEPolicyJDK8/*.jar "$(/usr/libexec/java_home)/jre/lib/
 ```
 
 ### Set up an encryption key
-Next step, you need to set up a symmetric encryption key as an environment variable.
+This step, you need to set up a symmetric encryption key as an environment variable.
 - If you run the config server in command-line, use need to use this command:
 ```bash
 export ENCRYPT_KEY=IMSYMMETRIC
@@ -41,7 +41,7 @@ export ENCRYPT_KEY=IMSYMMETRIC
 - If you run the config server in Eclipse, you need to add this environment variable into the run configuration of the application start class of the config server.
 
 ### Get the encrypted value of the sensitive parameter
-Next step, we will make a HTTP request (method must be POST) to the config server to get the encrypted value of the sensitive information. In this example, we will use spring.datasource.password as the sensitive parameter.
+This step, we will make a HTTP request (method must be POST) to the config server to get the encrypted value of the sensitive information. In this example, we will use spring.datasource.password as the sensitive parameter.
 
 **Request**
 ```
