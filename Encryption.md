@@ -1,12 +1,12 @@
 ## Overview
 For encrypting and decrypting the sentitive parameters, you need to do several things:
-- [Change server-side]()
+- [**Change server-side**]()
    - [Install Oracle JCE jars]()
    - [Set up an encryption key]()
    - [Get the encrypted value of the password]()
    - [Update the sensitive parameter in the configuration file]()
    - [Hide the sensitive parameter from the endpoint of the config server]()
-- [Change client-side]()
+- [**Change client-side**]()
 
 ## Change server-side
 
