@@ -1,5 +1,5 @@
 ## Overview
-For encrypting and decrypting the sentitive parameters, you need to do several things:
+For encrypting and decrypting the sensitive parameters, you need to do several things:
 - [**Change server-side**]()
    - [Install Oracle JCE jars]()
    - [Set up an encryption key]()
@@ -7,6 +7,7 @@ For encrypting and decrypting the sentitive parameters, you need to do several t
    - [Update the sensitive parameter in the configuration file]()
    - [Hide the sensitive parameter from the endpoint of the config server]()
 - [**Change client-side**]()
+   - [Set up an encryption key]()
 
 ## Change server-side
 
@@ -80,3 +81,14 @@ spring:
         encrypt.enabled: false
 ```
 Notice that `encrypt.enabled` should be together and in the same line.
+
+----
+
+## Change client-side
+### Set up an encryption key
+In the client-side, you need to add the same encryption key for decrypting the encrypted value.
+- If you run the licensing service in command-line, use need to use this command:
+```bash
+export ENCRYPT_KEY=IMSYMMETRIC
+```
+- If you run the licensing service in Eclipse, you need to add this environment variable into the run configuration of the application start class of the licensing service.
