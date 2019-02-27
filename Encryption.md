@@ -1,13 +1,13 @@
 ## Overview
 For encrypting and decrypting the sensitive parameters, you need to do several things:
-- [**Change server-side**]()
-   - [Install Oracle JCE jars]()
-   - [Set up an encryption key]()
-   - [Get the encrypted value of the sensitive parameter]()
-   - [Update the sensitive parameter in the configuration file]()
-   - [Hide the sensitive parameter from the endpoint of the config server]()
-- [**Change client-side**]()
-   - [Set up an encryption key]()
+- [**Change server-side**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Encryption#change-server-side)
+   - [Install Oracle JCE jars](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Encryption#install-oracle-jce-jars)
+   - [Set up an encryption key](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Encryption#set-up-an-encryption-key)
+   - [Get the encrypted value of the sensitive parameter](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Encryption#get-the-encrypted-value-of-the-sensitive-parameter)
+   - [Update the sensitive parameter in the configuration file](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Encryption#update-the-sensitive-parameter-in-the-configuration-file-or-github-repository)
+   - [Hide the sensitive parameter from the endpoint of the config server](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Encryption#hide-the-sensitive-parameter-from-the-endpoint-of-the-config-server)
+- [**Change client-side**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Encryption#change-client-side)
+   - [Set up an encryption key](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Encryption#set-up-an-encryption-key-1)
 
 ----
 
