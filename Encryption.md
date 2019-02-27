@@ -32,6 +32,8 @@ sudo tar czf security_backup.tar.gz security
 sudo cp -v /tmp/UnlimitedJCEPolicyJDK8/*.jar "$(/usr/libexec/java_home)/jre/lib/security"
 ```
 
+----
+
 ### Set up an encryption key
 This step, you need to set up a symmetric encryption key as an environment variable.
 - If you run the config server in command-line, use need to use this command:
@@ -39,6 +41,8 @@ This step, you need to set up a symmetric encryption key as an environment varia
 export ENCRYPT_KEY=IMSYMMETRIC
 ```
 - If you run the config server in Eclipse, you need to add this environment variable into the run configuration of the application start class of the config server.
+
+----
 
 ### Get the encrypted value of the sensitive parameter
 This step, we will make a HTTP request (method must be POST) to the config server to get the encrypted value of the sensitive information. In this example, we will use spring.datasource.password as the sensitive parameter.
@@ -54,3 +58,12 @@ BODY:   6ytow2-;S3lA
 8e2e38b0e293fb4c0a8def88b828a8b2a6d1f5984ebbdedc0a6dd54ff355dd86
 ```
 This long hex string is the encrypted value of the password.
+
+----
+
+### Update the sensitive parameter in the configuration file (or GitHub repository)
+This step, you need to replace the original value of the spring.datasource.password parameter by the encrypted value in the licenssingservice.yml file.
+```properties
+spring.datasource.password: "{cipher}8e2e38b0e293fb4c0a8def88b828a8b2a6d1f5984ebbdedc0a6dd54ff355dd86"
+```
+The `{cipher}` value tells Spring Cloud configuration server to deal this value as an encrypted value.
