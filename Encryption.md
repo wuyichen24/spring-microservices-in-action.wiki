@@ -3,7 +3,7 @@ For encrypting and decrypting the sentitive parameters, you need to do several t
 - [**Change server-side**]()
    - [Install Oracle JCE jars]()
    - [Set up an encryption key]()
-   - [Get the encrypted value of the password]()
+   - [Get the encrypted value of the sensitive parameter]()
    - [Update the sensitive parameter in the configuration file]()
    - [Hide the sensitive parameter from the endpoint of the config server]()
 - [**Change client-side**]()
@@ -39,3 +39,18 @@ Next step, you need to set up a symmetric encryption key as an environment varia
 export ENCRYPT_KEY=IMSYMMETRIC
 ```
 - If you run the config server in Eclipse, you need to add this environment variable into the run configuration of the application start class of the config server.
+
+### Get the encrypted value of the sensitive parameter
+Next step, we will make a HTTP request (method must be POST) to the config server to get the encrypted value of the sensitive information. In this example, we will use spring.datasource.password as the sensitive parameter.
+
+**Request**
+```
+METHOD: POST
+URL:    http://localhost:8888/encrypt
+BODY:   6ytow2-;S3lA
+```
+**Response**
+```
+8e2e38b0e293fb4c0a8def88b828a8b2a6d1f5984ebbdedc0a6dd54ff355dd86
+```
+This long hex string is the encrypted value of the password.
