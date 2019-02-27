@@ -43,7 +43,7 @@ This step, you need to set up a symmetric encryption key as an environment varia
 export ENCRYPT_KEY=IMSYMMETRIC
 ```
 - If you run the config server in Eclipse, you need to add this environment variable into the run configuration of the application start class of the config server.
-
+![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/Encryption.png)
 ----
 
 ### Get the encrypted value of the sensitive parameter
