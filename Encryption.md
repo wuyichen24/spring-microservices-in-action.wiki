@@ -73,7 +73,7 @@ The `{cipher}` value tells Spring Cloud configuration server to deal this value 
 ----
 
 ### Hide the sensitive parameter from the endpoint of the config server
-Before this step, if you ping the endpoint of the config server, it will still return the original value of the password. You need to change the application.yml file to disable the server-side decryption of the sensitive parameter.
+Before this step, if you ping the endpoint of the config server, it will still return the original value of the password. You need to change the **bootstrap.yml** file to disable the server-side decryption of the sensitive parameter.
 ```yaml
 spring:
   cloud:
