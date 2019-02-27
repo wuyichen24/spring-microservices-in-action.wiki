@@ -67,3 +67,16 @@ This step, you need to replace the original value of the spring.datasource.passw
 spring.datasource.password: "{cipher}8e2e38b0e293fb4c0a8def88b828a8b2a6d1f5984ebbdedc0a6dd54ff355dd86"
 ```
 The `{cipher}` value tells Spring Cloud configuration server to deal this value as an encrypted value.
+
+----
+
+### Hide the sensitive parameter from the endpoint of the config server
+Before this step, if you ping the endpoint of the config server, it will still return the original value of the password. You need to change the application.yml file to disable the server-side decryption of the sensitive parameter.
+```yaml
+spring:
+  cloud:
+    config:
+      server:
+        encrypt.enabled: false
+```
+Notice that `encrypt.enabled` should be together and in the same line.
