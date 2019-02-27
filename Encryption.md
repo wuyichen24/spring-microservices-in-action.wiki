@@ -9,8 +9,9 @@ For encrypting and decrypting the sensitive parameters, you need to do several t
 - [**Change client-side**]()
    - [Set up an encryption key]()
 
-## Change server-side
+----
 
+## Change server-side
 ### Install Oracle JCE jars
 First you need to install Oracle JCE (Java Cryptography Extension) to your JRE.
 ```bash
