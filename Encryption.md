@@ -1,26 +1,33 @@
-## Install Oracle JCE jars
+## Overview
+For encrypting and decrypting the sentitive parameters, you need to do several things:
+- [Change server-side]()
+   - [Install Oracle JCE jars]()
+   - [Set up an encryption key]()
+   - [Get the encrypted value of the password]()
+   - [Update the sensitive parameter in the configuration file]()
+   - [Hide the sensitive parameter from the endpoint of the config server]()
+- [Change client-side]()
 
+## Change server-side
+
+### Install Oracle JCE jars
+First you need to install Oracle JCE (Java Cryptography Extension) to your JRE.
 ```bash
+# go to your tmp directory
 cd /tmp/
+
+# download and unzip JCE zip file
 curl -k -LO "http://download.oracle.com/otn-pub/java/jce/8/jce_policy-8.zip" -H 'Cookie: oraclelicense=accept-securebackup-cookie' && unzip jce_policy-8.zip
+
+# delete the original zip file
 rm jce_policy-8.zip
+
+# go to Java JRE lib directory
 cd "$(/usr/libexec/java_home)/jre/lib/"
+
+# back up the original security directory
 sudo tar czf security_backup.tar.gz security
+
+# copy 2 jar files from the JCE directory to the security directory
 sudo cp -v /tmp/UnlimitedJCEPolicyJDK8/*.jar "$(/usr/libexec/java_home)/jre/lib/security"
-```
-
-## Set up an encryption key
-
-If you run the config server in command-line
-export ENCRYPT_KEY=IMSYMMETRIC
-If you run the config server in Eclipse, you need to add this environment variable into the run configuration of the application start class of the config server.
-<pic>
-
-## Get the encrypted value of the password
-
-Make a HTTP POST request to the config server to get the encrypted value
-```
-METHOD:POST
-URL:http://localhost:8888/encrypt
-BODY:6ytow2-;S3lA
 ```
