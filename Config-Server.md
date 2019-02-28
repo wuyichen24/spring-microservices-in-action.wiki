@@ -11,8 +11,9 @@ Build an API endpoint which could return configuration parameters based on diffe
 * The configuration service loads from a git repository.
 
 ## Verify API endpoint
-| Behavior | URL |
-|---|---|
-| Read licensing service default config | http://localhost:8888/licensingservice/default |
-| Read licensing service dev config | http://localhost:8888/licensingservice/dev |
-| Read licensing service prod config | http://localhost:8888/licensingservice/prod |
+| Method | URL | Description |
+|---|---|---|
+| GET | http://localhost:8888/licensingservice/default | Read licensing service default config |
+| GET | http://localhost:8888/licensingservice/dev | Read licensing service dev config |
+| GET | http://localhost:8888/licensingservice/prod | Read licensing service prod config |
+| POST | http://localhost:8888/encrypt | Encrypt a value (available only when you set the ENCRYPT_KEY) |
