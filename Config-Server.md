@@ -16,4 +16,4 @@ Build an API endpoint which could return configuration parameters based on diffe
 | GET | http://localhost:8888/licensingservice/default | Read licensing service default config |
 | GET | http://localhost:8888/licensingservice/dev | Read licensing service dev config |
 | GET | http://localhost:8888/licensingservice/prod | Read licensing service prod config |
-| POST | http://localhost:8888/encrypt | Encrypt a value (available only when you set the ENCRYPT_KEY) |
+| POST | http://localhost:8888/encrypt | Encrypt a value (available only when you set the ENCRYPT_KEY environment variable) |
