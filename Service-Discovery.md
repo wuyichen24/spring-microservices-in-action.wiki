@@ -169,6 +169,7 @@ public class Application {
 
 ### Netflix Feign via Ribbon
 You can trigger the organization service by Ribbon-backed Spring RestTemplate. There is the client class:
+
 **OrganizationFeignClient.java**
 ```java
 @FeignClient("organizationservice")
@@ -180,6 +181,7 @@ public interface OrganizationFeignClient {
 In this solution, you just need to define an interface with the `@FeignClient` annotation. _**The magic is you don't have to implement the concrete class for this interface**_, the Spring Cloud framework will dynamically generate a proxy class that will be used to invoke the targeted REST service.
 
 In the application bootstrap class, you need to add the `@EnableFeignClients` annotation to enable Netflix Feign client.
+
 **Application Bootstrap Class**
 ```java
 @SpringBootApplication
