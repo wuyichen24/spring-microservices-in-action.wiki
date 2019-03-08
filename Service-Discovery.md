@@ -177,7 +177,7 @@ public interface OrganizationFeignClient {
     Organization getOrganization(@PathVariable("organizationId") String organizationId);
 }
 ```
-In this solution, you just need to define an interface with the `@FeignClient` annotation. _**The magic is you don't have to implement the concrete class for this interface, the Spring Cloud framework will dynamically generate a proxy class that will be used to invoke the targeted REST service.**_
+In this solution, you just need to define an interface with the `@FeignClient` annotation. _**The magic is you don't have to implement the concrete class for this interface**_, the Spring Cloud framework will dynamically generate a proxy class that will be used to invoke the targeted REST service.
 
 In the application bootstrap class, you need to add the `@EnableFeignClients` annotation to enable Netflix Feign client.
 **Application Bootstrap Class**
