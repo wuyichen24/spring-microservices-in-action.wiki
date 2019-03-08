@@ -1,7 +1,8 @@
-1. Start Eureka (Service Discovery) engine
-2. Register Service to Service Discovery Engine
-3. Call Registered Service through Service Discovery Engine
-   3 ways: 
-   		Spring Discovery client
-		Spring Discovery client enabled RestTemplate
-		Netflix Feign client
+## Overview
+For building up service discovery eco-system, you need to do several things:
+- [**Enable Eureka server**]()
+- [**Register services to Eureka server**]()
+- [**Call the registered service through Eureka server**]()
+   - [By Spring DiscoveryClient with standard Spring RestTemplate]()
+   - [By Ribbon-backed Spring RestTemplate]()
+   - [By Netflix Feign via Ribbon]()
