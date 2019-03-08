@@ -87,9 +87,9 @@ public class Application {
 
 ## Call the registered services through Eureka server
 There are 3 ways to call the registered service:
-- Spring DiscoveryClient with standard Spring RestTemplate
-- Ribbon-backed Spring RestTemplate
-- Netflix Feign via Ribbon
+- [Spring DiscoveryClient with standard Spring RestTemplate](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Discovery#spring-discoveryclient-with-standard-spring-resttemplate)
+- [Ribbon-backed Spring RestTemplate](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Discovery#ribbon-backed-spring-resttemplate)
+- [Netflix Feign via Ribbon](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Discovery#netflix-feign-via-ribbon)
 
 ### Spring DiscoveryClient with standard Spring RestTemplate
 You can trigger the organization service by Spring DiscoveryClient with standard Spring RestTemplate. There is the client class:
