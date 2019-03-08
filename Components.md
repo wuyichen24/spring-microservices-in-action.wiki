@@ -11,6 +11,6 @@
 | Official Name | Directory Name | Application Name | Port |
 |---|---|---|---|
 | Licensing Service | licensing-service | licensingservice | 8080 |
-| Organization Service | organization-service | organizationservice | |
+| Organization Service | organization-service | organizationservice | 8060 |
 | Authentication Service | authentication-service | authenticationservice | |
 | Specialroutes Service | specialroutes-service | specialroutesservice | |
