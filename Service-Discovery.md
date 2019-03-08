@@ -90,3 +90,103 @@ There are 3 ways to call the registered service:
 - Spring DiscoveryClient with standard Spring RestTemplate
 - Ribbon-backed Spring RestTemplate
 - Netflix Feign via Ribbon
+
+### Spring DiscoveryClient with standard Spring RestTemplate
+You can trigger the organization service by Spring DiscoveryClient with standard Spring RestTemplate. There is the client class:
+**OrganizationDiscoveryClient.java**
+```java
+@Component
+public class OrganizationDiscoveryClient {	
+    @Autowired
+    private DiscoveryClient discoveryClient;         // DiscoveryClient is auto-injected into the class
+
+    public Organization getOrganization(String organizationId) {
+        RestTemplate restTemplate = new RestTemplate();
+        
+        // Gets a list of all the instances of organization service registered with Eureka
+        List<ServiceInstance> instances = discoveryClient.getInstances("organizationservice");
+        
+        // Get the URL of the first instance in the instance list
+        String serviceUri = String.format("%s/v1/organizations/%s",instances.get(0).getUri().toString(), organizationId);  // The IP address of the instance you call is NOT abstracted
+
+        // Uses a standard Spring REST Template class to call the service
+        ResponseEntity< Organization > restExchange = restTemplate.exchange(serviceUri, HttpMethod.GET, null, Organization.class, organizationId);
+        
+        return restExchange.getBody();
+    }
+}
+```
+In the application bootstrap class, you need to add the `@EnableDiscoveryClient` annotation to enable Spring DiscoveryClient
+**Application Bootstrap Class**
+```java
+@SpringBootApplication
+@EnableDiscoveryClient       // Enable Spring DiscoveryClient
+public class Application {
+    public static void main(String[] args) {
+        SpringApplication.run(Application.class, args);
+    }
+}
+```
+
+### Ribbon-backed Spring RestTemplate
+You can trigger the organization service by Ribbon-backed Spring RestTemplate. There is the client class:
+**OrganizationRestTemplateClient.java**
+```java
+@Component
+public class OrganizationRestTemplateClient {
+	@Autowired
+	RestTemplate restTemplate;
+	
+	public Organization getOrganization(String organizationId) {
+		ResponseEntity<Organization> restExchange = restTemplate.exchange(
+				"http://organizationservice/v1/organizations/{organizationId}",    // The IP address of the instance you call is abstracted
+				HttpMethod.GET,
+				null, 
+				Organization.class, 
+				organizationId);
+		
+		return restExchange.getBody();
+	}
+}
+```
+
+In the application bootstrap class, you need to add the `@LoadBalanced` annotation to tells Spring Cloud to create a Ribbon backed RestTemplate class.
+**Application Bootstrap Class**
+```java
+@SpringBootApplication
+public class Application {
+	@LoadBalanced                          // This annotation tells Spring Cloud to create a Ribbon backed RestTemplate class.
+	@Bean
+	public RestTemplate getRestTemplate(){
+	    return new RestTemplate();
+	}
+
+    public static void main(String[] args) {
+        SpringApplication.run(Application.class, args);
+    }
+}
+```
+
+### Netflix Feign via Ribbon
+You can trigger the organization service by Ribbon-backed Spring RestTemplate. There is the client class:
+**OrganizationFeignClient.java**
+```java
+@FeignClient("organizationservice")
+public interface OrganizationFeignClient {
+    @RequestMapping(method= RequestMethod.GET, value="/v1/organizations/{organizationId}", consumes="application/json")
+    Organization getOrganization(@PathVariable("organizationId") String organizationId);
+}
+```
+In this solution, you just need to define an interface with the `@FeignClient` annotation. _**The magic is you don't have to implement the concrete class for this interface, the Spring Cloud framework will dynamically generate a proxy class that will be used to invoke the targeted REST service.**_
+
+In the application bootstrap class, you need to add the `@EnableFeignClients` annotation to enable Netflix Feign client.
+**Application Bootstrap Class**
+```java
+@SpringBootApplication
+@EnableFeignClients          // Enable Netflix Feign
+public class Application {
+    public static void main(String[] args) {
+        SpringApplication.run(Application.class, args);
+    }
+}
+```
