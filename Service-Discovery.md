@@ -47,6 +47,41 @@ public class EurekaServerApplication {
 ---
 
 ## Register services to Eureka server
+**build.gradle**
+```gradle
+dependencies {
+	compile group: 'org.springframework.cloud',          name: 'spring-cloud-starter-eureka',       version: '1.4.4.RELEASE'      // Includes the Eureka libraries so that the service can register with Eureka
+
+    // omit other dependencies
+}
+```
+
+**application.yml**
+```yml
+spring:
+  application:
+    name: organizationservice                       # Logical name of the service that will be registered with Eureka
+
+eureka:
+  instance:
+    preferIpAddress: true                           # Register the IP of the service rather than the server name
+  client:
+    registerWithEureka: true                        # Register the service with Eureka
+    fetchRegistry: true                             # Pull down a local copy of the registry
+    serviceUrl:
+        defaultZone: http://localhost:8761/eureka/  # Location of the Eureka Service
+```
+
+**Application Bootstrap Class**
+```java
+@SpringBootApplication
+@EnableEurekaClient                           // Enable Eureka client in the Spring service
+public class Application {
+    public static void main(String[] args) {
+        SpringApplication.run(Application.class, args);
+    }
+}
+```
 
 ---
 
