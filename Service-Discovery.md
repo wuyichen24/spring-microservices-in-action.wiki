@@ -93,6 +93,7 @@ There are 3 ways to call the registered service:
 
 ### Spring DiscoveryClient with standard Spring RestTemplate
 You can trigger the organization service by Spring DiscoveryClient with standard Spring RestTemplate. There is the client class:
+
 **OrganizationDiscoveryClient.java**
 ```java
 @Component
@@ -117,6 +118,7 @@ public class OrganizationDiscoveryClient {
 }
 ```
 In the application bootstrap class, you need to add the `@EnableDiscoveryClient` annotation to enable Spring DiscoveryClient
+
 **Application Bootstrap Class**
 ```java
 @SpringBootApplication
@@ -130,6 +132,7 @@ public class Application {
 
 ### Ribbon-backed Spring RestTemplate
 You can trigger the organization service by Ribbon-backed Spring RestTemplate. There is the client class:
+
 **OrganizationRestTemplateClient.java**
 ```java
 @Component
@@ -151,6 +154,7 @@ public class OrganizationRestTemplateClient {
 ```
 
 In the application bootstrap class, you need to add the `@LoadBalanced` annotation to tells Spring Cloud to create a Ribbon backed RestTemplate class.
+
 **Application Bootstrap Class**
 ```java
 @SpringBootApplication
