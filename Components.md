@@ -14,3 +14,11 @@
 | Organization Service | organization-service | organizationservice | 8060 |
 | Authentication Service | authentication-service | authenticationservice | |
 | Specialroutes Service | specialroutes-service | specialroutesservice | |
+
+## The order of starting different servers and services
+| No. | Server/Service Name | Description | Dependencies |
+|---|---|---|---|
+| 1 | Config Server | Provide the configration paramters for other services | None |
+| 2 | Eureka Server | Provide the service discovery functionality | None |
+| 3 | Organization Service |  | 1. Config Server 2. Eureka Server |
+| 4 | Licensing Service |  | 1. Config Server 2. Organization Service |
