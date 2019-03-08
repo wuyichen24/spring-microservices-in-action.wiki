@@ -137,19 +137,19 @@ You can trigger the organization service by Ribbon-backed Spring RestTemplate. T
 ```java
 @Component
 public class OrganizationRestTemplateClient {
-	@Autowired
-	RestTemplate restTemplate;
+    @Autowired
+    RestTemplate restTemplate;
 	
-	public Organization getOrganization(String organizationId) {
-		ResponseEntity<Organization> restExchange = restTemplate.exchange(
-				"http://organizationservice/v1/organizations/{organizationId}",    // The IP address of the instance you call is abstracted
-				HttpMethod.GET,
-				null, 
-				Organization.class, 
-				organizationId);
+    public Organization getOrganization(String organizationId) {
+        ResponseEntity<Organization> restExchange = restTemplate.exchange(
+			"http://organizationservice/v1/organizations/{organizationId}",    // The IP address of the instance you call is abstracted
+			HttpMethod.GET,
+			null, 
+			Organization.class, 
+			organizationId);
 		
-		return restExchange.getBody();
-	}
+        return restExchange.getBody();
+    }
 }
 ```
 
@@ -159,11 +159,11 @@ In the application bootstrap class, you need to add the `@LoadBalanced` annotati
 ```java
 @SpringBootApplication
 public class Application {
-	@LoadBalanced                          // This annotation tells Spring Cloud to create a Ribbon backed RestTemplate class.
-	@Bean
-	public RestTemplate getRestTemplate(){
-	    return new RestTemplate();
-	}
+    @LoadBalanced                          // This annotation tells Spring Cloud to create a Ribbon backed RestTemplate class.
+    @Bean
+    public RestTemplate getRestTemplate(){
+        return new RestTemplate();
+    }
 
     public static void main(String[] args) {
         SpringApplication.run(Application.class, args);
