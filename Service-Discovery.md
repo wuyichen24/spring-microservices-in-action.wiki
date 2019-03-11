@@ -43,7 +43,9 @@ public class EurekaServerApplication {
     }
 }
 ```
+
 After starting the Eureka server, you can use your web browser to check the detailed information about it: http://localhost:8761
+
 ---
 
 ## Register services to Eureka server
