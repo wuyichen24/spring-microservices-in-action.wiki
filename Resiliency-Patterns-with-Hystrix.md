@@ -83,3 +83,21 @@ public List<License> getLicensesByOrg(String organizationId) {
 }
 ```
 In this code, it customized the time out to 12000 milliseconds (12 seconds).
+
+---
+
+## Fallback Processing
+_**Definition**_: When a service call fails, the alternative action will be executed.
+
+You can add the fallbackMethod parameter into the `@HystrixCommand` annotation. The value of the fallbackMethod parameter is the name of the function for the fallback process.
+
+**LicenseService.java**
+```java
+@HystrixCommand(fallbackMethod = "buildFallbackLicenseList")              // the name of the function will be called if the call from Hystrix fails.
+public List<License> getLicensesByOrg(String organizationId) {
+    return licenseRepository.findByOrganizationId(organizationId);
+}
+
+private List<License> buildFallbackLicenseList(String organizationId) {   // the concrete function for the fallback
+    /* omit the implementation*/
+}
