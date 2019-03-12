@@ -101,3 +101,34 @@ public List<License> getLicensesByOrg(String organizationId) {
 private List<License> buildFallbackLicenseList(String organizationId) {   // the concrete function for the fallback
     /* omit the implementation*/
 }
+```
+
+---
+
+## Bulkheads
+_**Definition**_: The bulkhead pattern segregates remote resource calls in their own thread pools so that a single misbehaving service will not take down the entire application.
+
+To achive the bulkhead, you need to add several parameters into the `@HystrixCommand` annotation:
+- **`threadPoolKey`**
+   - The signal to Hystrix that you want to set up a new thread pool.
+   - The unique name of the new thread pool.
+- **`coreSize`**
+   - The size of the new thread pool.
+- **`maxQueueSize`**
+   - The size of the queue in front of the thread pool to hold the requests when the thread pool is full.
+   - Different values decide different implementations of the queue:
+      - If `maxQueueSize = -1`, the Java `SynchronousQueue` will be used.
+      - If `maxQueueSize > 1`, the Java `LinkedBlaockingQueue` will be used.
+   - The size of the queue can be dynamical.
+      - Use the `queueSizeRejectionThreshold` attribute.
+      - The `queueSizeRejectionThreshold` attribute can be set only if the `maxQueueSize > 0`.
+
+**LicenseService.java**
+```java
+@HystrixCommand (threadPoolKey = "licenseByOrgThreadPool",              // define the unique name of the new thread pool
+                 threadPoolProperties =
+              { @HystrixProperty(name = "coreSize",     value="30"),    // the size of the new thread pool
+                @HystrixProperty(name = "maxQueueSize", value="10")}    // the size of the queue in front of the thread pool to hold the requests when the thread pool is full
+public List<License> getLicensesByOrg(String organizationId) {
+    return licenseRepository.findByOrganizationId(organizationId);
+}
