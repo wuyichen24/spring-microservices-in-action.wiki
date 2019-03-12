@@ -40,7 +40,7 @@ There are 3 client resilency patterns which will be implememented in there:
 ---
 
 ## Circuit Breaker
-Circuit Breaker will monitor all the calls. If a call takes too long, the circuit breaker will stop and kill that call.
+_**Definition**_: Circuit Breaker will monitor all the calls. If a call takes too long, the circuit breaker will stop and kill that call.
 
 You can put the circuit breaker (Hysterix) into 2 places:
 - Between service and database
