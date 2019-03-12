@@ -1,11 +1,13 @@
-#### All the sub-pages under this page will cover some technical essentials about Spring:
+### All the sub-pages under this page will cover some technical essentials about Spring:
 * [Autowired](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Autowired)
 * [SpringData JPA](https://github.com/wuyichen24/spring-microservices-in-action/wiki/SpringData-JPA)
 * [Configuration File Auto-loading](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Configuration-File-Auto-loading)
 * [Configuration Encryption](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Configuration-Encryption)
 * [Service Discovery](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Discovery)
 
-#### Separate by Chapters
+---
+
+### Separate by Chapters
 * **Chapter 3**
    * [Autowired](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Autowired)
    * [SpringData JPA](https://github.com/wuyichen24/spring-microservices-in-action/wiki/SpringData-JPA)
