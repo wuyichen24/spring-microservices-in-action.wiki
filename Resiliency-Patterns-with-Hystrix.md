@@ -74,7 +74,9 @@ The default time out of a circuit breaker is 1 second (1000 milliseconds). You c
 **LicenseService.java**
 ```java
 @HystrixCommand(
-    commandProperties={@HystrixProperty(name="execution.isolation.thread.timeoutInMilliseconds", value="12000")}
+    commandProperties={@HystrixProperty(
+        name="execution.isolation.thread.timeoutInMilliseconds", 
+        value="12000")}                                            // define the timeout as 12000 milliseconds
 )
 public List<License> getLicensesByOrg(String organizationId) {
     return licenseRepository.findByOrganizationId(organizationId);
