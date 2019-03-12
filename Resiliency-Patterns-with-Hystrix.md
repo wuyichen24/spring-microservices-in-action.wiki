@@ -67,3 +67,17 @@ public Organization getOrganization (String organizationId) {
     return organizationRestClient.getOrganization(organizationId);
 }
 ```
+
+### Customize the time out of a circuit breaker
+The default time out of a circuit breaker is 1 second (1000 milliseconds). You can also customize it with the parameter in the `@HystrixCommand` annotation.
+
+**LicenseService.java**
+```java
+@HystrixCommand(
+    commandProperties={@HystrixProperty(name="execution.isolation.thread.timeoutInMilliseconds", value="12000")}
+)
+public List<License> getLicensesByOrg(String organizationId) {
+    return licenseRepository.findByOrganizationId(organizationId);
+}
+```
+In this code, it customized the time out to 12000 milliseconds (12 seconds).
