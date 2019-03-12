@@ -6,6 +6,8 @@ For improving resiliency, you need to utilize Netflix Hystrix and finish followi
     - [Fallback Processing]()
     - [Bulkheads]()
 
+---
+
 ## Set up Hystrix in Application Level
 Before implementing resiliency patterns, you need to enable Hystrix in application level.
 **build.gradle**
