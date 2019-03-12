@@ -108,6 +108,8 @@ private List<License> buildFallbackLicenseList(String organizationId) {   // the
 ## Bulkheads
 _**Definition**_: The bulkhead pattern segregates remote resource calls in their own thread pools so that a single misbehaving service will not take down the entire application.
 
+![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/Bulkhead.png)
+
 To achive the bulkhead, you need to add several parameters into the `@HystrixCommand` annotation:
 - **`threadPoolKey`**
    - The signal to Hystrix that you want to set up a new thread pool.
