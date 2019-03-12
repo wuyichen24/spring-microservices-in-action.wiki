@@ -32,3 +32,38 @@ public class Application {
 ---
 
 ## Implement Different Resiliency Patterns
+There are 3 client resilency patterns which will be implememented in there:
+- [Circuit Breaker]()
+- [Fallback Processing]()
+- [Bulkheads]()
+
+---
+
+## Circuit Breaker
+Circuit Breaker will monitor all the calls. If a call takes too long, the circuit breaker will stop and kill that call.
+
+You can put the circuit breaker (Hysterix) into 2 places:
+- Between service and database
+- Between service and service
+
+### Circuit Breaker between service and database
+You can annotate a function which calls the database with the `@HystrixCommand` annotation.
+
+**LicenseService.java**
+```java
+@HystrixCommand
+public List<License> getLicensesByOrg(String organizationId) {
+    return licenseRepository.findByOrganizationId(organizationId);
+}
+```
+
+### Circuit Breaker between service and service
+You can annotate a function which calls another service with the `@HystrixCommand` annotation.
+
+**LicenseService.java**
+```java
+@HystrixCommand
+public Organization getOrganization (String organizationId) {
+    return organizationRestClient.getOrganization(organizationId);
+}
+```
