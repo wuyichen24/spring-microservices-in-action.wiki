@@ -1,3 +1,69 @@
+## Configure at Different Levels
+You can apply your configuration at different Levels:
+- Class level
+- Function level
+
+### Apply at Class Level
+Annotate the class with the `@DefaultProperties` annotation. So all the functions annotated by the `@HystrixCommand` annotation will share the same configuration. For example
+```java
+@DefaultProperties(
+    commandProperties={@HystrixProperty(
+        name="execution.isolation.thread.timeoutInMilliseconds", 
+        value="12000")}
+)
+public class LicenseService {
+    /* omit the details */
+}
+```
+
+### Apply at Function Level
+Annotate the function with the `@HystrixCommand` annotation.
+```java
+@HystrixCommand(
+    commandProperties={@HystrixProperty(
+        name="execution.isolation.thread.timeoutInMilliseconds", 
+        value="12000")}
+)
+public List<License> getLicensesByOrg(String organizationId) {
+    return licenseRepository.findByOrganizationId(organizationId);
+}
+```
+
+## Configure on Different Properties
+There are 3 types of properties you can configure:
+- Command Properties
+- Thread Pool Properties
+- Collapser Properties
+
+### Command Properties
+```java
+@HystrixCommand (
+    threadPoolProperties = {
+	    @HystrixProperty(name = "NameA",value="ValueA"),
+		@HystrixProperty(name = "NameB",value="ValueAB")
+	}
+)
+public List<License> getLicensesByOrg(String organizationId) {
+    return licenseRepository.findByOrganizationId(organizationId);
+}
+```
+
+### Thread Pool Properties
+```java
+@HystrixCommand (
+    commandProperties = {
+	    @HystrixProperty(name = "NameA",value="ValueA"),
+		@HystrixProperty(name = "NameB",value="ValueAB")
+	}
+)
+public List<License> getLicensesByOrg(String organizationId) {
+    return licenseRepository.findByOrganizationId(organizationId);
+}
+```
+
+### Collapser Properties
+This properties can not be set in the `@HystrixCommand` annotation or the `@DefaultProperties` annotation.
+
 ## Configuration Parameter Quick Lookup
 ### Thread Pool Properties
 | Name                                                | Description                                                                                                                                                           | Default Value     |
