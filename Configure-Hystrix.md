@@ -1,4 +1,16 @@
 ## Configuration Parameter Quick Lookup
+### Thread Pool Properties
+| Name                                                | Description                                                                                                                                                           | Default Value     |
+|-----------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------|
+| coreSize                                            | Sets the core thread-pool size.                                                                                                                                       | 10                |
+| maximumSize                                         | Sets the maximum thread-pool size.                                                                                                                                    | 10                |
+| maxQueueSize                                        | The maximum size of the queue which is in front of the thread-pool.                                                                                                   | -1                |
+| queueSizeRejectionThreshold                         | Sets the queue size rejection threshold - an artificial maximum queue size at which rejections will occur even if maxQueueSize has not been reached.                  | 5                 |
+| keepAliveTimeMinutes                                | Sets the keep-alive time, in minutes.                                                                                                                                 | 1                 |
+| allowMaximumSizeToDivergeFromCoreSize               | Allows the configuration for maximumSize to take effect.                                                                                                              | false             |
+| metrics.rollingStats.timeInMilliseconds             | Sets the duration of the statistical rolling window, in milliseconds. This is how long metrics are kept for the thread pool.                                          | 10000             |
+| metrics.rollingStats.numBuckets                     | Sets the number of buckets the rolling statistical window is divided into.                                                                                            | 10                |
+
 ### Command Properties
 | Topic           | Name                                                | Description                                                                                                                                                           | Default Value     |
 |-----------------|-----------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------|
@@ -25,3 +37,10 @@
 | Fallback        | fallback.enabled                                    | Determines whether a call to a fallback method will be attempted when failure or rejection occurs.                                                                    | true              |
 | Request Context | requestCache.enabled                                | Indicates whether the getCacheKey method should be used with the request cache to provide de-duplication functionality via request-scoped caching.                    | true              |
 | Request Context | requestLog.enabled                                  | Indicates whether HystrixCommand execution and events should be logged or not.                                                                                        | true              |
+
+### Collapser Properties
+| Name                                                | Description                                                                                                                                                           | Default Value     |
+|-----------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------|
+| maxRequestsInBatch                                  | Sets the maximum number of requests allowed in a batch before this triggers a batch execution.                                                                        | Integer.MAX_VALUE |
+| timerDelayInMilliseconds                            | Sets the number of milliseconds after the creation of the batch that its execution is triggered.                                                                      | 10                |
+| requestCache.enabled                                | Indicates whether request caching is enabled for HystrixCollapser.execute() and HystrixCollapser.queue() invocations.                                                 | true              |
