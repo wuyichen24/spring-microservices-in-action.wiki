@@ -4,7 +4,7 @@ For improving resiliency, you need to utilize Netflix Hystrix and finish followi
 - [**Implement Different Resiliency Patterns**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Resiliency-Patterns-with-Hystrix#implement-different-resiliency-patterns)
     - [Circuit Breaker (熔断)](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Resiliency-Patterns-with-Hystrix#circuit-breaker)
     - [Fallback Processing](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Resiliency-Patterns-with-Hystrix#fallback-processing)
-    - [Bulkheads](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Resiliency-Patterns-with-Hystrix#bulkheads)
+    - [Bulkheads (隔舱)](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Resiliency-Patterns-with-Hystrix#bulkheads)
 
 ---
 
@@ -105,7 +105,7 @@ private List<License> buildFallbackLicenseList(String organizationId) {   // the
 
 ---
 
-## Bulkheads
+## Bulkheads (隔舱)
 _**Definition**_: The bulkhead pattern segregates remote resource calls in their own thread pools so that a single misbehaving service will not take down the entire application.
 
 ![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/Bulkhead.png)
