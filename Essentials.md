@@ -5,7 +5,7 @@
 - [Configuration Encryption](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Configuration-Encryption)
 - [Service Discovery](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Discovery)
 - [Resiliency Patterns with Hystrix](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Resiliency-Patterns-with-Hystrix)
-
+- [Configure Hystrix](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Configure-Hystrix)
 ---
 
 ### Separate by Chapters
@@ -18,3 +18,4 @@
    - [Service Discovery](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Discovery)
 - **Chapter 5**
    - [Resiliency Patterns with Hystrix](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Resiliency-Patterns-with-Hystrix)
+   - [Configure Hystrix](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Configure-Hystrix)
