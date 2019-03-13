@@ -39,9 +39,9 @@ There are 3 types of properties you can configure:
 ```java
 @HystrixCommand (
     threadPoolProperties = {
-	    @HystrixProperty(name = "NameA",value="ValueA"),
-		@HystrixProperty(name = "NameB",value="ValueAB")
-	}
+        @HystrixProperty(name = "NameA",value="ValueA"),
+	@HystrixProperty(name = "NameB",value="ValueB")
+    }
 )
 public List<License> getLicensesByOrg(String organizationId) {
     return licenseRepository.findByOrganizationId(organizationId);
@@ -52,9 +52,9 @@ public List<License> getLicensesByOrg(String organizationId) {
 ```java
 @HystrixCommand (
     commandProperties = {
-	    @HystrixProperty(name = "NameA",value="ValueA"),
-		@HystrixProperty(name = "NameB",value="ValueAB")
-	}
+        @HystrixProperty(name = "NameA",value="ValueA"),
+	@HystrixProperty(name = "NameB",value="ValueB")
+    }
 )
 public List<License> getLicensesByOrg(String organizationId) {
     return licenseRepository.findByOrganizationId(organizationId);
