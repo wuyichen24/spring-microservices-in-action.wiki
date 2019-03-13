@@ -29,6 +29,8 @@ public List<License> getLicensesByOrg(String organizationId) {
 }
 ```
 
+---
+
 ## Configure on Different Properties
 There are 3 types of properties you can configure:
 - Command Properties
@@ -63,6 +65,8 @@ public List<License> getLicensesByOrg(String organizationId) {
 
 ### Collapser Properties
 This properties can not be set in the `@HystrixCommand` annotation or the `@DefaultProperties` annotation.
+
+---
 
 ## Configuration Parameter Quick Lookup
 ### Thread Pool Properties
