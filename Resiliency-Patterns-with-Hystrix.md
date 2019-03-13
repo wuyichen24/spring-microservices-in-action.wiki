@@ -2,7 +2,7 @@
 For improving resiliency, you need to utilize Netflix Hystrix and finish following steps:
 - [**Set up Hystrix in Application Level**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Resiliency-Patterns-with-Hystrix#set-up-hystrix-in-application-level)
 - [**Implement Different Resiliency Patterns**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Resiliency-Patterns-with-Hystrix#implement-different-resiliency-patterns)
-    - [Circuit Breaker](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Resiliency-Patterns-with-Hystrix#circuit-breaker)
+    - [Circuit Breaker (熔断)](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Resiliency-Patterns-with-Hystrix#circuit-breaker)
     - [Fallback Processing](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Resiliency-Patterns-with-Hystrix#fallback-processing)
     - [Bulkheads](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Resiliency-Patterns-with-Hystrix#bulkheads)
 
@@ -39,7 +39,7 @@ There are 3 client resilency patterns which will be implememented in there:
 
 ---
 
-## Circuit Breaker
+## Circuit Breaker (熔断)
 _**Definition**_: Circuit Breaker will monitor all the calls. If a call takes too long, the circuit breaker will stop and kill that call.
 
 You can put the circuit breaker (Hysterix) into 2 places:
