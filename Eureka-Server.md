@@ -1,5 +1,5 @@
 ## Description
-Service discovery engine which could register and de-register services with load balancer on the fly
+The service discovery engine which could register and de-register services with load balancer on the fly
 
 ## Technique
 * Spring Cloud and Netflix Eureka.
