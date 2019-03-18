@@ -2,7 +2,8 @@
 The service discovery engine which could register and de-register services with load balancer on the fly
 
 ## Technique
-* Spring Cloud and Netflix Eureka.
+* Spring Cloud
+* Netflix Eureka
 
 ## Eureka Dashboard
 You can use your web browser to check the detailed information about your Eureka server:
