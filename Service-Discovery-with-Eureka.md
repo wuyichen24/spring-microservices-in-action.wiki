@@ -1,11 +1,11 @@
 ## Overview
 For building up service discovery eco-system, you need to do several things:
-- [**Enable Eureka server**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Discovery#enable-eureka-server)
-- [**Register services to Eureka server**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Discovery#register-services-to-eureka-server)
-- [**Call the registered service through Eureka server**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Discovery#call-the-registered-services-through-eureka-server)
-   - [By Spring DiscoveryClient with standard Spring RestTemplate](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Discovery#spring-discoveryclient-with-standard-spring-resttemplate)
-   - [By Ribbon-backed Spring RestTemplate](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Discovery#ribbon-backed-spring-resttemplate)
-   - [By Netflix Feign via Ribbon](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Discovery#netflix-feign-via-ribbon)
+- [**Enable Eureka server**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Discovery-with-Eureka#enable-eureka-server)
+- [**Register services to Eureka server**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Discovery-with-Eureka#register-services-to-eureka-server)
+- [**Call the registered service through Eureka server**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Discovery-with-Eureka#call-the-registered-services-through-eureka-server)
+   - [By Spring DiscoveryClient with standard Spring RestTemplate](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Discovery-with-Eureka#spring-discoveryclient-with-standard-spring-resttemplate)
+   - [By Ribbon-backed Spring RestTemplate](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Discovery-with-Eureka#ribbon-backed-spring-resttemplate)
+   - [By Netflix Feign via Ribbon](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Discovery-with-Eureka#netflix-feign-via-ribbon)
 
 ---
 
