@@ -13,6 +13,7 @@ The service discovery engine which could register and de-register services with 
 ## Eureka Dashboard
 You can use your web browser to check the detailed information about your Eureka server:
 http://localhost:8761
+![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/Eureka-Portal.png)
 
 ## Available API Calls
 | Method | URL | Description |
