@@ -65,3 +65,38 @@ For example, if you want to call the licensing service for the method of getting
 Call Directly: http://localhost:8080/v1/organizations/e254f8c-c442-4ebe-a82a-e2fc1d1ff78a/licenses/
 Call By Zuul:  http://localhost:5555/licensingservice/v1/organizations/e254f8c-c442-4ebe-a82a-e2fc1d1ff78a/licenses/
 ```
+
+---
+
+## Configure Zuul server
+You can do several things by changing the configuration of the Zuul server:
+- [Customize routes to service]()
+- [Customize routes to URL endpoint]()
+
+### Customize routes to service
+You can customize the route to a service. For example
+**application.yml**
+```yml
+zuul:
+  routes:
+    licensingservice: /abcd/**
+```
+After this change, you can reach the licensing service by the new route:
+```
+http://localhost:5555/abcd/**
+```
+
+### Customize routes to URL endpoint
+You can customize the route to any URL endpoint. For example
+```yml
+zuul:
+  routes:
+    licensestatic:
+      path: /abcd/**
+      url: http://localhost:8080/         // this is the URL for the licensing service, but it can be any URL for other cases
+```
+
+After this change, you can reach the licensing service by the route:
+```
+http://localhost:5555/abcd/**
+```
