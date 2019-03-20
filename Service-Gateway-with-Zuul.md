@@ -62,6 +62,6 @@ http://localhost:5555/{Service_ID}/{Rest_Of_Path_For_Service}
 
 For example, if you want to call the licensing service for the method of getting licenses by organization ID, there are 2 ways to call:
 ```
-Old Way: http://localhost:8080/v1/organizations/e254f8c-c442-4ebe-a82a-e2fc1d1ff78a/licenses/
-New Way: http://localhost:5555/licensingservice/v1/organizations/e254f8c-c442-4ebe-a82a-e2fc1d1ff78a/licenses/
+Call Directly: http://localhost:8080/v1/organizations/e254f8c-c442-4ebe-a82a-e2fc1d1ff78a/licenses/
+Call By Zuul:  http://localhost:5555/licensingservice/v1/organizations/e254f8c-c442-4ebe-a82a-e2fc1d1ff78a/licenses/
 ```
