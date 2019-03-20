@@ -18,8 +18,8 @@
 ## The order of starting different servers and services
 | No. | Server/Service Name | Description | Dependencies |
 |---|---|---|---|
-| 1 | Config Server | Provide the configration paramters for other services | None |
+| 1 | Config Server | Provide the configuration parameters for other services | None |
 | 2 | Eureka Server | Provide the service discovery functionality | None |
 | 3 | Zuul Server | Provide the service gateway functionality | 1. Eureka Server |
 | 4 | Organization Service |  | 1. Config Server 2. Eureka Server |
-| 5 | Licensing Service |  | 1. Config Server 2. Organization Service |
+| 5 | Licensing Service |  | 1. Config Server 2. Eureka Server 3. Organization Service |
