@@ -75,6 +75,7 @@ You can do several things by changing the configuration of the Zuul server:
 
 ### Customize routes to service
 You can customize the route to a service. For example
+
 **application.yml**
 ```yml
 zuul:
@@ -88,6 +89,8 @@ http://localhost:5555/abcd/**
 
 ### Customize routes to URL endpoint
 You can customize the route to any URL endpoint. For example
+
+**application.yml**
 ```yml
 zuul:
   routes:
