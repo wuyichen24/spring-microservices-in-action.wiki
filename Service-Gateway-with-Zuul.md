@@ -1,6 +1,7 @@
 ## Overview
 For building up a service gateway with Zuul, you need to do several things:
 - [**Enable Zuul server**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Gateway-with-Zuul#enable-zuul-server)
+- [**Integrate Zuul server with Eureka server**]()
 - [**Map Routes to Downstream Services through Eureka server**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Gateway-with-Zuul#map-routes-to-downstream-services-through-eureka-server)
 
 ---
@@ -18,16 +19,6 @@ dependencies {
 
 server:
   port: 5555                                         # Port for Zuul server
-
-
-eureka:                                              # Let Zuul server talk to Eureka server
-  instance:
-    preferIpAddress: true
-  client:
-    registerWithEureka: true
-    fetchRegistry: true
-    serviceUrl:
-        defaultZone: http://localhost:8761/eureka/
 ```
 
 **Application Bootstrap Class**
@@ -40,7 +31,24 @@ public class ZuulServerApplication {
     }
 }
 ```
-Before starting the Zuul server, please start the Eureka server so that the Zuul server can use the Eureka server as the lookup reference of downstream services.
+
+---
+
+## Integrate Zuul server with Eureka server
+You can integrate the Zuul server with the Eureka server so that the Zuul server can use the Eureka server as the lookup reference of downstream services.
+
+**application.yml**
+```yml
+eureka:                                              # Let Zuul server talk to Eureka server
+  instance:
+    preferIpAddress: true
+  client:
+    registerWithEureka: true
+    fetchRegistry: true
+    serviceUrl:
+        defaultZone: http://localhost:8761/eureka/
+```
+In this case, before starting the Zuul server, please start the Eureka server first.
 
 ---
 
