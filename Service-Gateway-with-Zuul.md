@@ -39,6 +39,7 @@ public class ZuulServerApplication {
     }
 }
 ```
+Before starting the Zuul server, please start the Eureka server so that the Zuul server can use the Eureka server as the lookup reference of downstream services.
 
 ---
 
@@ -46,8 +47,12 @@ public class ZuulServerApplication {
 After integrating the Zuul server with the Eureka server, the Zuul server can look up all the registered services of the Eureka server and use Eureka service ID (spring.application.name) to route incoming calls to any registered service automatically.
 
 The pattern for calling a registered service through the Zuul server's single URL:
-> http://localhost:5555/{Service_ID}/{Rest_Of_Path_For_Service}
+```
+http://localhost:5555/{Service_ID}/{Rest_Of_Path_For_Service}
+```
 
-For example, if you want to call the licensing service for the method of getting licenses by organization id, there are 2 ways to call:
-Old Call: http://localhost:8080/v1/organizations/e254f8c-c442-4ebe-a82a-e2fc1d1ff78a/licenses/
-New Call: http://localhost:5555/licensingservice/v1/organizations/e254f8c-c442-4ebe-a82a-e2fc1d1ff78a/licenses/
+For example, if you want to call the licensing service for the method of getting licenses by organization ID, there are 2 ways to call:
+```
+Old Way: http://localhost:8080/v1/organizations/e254f8c-c442-4ebe-a82a-e2fc1d1ff78a/licenses/
+New Way: http://localhost:5555/licensingservice/v1/organizations/e254f8c-c442-4ebe-a82a-e2fc1d1ff78a/licenses/
+```
