@@ -1,9 +1,14 @@
 ## Description
-The service discovery engine which could register and de-register services with load balancer on the fly.
+The service discovery engine which could register and de-register services with a load balancer on the fly.
 
 ## Technique
 - Spring Cloud
 - Netflix Eureka
+
+## Services/Servers need to register with Eureka server:
+- Zuul Server
+- Licensing Service
+- Organization Service
 
 ## Eureka Dashboard
 You can use your web browser to check the detailed information about your Eureka server:
