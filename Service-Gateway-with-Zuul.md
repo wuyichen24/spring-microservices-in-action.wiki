@@ -75,6 +75,8 @@ Call By Zuul:  http://localhost:5555/licensingservice/v1/organizations/e254f8c-c
 You can do several things by changing the configuration of the Zuul server:
 - [Customize routes to service]()
 - [Customize routes to URL endpoint]()
+- [Exclude the auto-generated routes between the Eureka service ID and the registered service]()
+- [Add prefix to the route to a service]()
 
 ### Customize routes to service
 You can customize the route to a service. For example
@@ -121,4 +123,17 @@ You can exclude all Eureka-based routes.
 ```yml
 zuul:
   ignored-services: '*'
+```
+
+### Add prefix to the route to a service
+You can add a prefix to a route to a service. This is a way to differentiate API routes vs. content routes. So in this case, you can prefix all the API routes with a type of label such as `/api`.
+
+**application.yml**
+```yml
+zuul:
+  prefix: /api
+```
+After this change, you can reach the licensing service by the route:
+```
+http://localhost:5555/api/licensingservice/**
 ```
