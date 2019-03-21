@@ -106,3 +106,19 @@ After this change, you can reach the licensing service by the route:
 ```
 http://localhost:5555/abcd/**
 ```
+
+### Exclude the auto-generated routes between the Eureka service ID and the registered service
+You can exclude a certain route by Eureka service ID.
+
+**application.yml**
+```yml
+zuul:
+  ignored-services: 'organizationservice'
+```
+
+You can exclude all Eureka-based routes.
+**application.yml**
+```yml
+zuul:
+  ignored-services: '*'
+```
