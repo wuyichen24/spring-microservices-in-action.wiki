@@ -3,8 +3,8 @@ For improving resiliency, you need to utilize Netflix Hystrix and finish followi
 - [**Set up Hystrix in Application Level**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Resiliency-Patterns-with-Hystrix#set-up-hystrix-in-application-level)
 - [**Implement Different Resiliency Patterns**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Resiliency-Patterns-with-Hystrix#implement-different-resiliency-patterns)
     - [Circuit Breaker (熔断)](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Resiliency-Patterns-with-Hystrix#circuit-breaker)
-    - [Fallback Processing](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Resiliency-Patterns-with-Hystrix#fallback-processing)
-    - [Bulkheads (隔舱)](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Resiliency-Patterns-with-Hystrix#bulkheads)
+    - [Fallback Processing (降级)](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Resiliency-Patterns-with-Hystrix#fallback-processing)
+    - [Bulkheads (隔舱／隔离)](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Resiliency-Patterns-with-Hystrix#bulkheads)
 
 ---
 
@@ -86,7 +86,7 @@ In this code, it customized the time out to 12000 milliseconds (12 seconds).
 
 ---
 
-## Fallback Processing
+## Fallback Processing (降级)
 _**Definition**_: When a service call fails, the alternative action will be executed.
 
 You can add the fallbackMethod parameter into the `@HystrixCommand` annotation. The value of the fallbackMethod parameter is the name of the function for the fallback process.
@@ -105,7 +105,7 @@ private List<License> buildFallbackLicenseList(String organizationId) {   // the
 
 ---
 
-## Bulkheads (隔舱)
+## Bulkheads (隔舱／隔离)
 _**Definition**_: The bulkhead pattern segregates remote resource calls in their own thread pools so that a single misbehaving service will not take down the entire application.
 
 ![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/Bulkhead.png)
