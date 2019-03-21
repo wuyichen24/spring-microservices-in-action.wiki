@@ -73,10 +73,10 @@ Call By Zuul:  http://localhost:5555/licensingservice/v1/organizations/e254f8c-c
 
 ## Configure Zuul server
 You can do several things by changing the configuration of the Zuul server:
-- [Customize routes to service]()
-- [Customize routes to URL endpoint]()
+- [Customize routes to service](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Gateway-with-Zuul#customize-routes-to-service)
+- [Customize routes to URL endpoint](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Gateway-with-Zuul#customize-routes-to-url-endpoint)
 - [Exclude the auto-generated routes between the Eureka service ID and the registered service]()
-- [Add prefix to the route to a service]()
+- [Add prefix to the route to a service](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Gateway-with-Zuul#add-prefix-to-the-route-to-a-service)
 
 ### Customize routes to service
 You can customize the route to a service. For example
