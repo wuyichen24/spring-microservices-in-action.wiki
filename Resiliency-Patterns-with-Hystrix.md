@@ -134,3 +134,8 @@ To achive the bulkhead, you need to add several parameters into the `@HystrixCom
 public List<License> getLicensesByOrg(String organizationId) {
     return licenseRepository.findByOrganizationId(organizationId);
 }
+
+---
+
+## References
+- [服务熔断、降级、限流、异步RPC - HyStrix](https://blog.csdn.net/chunlongyu/article/details/53259014)
