@@ -1,5 +1,5 @@
 ## Overview
-For building up a service gateway with Zuul, you need to do several things:
+For building up a service gateway with Zuul, there are several topics:
 - [**Enable Zuul server**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Gateway-with-Zuul#enable-zuul-server)
 - [**Integrate Zuul server with Eureka server**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Gateway-with-Zuul#integrate-zuul-server-with-eureka-server)
 - [**Map Routes to Downstream Services through Eureka server**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Gateway-with-Zuul#map-routes-to-downstream-services-through-eureka-server)
