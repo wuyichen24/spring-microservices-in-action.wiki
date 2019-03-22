@@ -134,6 +134,7 @@ To achive the bulkhead, you need to add several parameters into the `@HystrixCom
 public List<License> getLicensesByOrg(String organizationId) {
     return licenseRepository.findByOrganizationId(organizationId);
 }
+```
 
 ---
 
