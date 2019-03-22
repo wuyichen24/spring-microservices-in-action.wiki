@@ -77,7 +77,7 @@ Call By Zuul:  http://localhost:5555/licensingservice/v1/organizations/e254f8c-c
 You can do several things by changing the configuration of the Zuul server:
 - [Customize routes to service](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Gateway-with-Zuul#customize-routes-to-service)
 - [Customize routes to URL endpoint](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Gateway-with-Zuul#customize-routes-to-url-endpoint)
-- [Customize routes to a group of URL endpoints]()
+- [Customize routes to a group of URL endpoints](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Gateway-with-Zuul#customize-routes-to-a-group-of-url-endpoints)
 - [Exclude the auto-generated routes between the Eureka service ID and the registered service]()
 - [Add prefix to the route to a service](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Gateway-with-Zuul#add-prefix-to-the-route-to-a-service)
 
@@ -120,9 +120,9 @@ You can manually configure Zuul to disable Ribbon integration with Eureka and th
 zuul:
   routes:
     licensestatic:
-	  path: /licensestatic/**
-	  serviceId: licensestatic                          # Defines a service ID that will be used to look up the service in Ribbon
-	  
+      path: /licensestatic/**
+      serviceId: licensestatic                          # Defines a service ID that will be used to look up the service in Ribbon
+
 ribbon:
   eureka:
     enabled: false                                      # Disables Eureka support in Ribbon
@@ -130,9 +130,9 @@ ribbon:
 licensestatic:
   ribbon:
     listOfServers: http://licenseservice-static1:8081,  # List of servers used to route the request to
-	               http://licenseservice-static1:8082,
-				   http://licenseservice-static1:8083,
-				   http://licenseservice-static1:8084
+                   http://licenseservice-static1:8082,
+                   http://licenseservice-static1:8083,
+                   http://licenseservice-static1:8084
 ```
 After this change, the service call to the endpoint `/licensestatic/**` will be routed into one of those 4 instances.
 
