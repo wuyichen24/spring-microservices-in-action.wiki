@@ -18,4 +18,4 @@
       - [Licensing](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Licensing-Service)
       - [Organization](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Organization-Service)
       - [Authentication](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Authentication-Service)
-      - [Specialroutes](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Specialroutes-Service)
+      - [Special Routes](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Special-Routes-Service)
