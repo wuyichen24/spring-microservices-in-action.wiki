@@ -1,4 +1,4 @@
-# Autowired a Field
+## Autowired a Field
 ### Field is a concrete class
 If the type of the field is a concrete class, `@Autowired` annotation will automatically inject the object of that class into that field directly, you don't have to implement the getters and the setters. For example:
 
@@ -22,8 +22,8 @@ public class LicenseService {
 ```
 After using `@Autowired`, you can use the config field directly in the functions of the `LicenseService` class.
 
-### Field is a interface
-If the type of the field is a interface, it will automatically inject the object of the concrete class which implements that interface. For example:
+### Field is an interface
+If the type of the field is an interface, it will automatically inject the object of the concrete class which implements that interface. For example:
 
 **Interface**
 ```java
@@ -52,10 +52,10 @@ public class OrganizationRestTemplateClient {
 ```
 After using `@Autowired`, the dependency injection of orgRedisRepo field will be finished automatically and it will map to the `OrganizationRedisRepositoryImpl` class.
 
-# Autowired a Setter
+## Autowired a Setter
 (Need to add)
 
-# Autowired a Constructor
+## Autowired a Constructor
 (Need to add)
 
 ## References
