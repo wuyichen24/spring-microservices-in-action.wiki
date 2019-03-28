@@ -9,6 +9,7 @@ The service discovery engine which could register and de-register services with 
 - Zuul Server
 - Licensing Service
 - Organization Service
+- Special Routes Service
 
 ## Eureka Dashboard
 You can use your web browser to check the detailed information about your Eureka server:
