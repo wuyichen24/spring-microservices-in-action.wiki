@@ -32,6 +32,7 @@
 ## How to Define a Filter
 To define a custom filter, you need to create a class and implement the `ZuulFilter` interface.
 For the `ZuulFilter` interface, there are 4 methods need to be overridden:
+
 | Method | Description |
 | --- | --- |
 | `public String filterType()` | **Type**: Define the filter type |
