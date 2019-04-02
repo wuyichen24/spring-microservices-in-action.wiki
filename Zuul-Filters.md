@@ -63,9 +63,9 @@ For the `ZuulFilter` interface, there are 4 methods need to be overridden:
 | Method | Description |
 | --- | --- |
 | `public String filterType()` | **Type**: Define the filter type |
-| `public int filterOrder()` |  | **Execution Order**: Define the order of execution across multiple filters. |
+| `public int filterOrder()` | **Execution Order**: Define the order of execution across multiple filters. |
 | `public boolean shouldFilter()` | **Criteria**: Define the filter will be invoked or not. |
-| `public Object run()` | Action: The action to be executed if the criteria is met. |
+| `public Object run()` | **Action**: The action to be executed if the criteria is met. |
 
 ### Type
 The `filterType()` method is to filterType() classify the type of the filter. There are several types and the corresponding string for the return value:
