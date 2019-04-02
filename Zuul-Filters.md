@@ -36,7 +36,7 @@ To define a custom filter, you need to create a class and implement the `ZuulFil
 **YourFilter.java**
 ```java
 @Component
-public class TrackingFilter extends ZuulFilter{
+public class YourFilter extends ZuulFilter{
     @Override
     public String filterType() {
         /* details */
