@@ -37,9 +37,25 @@ To define a custom filter, you need to create a class and implement the `ZuulFil
 ```java
 @Component
 public class TrackingFilter extends ZuulFilter{
+    @Override
     public String filterType() {
-	    /* omit the details */
-	}
+        /* details */
+    }
+
+    @Override
+    public int filterOrder() {
+        /* details */
+    }
+
+    @Override
+    public boolean shouldFilter() {
+        /* details */
+    }
+
+    @Override
+    public Object run() {
+        /* details */
+    }
 }
 ```
 
@@ -49,7 +65,7 @@ For the `ZuulFilter` interface, there are 4 methods need to be overridden:
 | --- | --- |
 | `public String filterType()` | **Type**: Define the filter type |
 | `public int filterOrder()` |  | **Execution Order**: Define the order of execution across multiple filters. |
-| `shouldFilter()` | **Criteria**: Define the filter will be invoked or not. |
+| `public boolean shouldFilter()` | **Criteria**: Define the filter will be invoked or not. |
 | `public Object run()` | Action: The action to be executed if the criteria is met. |
 
 ### Type
