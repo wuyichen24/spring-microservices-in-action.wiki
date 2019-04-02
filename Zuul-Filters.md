@@ -30,7 +30,6 @@
 ---
 
 ## How to Define a Filter
-## How to Define a Filter
 To define a custom filter, you need to create a class and implement the `ZuulFilter` interface.
 
 **YourFilter.java**
