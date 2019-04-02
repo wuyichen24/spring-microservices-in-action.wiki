@@ -26,3 +26,15 @@
       - A/B test.
 - **Error filter**
    - Invocation: Invoke when an error occurs during the execution of other filters.
+
+---
+
+## How to Define a Filter
+To define a custom filter, you need to create a class and implement the `ZuulFilter` interface.
+For the `ZuulFilter` interface, there are 4 methods need to be overridden:
+| Method | Description |
+| --- | --- |
+| `public String filterType()` | **Type**: Define the filter type |
+| `public int filterOrder()` |  | **Execution Order**: Define the order of execution across multiple filters. |
+| `shouldFilter()` | **Criteria**: Define the filter will be invoked or not. |
+| `public Object run()` | Action: The action to be executed if the criteria is met. |
