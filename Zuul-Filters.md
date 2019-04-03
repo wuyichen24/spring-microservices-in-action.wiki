@@ -86,3 +86,6 @@ The `filterOrder()` method is to define the order of execution across multiple f
 
 ### Criteria
 The `shouldFilter()` method is to define the filter will be invoked or not. Returning `true` will be invoked and return `false` to avoid to be invoked. 
+
+### Action
+The `run()` method is the core method of a filter class and it defines the behavior of the filter if the criteria is met. The return value is optional and it can be `null` if nothing needs to be returned.
