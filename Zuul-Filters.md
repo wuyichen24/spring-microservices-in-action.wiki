@@ -89,3 +89,9 @@ The `shouldFilter()` method is to define the filter will be invoked or not. Retu
 
 ### Action
 The `run()` method is the core method of a filter class and it defines the behavior of the filter if the criteria is met. The return value is optional and it can be `null` if nothing needs to be returned.
+
+---
+
+## References
+- [Netflix/zuul - How it Works](https://github.com/Netflix/zuul/wiki/How-it-Works)
+- [ZuulFilter Javadoc](http://netflix.github.io/zuul/javadoc/zuul-core/com/netflix/zuul/ZuulFilter.html)
