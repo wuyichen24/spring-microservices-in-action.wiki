@@ -60,12 +60,12 @@ public class YourFilter extends ZuulFilter{
 
 For the `ZuulFilter` interface, there are 4 methods need to be overridden:
 
-| Method | Description |
-| -------- | --- |
-| `public String filterType()` | **Type**: Define the filter type. |
-| `public int filterOrder()` | **Execution Order**: Define the order of execution across multiple filters. |
-| `public boolean shouldFilter()` | **Criteria**: Define the filter will be invoked or not. |
-| `public Object run()` | **Action**: The action to be executed if the criteria is met. |
+| Topic | Method | Description |
+| --- | -------- | --- |
+| [**Type**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Zuul-Filters#type) | `public String filterType()` | Define the filter type. |
+| [**Execution Order**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Zuul-Filters#execution-order) | `public int filterOrder()` | Define the order of execution across multiple filters. |
+| [**Criteria**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Zuul-Filters#criteria) | `public boolean shouldFilter()` | Define the filter will be invoked or not. |
+| [**Action**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Zuul-Filters#action) | `public Object run()` | The action to be executed if the criteria is met. |
 
 ### Type
 The `filterType()` method is to classify the type of the filter. There are several types and the corresponding string for the return value:
