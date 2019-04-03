@@ -71,7 +71,7 @@ For the `ZuulFilter` interface, there are 4 methods need to be overridden:
 The `filterType()` method is to filterType() classify the type of the filter. There are several types and the corresponding string for the return value:
 
 | Type | Return Value |
-| --- | --- |
+| ----- | --- |
 | Pre filter | pre |
 | Post filter | post |
 | Route filter | route |
