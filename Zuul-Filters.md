@@ -72,8 +72,8 @@ The `filterType()` method is to filterType() classify the type of the filter. Th
 
 | Type | Return Value |
 | --- | --- |
-| Pre filter | pre |
-| Post filter | post |
-| Route filter | route |
-| Error filter | error |
-| Static response filter | static |
+| Pre filter | `pre` |
+| Post filter | `post` |
+| Route filter | `route` |
+| Error filter | `error` |
+| Static response filter | `static` |
