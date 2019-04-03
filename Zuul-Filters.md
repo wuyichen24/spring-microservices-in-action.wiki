@@ -68,7 +68,7 @@ For the `ZuulFilter` interface, there are 4 methods need to be overridden:
 | `public Object run()` | **Action**: The action to be executed if the criteria is met. |
 
 ### Type
-The `filterType()` method is to filterType() classify the type of the filter. There are several types and the corresponding string for the return value:
+The `filterType()` method is to classify the type of the filter. There are several types and the corresponding string for the return value:
 
 | Type | Return Value |
 | --- | --- |
