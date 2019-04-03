@@ -77,3 +77,9 @@ The `filterType()` method is to classify the type of the filter. There are sever
 | Route filter | `route` |
 | Error filter | `error` |
 | Static response filter | `static` |
+
+### Execution Order
+The `filterOrder()` method is to define the order of execution across multiple filters. The return value should be `int` and there are several rules applies to it:
+- The filter with the smaller filterOrder will be executed first.
+- Filters may have the same filterOrder if precedence is not important for a filter.
+- filterOrders do not need to be sequential.
