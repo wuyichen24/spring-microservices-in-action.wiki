@@ -83,3 +83,6 @@ The `filterOrder()` method is to define the order of execution across multiple f
 - The filter with the smaller filterOrder will be executed first.
 - Filters may have the same filterOrder if precedence is not important for a filter.
 - filterOrders do not need to be sequential.
+
+### Criteria
+The `shouldFilter()` method is to define the filter will be invoked or not. Returning `true` will be invoked and return `false` to avoid to be invoked. 
