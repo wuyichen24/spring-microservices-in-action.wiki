@@ -23,5 +23,5 @@
 | 3 | Zuul Server | Provide the service gateway functionality | Eureka Server | Special Routes Service |
 | 4 | Organization Service |  | Eureka Server, Config Server | None |
 | 5 | Licensing Service |  | Eureka Server, Config Server | Organization Service |
-| 6 | Special Routes Service |  | Eureka Server, Config Server | None |
+| 6 | Special Routes Service | Provide an alternate endpoint for a certain service | Eureka Server, Config Server | None |
 | 7 | Authentication Service |  | Eureka Server, Config Server | None |
