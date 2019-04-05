@@ -10,4 +10,4 @@ Provide an alternate endpoint for a certain service.
 ## Available API Calls
 | Method | URL | Description |
 |---|---|---|
-| GET | http://localhost:8040/v1/route/abtesting/{application name} | Get all the alternate endpoint for a certain application service |
+| GET | http://localhost:8040/v1/route/abtesting/{application_name} | Get all the alternate endpoint for a certain application service |
