@@ -12,7 +12,7 @@
 |---|---|---|---|
 | Licensing Service | licensing-service | licensingservice | 8080 |
 | Organization Service | organization-service | organizationservice | 8060 |
-| Authentication Service | authentication-service | authenticationservice | |
+| Authentication Service | authentication-service | authenticationservice | 8901 |
 | Specialroutes Service | specialroutes-service | specialroutesservice | 8040 |
 
 ## The order of starting different servers and services
