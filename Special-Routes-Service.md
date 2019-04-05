@@ -6,3 +6,8 @@ Provide an alternate endpoint for a certain service.
 - Spring Data JPA
 - Netflix Eureka
 - Netflix Hystrix
+
+## Available API Calls
+| Method | URL | Description |
+|---|---|---|
+| GET | http://localhost:8040/v1/route/abtesting/{application name} | Get all the alternate endpoint for a certain application service |
