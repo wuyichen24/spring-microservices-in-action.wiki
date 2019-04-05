@@ -16,11 +16,12 @@
 | Specialroutes Service | specialroutes-service | specialroutesservice | 8040 |
 
 ## The order of starting different servers and services
-| No. | Server/Service Name | Description | Dependencies |
-|---|---|---|---|
-| 1 | Config Server | Provide the configuration parameters for other services | None |
-| 1 | Eureka Server | Provide the service discovery functionality | None |
-| 3 | Zuul Server | Provide the service gateway functionality | 1. Eureka Server |
-| 4 | Organization Service |  | 1. Config Server 2. Eureka Server |
-| 5 | Licensing Service |  | 1. Config Server 2. Eureka Server 3. Organization Service |
-| 6 | Special Routes Service |  | 1. Config Server 2. Eureka Server |
+| No. | Server/Service Name | Description | Hard Dependencies | Soft Dependencies |
+|---|---|---|---|---|
+| 1 | Config Server | Provide the configuration parameters for other services | None | None |
+| 1 | Eureka Server | Provide the service discovery functionality | None | None |
+| 3 | Zuul Server | Provide the service gateway functionality | Eureka Server | Special Routes Service |
+| 4 | Organization Service |  | Eureka Server, Config Server | None |
+| 5 | Licensing Service |  | Eureka Server, Config Server | Organization Service |
+| 6 | Special Routes Service |  | Eureka Server, Config Server | None |
+| 7 | Authentication Service |  | Eureka Server, Config Server | None |
