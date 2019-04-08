@@ -127,7 +127,7 @@ public class WebSecurityConfigurer extends WebSecurityConfigurerAdapter {
 (Need to do)
 
 ---
-
+## Configure the protected service
 ### Set dependencies
 **build.gradle**
 ```gradle
