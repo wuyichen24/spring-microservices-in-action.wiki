@@ -10,6 +10,7 @@ The service discovery engine which could register and de-register services with 
 - Licensing Service
 - Organization Service
 - Special Routes Service
+- Authentication Service
 
 ## Eureka Dashboard
 You can use your web browser to check the detailed information about your Eureka server:
