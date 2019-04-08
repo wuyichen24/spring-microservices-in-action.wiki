@@ -44,8 +44,8 @@ security:
 
 ### Set the client application's credential
 For storing client application's credential, it can be stored in
-- [Memory (hard coded in code)]()
-- [Database]()
+- [Memory (hard coded in code)](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#store-in-memory)
+- [Database](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#store-in-database)
 
 ### Store in memory
 
