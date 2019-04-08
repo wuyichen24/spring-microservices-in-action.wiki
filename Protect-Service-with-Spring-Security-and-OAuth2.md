@@ -162,3 +162,42 @@ public class Application {
 	}
 }
 ```
+
+### Define permissions
+You can give permissions to:
+- Authenticated users
+- A group of users with certain role
+
+### Give permissions to all authenticated users
+
+**ResourceServerConfiguration.java**
+```java
+@Configuration
+public class ResourceServerConfiguration extends ResourceServerConfigurerAdapter {
+    @Override
+    public void configure(HttpSecurity http) throws Exception{
+        http
+                .authorizeRequests()
+                .anyRequest()
+                .authenticated();
+    }
+}
+```
+
+### Give permissions to a group of users with certain role
+
+**ResourceServerConfiguration.java**
+```java
+@Configuration
+public class ResourceServerConfiguration extends ResourceServerConfigurerAdapter {
+    @Override
+    public void configure(HttpSecurity http) throws Exception{
+        http
+                .authorizeRequests()
+                .antMatchers(HttpMethod.DELETE, "/v1/organizations/**")
+                .hasRole("ADMIN")                                        // Only ADMIN role have the permission to do DELETE operations
+                .anyRequest()
+                .authenticated();
+    }
+}
+```
