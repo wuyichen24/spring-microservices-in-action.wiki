@@ -1,10 +1,15 @@
 ## Overview
 For protecting your services with Spring Security and OAuth2, you need to do several things
-- [**Configure the authentication service**]()
-   - [Set dependencies]()
-   - [Change the application configuration]()
-   - [Set the client application's credential]()
-   - [Set the client users' credentials and permissions]()
+- [**Configure the authentication service**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#configure-the-authentication-service)
+   - [Set dependencies](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#set-dependencies)
+   - [Change the application configuration](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#change-the-application-configuration)
+   - [Set the client application's credential](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#set-the-client-applications-credential)
+      - [Store in memory](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#store-in-memory)
+	  - [Store in database](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#store-in-database)
+   - [Set the client users' credentials and permissions](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#set-the-client-users-credentials-and-permissions)
+      - [Store in memory](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#store-in-memory-1)
+	  - [Store in database](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#store-in-database-1)
+	  - [Store in LDAP server](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#store-in-ldap-server)
 - [**Configure the protected service**]()
 
 ---
