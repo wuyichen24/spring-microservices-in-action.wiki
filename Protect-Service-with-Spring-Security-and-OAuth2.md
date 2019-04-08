@@ -11,6 +11,10 @@ For protecting your services with Spring Security and OAuth2, you need to do sev
 	  - [Store in database](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#store-in-database-1)
 	  - [Store in LDAP server](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#store-in-ldap-server)
 - [**Configure the protected service**]()
+   - [Set dependencies]()
+   - [Change the application configuration]()
+   - [Add the annotation to the bootstrap class]()
+   - [Define permissions]()
 
 ---
 
