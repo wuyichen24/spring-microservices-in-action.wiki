@@ -198,6 +198,8 @@ public class Application {
 }
 ```
 
+---
+
 ### Define permissions
 You can give permissions to:
 - Authenticated users
