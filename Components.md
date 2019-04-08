@@ -8,6 +8,7 @@
 | Zuul Server | zuul-server | zuulservice | 5555 |
 
 ## Services
+
 | Official Name | Directory Name | Application Name | Port |
 |---|---|---|---|
 | Licensing Service | licensing-service | licensingservice | 8080 |
@@ -16,6 +17,7 @@
 | Specialroutes Service | specialroutes-service | specialroutesservice | 8040 |
 
 ## The order of starting different servers and services
+
 | No. | Server/Service Name | Description | Hard Dependencies | Soft Dependencies |
 |---|---|---|---|---|
 | 1 | Config Server | Provide the configuration parameters for other services | None | None |
@@ -25,3 +27,12 @@
 | 5 | Licensing Service |  | Eureka Server, Config Server | Organization Service |
 | 6 | Special Routes Service | Provide an alternate endpoint for a certain service | Eureka Server, Config Server | None |
 | 7 | Authentication Service |  | Eureka Server, Config Server | None |
+
+## Database
+| Table | Belong to Server/Service |
+|---|---|
+| licenses | Licensing Service |
+| organizations | Organization Service |
+| users | Authentication Service |
+| user_roles | Authentication Service |
+| user_orgs | Authentication Service |
