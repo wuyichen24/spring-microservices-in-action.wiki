@@ -12,3 +12,8 @@ Authenticate the user credentials and issue an access token.
 | Method | URL | Description |
 |---|---|---|
 | Post | http://localhost:8901/auth/oauth/token | Get an access token |
+
+## Database Table(s)
+- users
+- user_roles
+- user_orgs
