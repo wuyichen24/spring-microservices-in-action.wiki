@@ -6,3 +6,22 @@ For protecting your services with Spring Security and OAuth2, you need to do sev
    - [Set the client application]()
    - [Set the client users]()
 - [**Configure the protected service**]()
+
+---
+
+## Configure the authentication service
+### Set dependencies
+
+**build.gradle**
+```gradle
+dependencies {
+    // Spring Security and OAuth2
+    compile group: 'org.springframework.cloud',          name: 'spring-cloud-security'
+    compile group: 'org.springframework.security.oauth', name: 'spring-security-oauth2',       version: '2.1.3.RELEASE'
+
+    // For storing credentials and permissions in database
+    compile group: 'org.springframework.boot',           name: 'spring-boot-starter-data-jpa', version: '1.5.0.RELEASE'
+    compile group: 'org.springframework.boot',           name: 'spring-boot-autoconfigure',    version: '1.5.0.RELEASE'
+    compile group: 'mysql',                              name: 'mysql-connector-java',         version: '5.1.38'
+}
+```
