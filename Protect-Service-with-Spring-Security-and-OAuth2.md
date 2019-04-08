@@ -18,6 +18,7 @@ For protecting your services with Spring Security and OAuth2, you need to do sev
    - [Define permissions](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#define-permissions)
       - [Give permissions to all authenticated users](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#give-permissions-to-all-authenticated-users)
       - [Give permissions to a group of users with certain role](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#give-permissions-to-a-group-of-users-with-certain-role)
+   - [Verify: Send the HTTP request to the protected service with the access token]()
 
 ---
 
@@ -141,7 +142,7 @@ We will hit the endpoint of the authentication service to get the access token.
    - Type: Basic Auth
    - Username: eagleeye
    - Password: thisissecret
-- **Body**
+- **Body**:
 
    | Key | Value |
    |---|---|
@@ -149,7 +150,7 @@ We will hit the endpoint of the authentication service to get the access token.
    | scope | webclient |
    | username | john.carnell |
    | password | password1 |
-After shooting the request to the authentication service with the credential, it will return the access token:
+After sending the HTTP request to the authentication service with the credential, it will return the access token:
 ```json
 {
     "access_token": "945ab1d3-beec-4e57-839b-bee7ef2cb167",
@@ -159,6 +160,7 @@ After shooting the request to the authentication service with the credential, it
     "scope": "webclient"
 }
 ```
+The value `945ab1d3-beec-4e57-839b-bee7ef2cb167` is the access token.
 
 ---
 
@@ -238,3 +240,15 @@ public class ResourceServerConfiguration extends ResourceServerConfigurerAdapter
     }
 }
 ```
+
+---
+
+### Verify: Send the HTTP request to the protected service with the access token
+After setting up the protected service, when you sent a HTTP request to that protected service, the header of the request should contain the access token.
+- **URL**: http://localhost:8060/v1/organizations/e254f8c-c442-4ebe-a82a-e2fc1d1ff78a
+- **Method**: GET
+- **Headers**:
+
+| Key | Value |
+|---|---|
+| Authorization | Bearer 945ab1d3-beec-4e57-839b-bee7ef2cb167 |
