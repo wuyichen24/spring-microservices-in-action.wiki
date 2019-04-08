@@ -42,7 +42,7 @@ For storing client application's credential, it can be stored in
 - [Memory (hard coded in code)]()
 - [Database]()
 
-#### Store in memory
+### Store in memory
 
 **OAuth2Config.java**
 ```java
@@ -72,7 +72,7 @@ public class OAuth2Config extends AuthorizationServerConfigurerAdapter {
 }
 ```
 
-#### Store in database
+### Store in database
 (Need to do)
 
 ### Set the client users' credentials and permissions
@@ -81,7 +81,7 @@ For storing client users' credentials and permissions, it can be stored in
 - [Database]()
 - [LDAP server]()
 
-#### Store in memory
+### Store in memory
 
 **WebSecurityConfigurer.java**
 ```java
@@ -111,8 +111,8 @@ public class WebSecurityConfigurer extends WebSecurityConfigurerAdapter {
 }
 ````
 
-#### Store in database
+### Store in database
 (Need to do)
 
-#### Store in LDAP server
+### Store in LDAP server
 (Need to do)
