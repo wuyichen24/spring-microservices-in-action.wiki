@@ -25,3 +25,8 @@ dependencies {
     compile group: 'mysql',                              name: 'mysql-connector-java',         version: '5.1.38'
 }
 ```
+
+### Change the application configuration
+After Spring Boot 1.5, the order of the OAuth2 resource filter has been changed. So you need to restore it to the original default value. Otherwise when you hit the URL: `http://localhost:8901/auth/user` to retrieve the user information, it will return a login page rather than the user information in JSON.
+
+```
