@@ -1,7 +1,7 @@
 ## Overview
 - [Servers](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#servers)
 - [Services](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#services)
-- [Server/Service Starting Dependencies](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#the-order-of-starting-different-servers-and-services)
+- [Server/Service Starting Dependencies](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#serverservice-starting-dependencies)
 - [Database](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#database)
 
 ## Servers
