@@ -3,8 +3,8 @@ For protecting your services with Spring Security and OAuth2, you need to do sev
 - [**Configure the authentication service**]()
    - [Set dependencies]()
    - [Change the application configuration]()
-   - [Set the client application]()
-   - [Set the client users]()
+   - [Set the client application's credential]()
+   - [Set the client users' credentials and permissions]()
 - [**Configure the protected service**]()
 
 ---
@@ -36,3 +36,83 @@ security:
     resource:
       filter-order: 3
 ```
+
+### Set the client application's credential
+For storing client application's credential, it can be stored in
+- [Memory (hard coded in code)]()
+- [Database]()
+
+#### Store in memory
+
+**OAuth2Config.java**
+```java
+@Configuration
+public class OAuth2Config extends AuthorizationServerConfigurerAdapter {
+    @Autowired
+    private AuthenticationManager authenticationManager;
+
+    @Autowired
+    private UserDetailsService userDetailsService;
+
+    @Override
+    public void configure(ClientDetailsServiceConfigurer clients) throws Exception {            // Define what client applications are registered with the service
+        clients.inMemory()                                                                      // Store the application information in memory
+                .withClient("eagleeye")                                                         // Specify which client application will register
+                .secret("thisissecret")                                                         // Specify the secret which will be used to get the access token
+                .authorizedGrantTypes("refresh_token", "password", "client_credentials")        // Provide a list of the authorization grant types that will be supported by the service
+                .scopes("webclient", "mobileclient");                                           // Define the types of the client applications can get the access token from the service
+    }
+
+    @Override
+    public void configure(AuthorizationServerEndpointsConfigurer endpoints) throws Exception {
+    	endpoints
+    			.authenticationManager(authenticationManager)
+    			.userDetailsService(userDetailsService);
+    }
+}
+```
+
+#### Store in database
+(Need to do)
+
+### Set the client users' credentials and permissions
+For storing client users' credentials and permissions, it can be stored in
+- [Memory (hard coded in code)]()
+- [Database]()
+- [LDAP server]()
+
+#### Store in memory
+
+**WebSecurityConfigurer.java**
+```java
+@Configuration
+public class WebSecurityConfigurer extends WebSecurityConfigurerAdapter {
+	@Override
+    @Bean
+    public AuthenticationManager authenticationManagerBean() throws Exception {
+        return super.authenticationManagerBean();
+    }
+
+	@Override
+    @Bean
+    public UserDetailsService userDetailsServiceBean() throws Exception {
+        return super.userDetailsServiceBean();
+    }
+
+
+    @Override
+    protected void configure(AuthenticationManagerBuilder auth) throws Exception {
+        auth
+                .inMemoryAuthentication()
+                .withUser("john.carnell").password("password1").roles("USER")                 // Define the first user: john.carnell with the password "password1" and the role "USER"
+                .and()
+                .withUser("william.woodward").password("password2").roles("USER", "ADMIN");   // Define the second user: william.woodward with the password "password2" and the role "ADMIN"
+    }
+}
+````
+
+#### Store in database
+(Need to do)
+
+#### Store in LDAP server
+(Need to do)
