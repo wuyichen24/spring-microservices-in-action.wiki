@@ -42,6 +42,7 @@ public class ZuulServerApplication {
 
 ## Integrate Zuul server with Eureka server
 You can integrate the Zuul server with the Eureka server so that the Zuul server can use the Eureka server as the lookup reference of downstream services.
+![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/zuul_eureka_integration.png)
 
 **application.yml**
 ```yml
