@@ -1,7 +1,7 @@
 ## Overview
 - [Servers](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#servers)
 - [Services](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#services)
-- [The order of starting different servers and services](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#the-order-of-starting-different-servers-and-services)
+- [Server/Service Starting Dependencies](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#the-order-of-starting-different-servers-and-services)
 - [Database](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#database)
 
 ## Servers
@@ -22,7 +22,7 @@
 | Authentication Service | authentication-service | authenticationservice | 8901 |
 | Specialroutes Service | specialroutes-service | specialroutesservice | 8040 |
 
-## The order of starting different servers and services
+## Server/Service Starting Dependencies
 
 | No. | Server/Service Name | Description | Hard Dependencies | Soft Dependencies |
 |---|---|---|---|---|
