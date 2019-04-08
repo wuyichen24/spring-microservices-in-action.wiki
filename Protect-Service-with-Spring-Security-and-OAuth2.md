@@ -128,6 +128,8 @@ public class WebSecurityConfigurer extends WebSecurityConfigurerAdapter {
 
 ---
 ## Configure the protected service
+In this example, we will use the organization service as a protected service.
+
 ### Set dependencies
 **build.gradle**
 ```gradle
