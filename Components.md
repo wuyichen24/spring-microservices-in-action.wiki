@@ -1,3 +1,9 @@
+## Overview
+- [Servers](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#servers)
+- [Services](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#services)
+- [The order of starting different servers and services](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#the-order-of-starting-different-servers-and-services)
+- [Database](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#database)
+
 ## Servers
 
 | Official Name | Directory Name | Application Name | Port |
@@ -29,6 +35,7 @@
 | 7 | Authentication Service |  | Eureka Server, Config Server | None |
 
 ## Database
+
 | Table | Belong to Server/Service |
 |---|---|
 | licenses | Licensing Service |
