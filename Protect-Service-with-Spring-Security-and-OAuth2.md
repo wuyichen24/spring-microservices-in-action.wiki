@@ -11,11 +11,13 @@ For protecting your services with Spring Security and OAuth2, you need to do sev
 	  - [Store in database](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#store-in-database-1)
 	  - [Store in LDAP server](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#store-in-ldap-server)
    - [Generate the access token]()
-- [**Configure the protected service**]()
-   - [Set dependencies]()
-   - [Change the application configuration]()
-   - [Add the annotation to the bootstrap class]()
-   - [Define permissions]()
+- [**Configure the protected service**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#configure-the-protected-service)
+   - [Set dependencies](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#set-dependencies-1)
+   - [Change the application configuration](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#change-the-application-configuration-1)
+   - [Add the annotation to the bootstrap class](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#add-the-annotation-to-the-bootstrap-class)
+   - [Define permissions](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#define-permissions)
+      - [Give permissions to all authenticated users](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#give-permissions-to-all-authenticated-users)
+      - [Give permissions to a group of users with certain role](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#give-permissions-to-a-group-of-users-with-certain-role)
 
 ---
 
