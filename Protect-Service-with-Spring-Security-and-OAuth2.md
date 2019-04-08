@@ -125,3 +125,38 @@ public class WebSecurityConfigurer extends WebSecurityConfigurerAdapter {
 
 ### Store in LDAP server
 (Need to do)
+
+---
+
+### Set dependencies
+**build.gradle**
+```gradle
+dependencies {
+    // Spring Security and OAuth2
+    compile group: 'org.springframework.cloud',          name: 'spring-cloud-security'
+    compile group: 'org.springframework.security.oauth', name: 'spring-security-oauth2',       version: '2.1.3.RELEASE'
+}
+```
+
+### Change the application configuration
+You need to let the protected service know where is the authentication service which can validate the OAuth2 access token.
+
+**application.yml**
+```yml
+security:
+  oauth2:
+    resource:
+      userInfoUri: http://localhost:8901/auth/user     # This is the URL to validate the access token
+```
+
+### Add the annotation to the bootstrap class
+
+**Application.java**
+```java
+@EnableResourceServer                           // Enable this service as the protected resource by OAuth2
+public class Application {
+	public static void main(String[] args) {
+	    SpringApplication.run(Application.class, args);
+	}
+}
+```
