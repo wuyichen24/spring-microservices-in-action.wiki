@@ -10,6 +10,7 @@ For protecting your services with Spring Security and OAuth2, you need to do sev
       - [Store in memory](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#store-in-memory-1)
 	  - [Store in database](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#store-in-database-1)
 	  - [Store in LDAP server](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#store-in-ldap-server)
+   - [Generate the access token]()
 - [**Configure the protected service**]()
    - [Set dependencies]()
    - [Change the application configuration]()
@@ -84,6 +85,8 @@ public class OAuth2Config extends AuthorizationServerConfigurerAdapter {
 ### Store in database
 (Need to do)
 
+---
+
 ### Set the client users' credentials and roles
 For storing client users' credentials and roles, it can be stored in
 - [Memory (hard coded in code)]()
@@ -127,6 +130,26 @@ public class WebSecurityConfigurer extends WebSecurityConfigurerAdapter {
 (Need to do)
 
 ---
+
+### Generate the access token
+We will hit the endpoint of the authentication service to get the access token.
+- **URL**: http://localhost:8901/auth/oauth/token
+- **Method**: POST
+- **Authentication**
+   - Type: Basic Auth
+   - Username: eagleeye
+   - Password: thisissecret
+- **Body**
+
+   | Key | Value |
+   |---|---|
+   | grant_type | password |
+   | scope | webclient |
+   | username | john.carnell |
+   | password | password1 |
+
+---
+
 ## Configure the protected service
 In this example, we will use the organization service as a protected service.
 
