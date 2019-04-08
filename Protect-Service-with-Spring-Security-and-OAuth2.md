@@ -147,6 +147,16 @@ We will hit the endpoint of the authentication service to get the access token.
    | scope | webclient |
    | username | john.carnell |
    | password | password1 |
+After shooting the request to the authentication service with the credential, it will return the access token:
+```json
+{
+    "access_token": "945ab1d3-beec-4e57-839b-bee7ef2cb167",
+    "token_type": "bearer",
+    "refresh_token": "fca36d96-debb-430d-a7d1-adcffe512034",
+    "expires_in": 43199,
+    "scope": "webclient"
+}
+```
 
 ---
 
