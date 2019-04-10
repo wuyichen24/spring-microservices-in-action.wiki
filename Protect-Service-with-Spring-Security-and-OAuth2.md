@@ -18,8 +18,8 @@ For protecting your services with Spring Security and OAuth2, you need to do sev
    - [Define permissions](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#define-permissions)
       - [Give permissions to all authenticated users](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#give-permissions-to-all-authenticated-users)
       - [Give permissions to a group of users with certain role](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#give-permissions-to-a-group-of-users-with-certain-role)
-   - [Verify: Send the HTTP request to the protected service with the access token](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#references)
-- [**References**]
+   - [Verify: Send the HTTP request to the protected service with the access token](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#verify-send-the-http-request-to-the-protected-service-with-the-access-token)
+- [**References**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#references)
 
 ---
 
