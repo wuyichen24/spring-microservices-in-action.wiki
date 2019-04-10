@@ -28,8 +28,8 @@ dependencies {
     compile group: 'org.springframework.cloud',          name: 'spring-cloud-security'
     compile group: 'org.springframework.security.oauth', name: 'spring-security-oauth2',       version: '2.1.3.RELEASE'
 	
-	// Spring Security JWT
-	compile group: 'org.springframework.security',       name: 'spring-security-jwt',               version: '1.0.0.RELEASE'
+    // Spring Security JWT
+    compile group: 'org.springframework.security',       name: 'spring-security-jwt',          version: '1.0.0.RELEASE'
 
     // For storing credentials and roles in database
     compile group: 'org.springframework.boot',           name: 'spring-boot-starter-data-jpa', version: '1.5.0.RELEASE'
