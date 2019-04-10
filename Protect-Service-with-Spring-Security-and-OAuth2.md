@@ -171,6 +171,7 @@ The value `945ab1d3-beec-4e57-839b-bee7ef2cb167` is the access token.
 In this example, we will use the organization service as a protected service.
 
 ### Set dependencies
+
 **build.gradle**
 ```gradle
 dependencies {
