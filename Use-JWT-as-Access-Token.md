@@ -217,6 +217,8 @@ dependencies {
 }
 ```
 
+---
+
 ### Add the logic of creating, signing and translating JWT token
 Similar to the `JWTTokenStoreConfig.java` in the authentication service, the protected service needs the `JWTTokenStoreConfig.java` to define the logic of creating, signing and translating JWT token.
 
@@ -251,8 +253,10 @@ public class JWTTokenStoreConfig {
 }
 ```
 
+---
+
 ### Define permissions
-For the protected servicr, you still need to define the permissions about who or which role can access the protected service.
+For the protected service, you still need to define the permissions about who or which role can access the protected service.
 
 - ***Give permissions to all authenticated users***:
 
