@@ -254,7 +254,7 @@ public class JWTTokenStoreConfig {
 ### Define permissions
 For the protected servicr, you still need to define the permissions about who or which role can access the protected service.
 
-Give permissions to all authenticated users:
+- ***Give permissions to all authenticated users***:
 
 **ResourceServerConfiguration.java**
 ```java
@@ -270,7 +270,7 @@ public class ResourceServerConfiguration extends ResourceServerConfigurerAdapter
 }
 ```
 
-Give permissions to a group of users with certain role:
+- ***Give permissions to a group of users with certain role***:
 
 **ResourceServerConfiguration.java**
 ```java
