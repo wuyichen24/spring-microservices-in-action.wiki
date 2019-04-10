@@ -202,3 +202,88 @@ After sending the HTTP request to the authentication service with the credential
 ---
 
 ## Configure the protected service
+### Set dependencies
+Besides the Spring Security library and the OAuth2 library, the Spring Security JWT library needs to be added.
+
+**build.gradle**
+```gradle
+dependencies {
+    // Spring Security and OAuth2
+    compile group: 'org.springframework.cloud',          name: 'spring-cloud-security'
+    compile group: 'org.springframework.security.oauth', name: 'spring-security-oauth2',       version: '2.1.3.RELEASE'
+	
+	// Spring Security JWT
+	compile group: 'org.springframework.security',       name: 'spring-security-jwt',          version: '1.0.0.RELEASE'
+}
+```
+
+### Add the logic of creating, signing and translating JWT token
+Similar to the `JWTTokenStoreConfig.java` in the authentication service, the protected service needs the `JWTTokenStoreConfig.java` to define the logic of creating, signing and translating JWT token.
+
+**JWTTokenStoreConfig.java**
+```java
+@Configuration
+public class JWTTokenStoreConfig {
+    @Autowired
+    private ServiceConfig serviceConfig;
+
+    //JWT
+    @Bean
+    public TokenStore tokenStore() {
+        return new JwtTokenStore(jwtAccessTokenConverter());
+    }
+
+    @Bean
+    @Primary
+    public DefaultTokenServices tokenServices() {
+        DefaultTokenServices defaultTokenServices = new DefaultTokenServices();
+        defaultTokenServices.setTokenStore(tokenStore());
+        defaultTokenServices.setSupportRefreshToken(true);
+        return defaultTokenServices;
+    }
+
+    @Bean
+    public JwtAccessTokenConverter jwtAccessTokenConverter() {
+        JwtAccessTokenConverter converter = new JwtAccessTokenConverter();
+        converter.setSigningKey(serviceConfig.getJwtSigningKey());
+        return converter;
+    }
+}
+```
+
+### Define permissions
+For the protected servicr, you still need to define the permissions about who or which role can access the protected service.
+
+Give permissions to all authenticated users:
+
+**ResourceServerConfiguration.java**
+```java
+@Configuration
+public class ResourceServerConfiguration extends ResourceServerConfigurerAdapter {
+    @Override
+    public void configure(HttpSecurity http) throws Exception{
+        http
+                .authorizeRequests()
+                .anyRequest()
+                .authenticated();
+    }
+}
+```
+
+Give permissions to a group of users with certain role:
+
+**ResourceServerConfiguration.java**
+```java
+@Configuration
+public class ResourceServerConfiguration extends ResourceServerConfigurerAdapter {
+    @Override
+    public void configure(HttpSecurity http) throws Exception{
+        http
+                .authorizeRequests()
+                .antMatchers(HttpMethod.DELETE, "/v1/organizations/**")
+                .hasRole("ADMIN")                                        // Only ADMIN role have the permission to do DELETE operations
+                .anyRequest()
+                .authenticated();
+    }
+}
+```
