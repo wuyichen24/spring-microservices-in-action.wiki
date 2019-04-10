@@ -52,3 +52,118 @@ signing:
 ```yml
 signing.key: "345345fsdfsf5345"
 ```
+
+---
+
+### Define the logic of creating, signing and translating JWT token
+
+**JWTTokenStoreConfig.java**
+```java
+@Configuration
+public class JWTTokenStoreConfig {
+    @Autowired
+    private ServiceConfig serviceConfig;
+
+    /**
+     * Create a new JWT token store.
+     * 
+     * @return  The {@code TokenStore} object.
+     */
+    @Bean
+    public TokenStore tokenStore() {
+        return new JwtTokenStore(jwtAccessTokenConverter());
+    }
+
+    /**
+     * Generate token services.
+     * 
+     * <p>This method will use the Spring security’s default token services 
+     * implementation which tokens will be generated as random UUID values.
+     * 
+     * @return  The {@code DefaultTokenServices} object.
+     */
+    @Bean
+    @Primary
+    public DefaultTokenServices tokenServices() {
+        DefaultTokenServices defaultTokenServices = new DefaultTokenServices();
+        defaultTokenServices.setTokenStore(tokenStore());
+        defaultTokenServices.setSupportRefreshToken(true);
+        return defaultTokenServices;
+    }
+
+    /**
+     * Generate the converter for translating the token.
+     * 
+     * @return  The {@code JwtAccessTokenConverter} object with the signing 
+     *          key.
+     */
+    @Bean
+    public JwtAccessTokenConverter jwtAccessTokenConverter() {
+        JwtAccessTokenConverter converter = new JwtAccessTokenConverter();
+        converter.setSigningKey(serviceConfig.getJwtSigningKey());           // Set the signing key that will be used to sign your token (define in configuration)
+        return converter;
+    }
+
+    /**
+     * Create a new JWT token enhancer.
+     * 
+     * <p>The {@code JWTTokenEnhancer} class will help on adding custom fields 
+     * into a JWT token. Currently, the organization Id field is added into 
+     * the JWT token.
+     * 
+     * @return  The {@code TokenEnhancer} object.
+     */
+    @Bean
+    public TokenEnhancer jwtTokenEnhancer() {
+        return new JWTTokenEnhancer();
+    }
+}
+```
+---
+
+### Hook the authentication service with the logic of JWT token
+
+**JWTOAuth2Config.java**
+```java
+@Configuration
+public class JWTOAuth2Config extends AuthorizationServerConfigurerAdapter {
+    @Autowired
+    private AuthenticationManager authenticationManager;
+
+    @Autowired
+    private UserDetailsService userDetailsService;
+
+    @Autowired
+    private TokenStore tokenStore;
+
+    @Autowired
+    private DefaultTokenServices tokenServices;
+
+    @Autowired
+    private JwtAccessTokenConverter jwtAccessTokenConverter;
+
+    @Autowired
+    private TokenEnhancer jwtTokenEnhancer;
+
+    @Override
+    public void configure(AuthorizationServerEndpointsConfigurer endpoints) throws Exception {
+        TokenEnhancerChain tokenEnhancerChain = new TokenEnhancerChain();
+        tokenEnhancerChain.setTokenEnhancers(Arrays.asList(jwtTokenEnhancer, jwtAccessTokenConverter));   // Spring Security allows you to hook multiple token enhancers
+
+        endpoints.tokenStore(tokenStore)                                                                  // The JWTTokenStoreConfig.tokenStore() will be injected in here
+                .accessTokenConverter(jwtAccessTokenConverter)                                            // The JWTTokenStoreConfig.jwtAccessTokenConverter() will be injected in here
+                .tokenEnhancer(tokenEnhancerChain)                                                        // The chain of token enhancers will be passed into the endpoint
+                .authenticationManager(authenticationManager)
+                .userDetailsService(userDetailsService);
+    }
+    
+    @Override
+    public void configure(ClientDetailsServiceConfigurer clients) throws Exception {                      // Define what client applications are registered with the service
+        clients.inMemory()                                                                                // Store the application information in memory
+                .withClient("eagleeye")                                                                   // Specify which client application will register
+                .secret("thisissecret")                                                                   // Specify the secret which will be used to get the access token
+                .authorizedGrantTypes("refresh_token", "password", "client_credentials")                  // Provide a list of the authorization grant types that will be supported by the service
+                .scopes("webclient", "mobileclient");                                                     // Define the types of the client applications can get the access token from the service
+    }
+}
+```
