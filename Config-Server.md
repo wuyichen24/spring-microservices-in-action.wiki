@@ -2,18 +2,19 @@
 Build an API endpoint which could return configuration parameters based on different services and different environments.
 
 ## Technique
-* Spring Cloud Configuration server
+- Spring Cloud Configuration server
 
 ## Provide configuration for following servers/services:
-* Licensing Service
-* Organization Service
-* Special Routes Service
+- Licensing Service
+- Organization Service
+- Special Routes Service
+- Authentication Service
 
 ## There are 2 ways to load your configuration:
-* The configuration service loads from your local file system.
-   * Search Location is defined by an absolute path.
-   * Search Location is defined by a relative path with classpath.
-* The configuration service loads from a git repository.
+- The configuration service loads from your local file system.
+   - Search Location is defined by an absolute path.
+   - Search Location is defined by a relative path with classpath.
+- The configuration service loads from a git repository.
 
 ## Available API Calls
 | Method | URL | Description |
