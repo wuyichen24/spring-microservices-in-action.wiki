@@ -4,7 +4,8 @@ Build an API endpoint which could return configuration parameters based on diffe
 ## Technique
 - Spring Cloud Configuration server
 
-## Provide configuration for following servers/services:
+## Provide configuration for following servers/services (See green lines):
+![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/whole_structure.png)
 - Licensing Service
 - Organization Service
 - Special Routes Service
