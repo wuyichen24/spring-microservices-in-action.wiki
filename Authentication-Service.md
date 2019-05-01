@@ -1,5 +1,5 @@
 ## Description
-Authenticate the user credentials and issue an access token.
+Issue and validate access tokens.
 
 ## Technique
 - **Spring Cloud Security**
