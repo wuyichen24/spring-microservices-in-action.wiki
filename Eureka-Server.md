@@ -5,7 +5,8 @@ The service discovery engine which could register and de-register services with 
 - Spring Cloud
 - Netflix Eureka
 
-## Services/Servers need to register with Eureka server:
+## Services/Servers need to register with Eureka server (See yellow lines):
+![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/whole_structure.png)
 - Zuul Server
 - Licensing Service
 - Organization Service
