@@ -1,3 +1,5 @@
+![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/whole_structure.png)
+
 ## Overview
 - [Servers](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#servers)
 - [Services](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#services)
