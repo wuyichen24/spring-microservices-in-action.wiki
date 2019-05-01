@@ -8,6 +8,9 @@ Authenticate the user credentials and issue an access token.
 - Netflix Eureka
 - Netflix Hystrix
 
+## Services/Servers protected by Autentication service:
+- Organization Service
+
 ## Available API Calls
 | Method | URL | Description |
 |---|---|---|
