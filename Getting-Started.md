@@ -42,7 +42,7 @@ syncLimit = 2
 
 #### Step 2.5: Start ZooKeeper server
 ```
-bin/zkServer.sh start
+sh bin/zkServer.sh start
 ```
 After executing this command, you should see the following message:
 ```
@@ -53,9 +53,9 @@ STARTED
 ```
 
 #### Other useful command
-- Start ZooKeeper client: `bin/zkCli.sh`
-- Stop ZooKeeper server: `bin/zkServer.sh stop`
-- Check ZooKeeper server status: `bin/zkServer.sh status`
+- Start ZooKeeper client: `sh bin/zkCli.sh`
+- Stop ZooKeeper server: `sh bin/zkServer.sh stop`
+- Check ZooKeeper server status: `sh bin/zkServer.sh status`
 
 ---
 
