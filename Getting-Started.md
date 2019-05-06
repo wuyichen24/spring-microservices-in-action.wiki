@@ -52,6 +52,11 @@ Using config: /Users/wuyichen/zookeeper-3.4.14/bin/../conf/zoo.cfg
 STARTED
 ```
 
+#### Other useful command
+- Start ZooKeeper client: `bin/zkCli.sh`
+- Stop ZooKeeper server: `bin/zkServer.sh stop`
+- Check ZooKeeper server status: `bin/zkServer.sh status`
+
 ---
 
 ## Install Apache Kafka
