@@ -1,6 +1,7 @@
 ## Overview
 - [Install Apache ZooKeeper](#install-apache-zookeeper)
 - [Install Apache Kafka](#install-apache-kafka)
+- [References](#references)
 
 ## Install Apache ZooKeeper
 ### Step 1: Verify Java Installation
@@ -54,3 +55,7 @@ STARTED
 ---
 
 ## Install Apache Kafka
+
+
+## References
+- [Zookeeper Installation - Tutorialspoint](https://www.tutorialspoint.com/zookeeper/zookeeper_installation.htm)
