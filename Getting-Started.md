@@ -3,5 +3,30 @@
 - [Install Apache Kafka](#install-apache-kafka)
 
 ## Install Apache ZooKeeper
+### Step 1: Verify Java Installation
+Use this command to verify the Java environment
+```
+java -version
+```
+
+### Step 2: Install ZooKeeper
+#### Step 2.1: Download ZooKeeper
+Use this [**link**](http://zookeeper.apache.org/releases.html) for downloading the latest version of ZooKeeper. 
+
+#### Step 2.2: Extract the tar file
+```
+tar -zxf zookeeper-3.4.14.tar.gz
+cd zookeeper-3.4.14
+```
+
+#### Step 2.3: Create a directory for data
+Create a directory for storing the snapshot
+```
+mkdir data
+```
+
+#### Step 2.4: Create configuration file
+
+---
 
 ## Install Apache Kafka
