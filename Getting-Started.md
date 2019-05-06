@@ -65,3 +65,5 @@ STARTED
 ## References
 - [Zookeeper Installation](https://www.tutorialspoint.com/zookeeper/zookeeper_installation.htm)
 - [Apache ZooKeeper - Command Line Utilities: "zkCli"](http://www.mtitek.com/tutorials/zookeeper/zkCli.php)
+- [Apache Kafka - Installation Steps](https://www.tutorialspoint.com/apache_kafka/apache_kafka_installation_steps.htm)
+- [Quickstart - Apache Kafka](https://kafka.apache.org/quickstart)
