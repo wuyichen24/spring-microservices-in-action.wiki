@@ -85,6 +85,8 @@ sh bin/kafka-server-start.sh config/server.properties
 ```
 **NOTE: Please make sure the ZooKeeper server is running also.**
 
+---
+
 ## References
 - [Zookeeper Installation](https://www.tutorialspoint.com/zookeeper/zookeeper_installation.htm)
 - [Apache ZooKeeper - Command Line Utilities: "zkCli"](http://www.mtitek.com/tutorials/zookeeper/zkCli.php)
