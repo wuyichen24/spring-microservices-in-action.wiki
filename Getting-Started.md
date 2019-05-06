@@ -60,7 +60,30 @@ STARTED
 ---
 
 ## Install Apache Kafka
+### Step 1: Verify Java Installation
+Use this command to verify the Java environment
+```
+java -version
+```
 
+### Step 2: Install ZooKeeper
+ZooKeeper is the prerequisite for Kafka, you need to install it before running Kafka.
+
+### Step 3: Install Kafka
+#### Step 3.1: Download Kafka
+Use this [**link**](https://kafka.apache.org/downloads) for downloading the latest version of Kafka. Use the binary downloads like "kafka_a.b-x.y.z.tgz".
+
+#### Step 3.2: Extract the tar file
+```
+tar -zxf kafka_2.11-2.2.0.tar.gz
+cd kafka_2.11-2.2.0
+```
+
+#### Step 3.3: Start Kafka server
+```
+sh bin/kafka-server-start.sh config/server.properties
+```
+**NOTE: Please make sure the ZooKeeper server is running also.**
 
 ## References
 - [Zookeeper Installation](https://www.tutorialspoint.com/zookeeper/zookeeper_installation.htm)
