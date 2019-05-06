@@ -39,6 +39,18 @@ initLimit = 5
 syncLimit = 2
 ```
 
+#### Step 2.5: Start ZooKeeper server
+```
+bin/zkServer.sh start
+```
+After executing this command, you should see the following message:
+```
+ZooKeeper JMX enabled by default
+Using config: /Users/wuyichen/zookeeper-3.4.14/bin/../conf/zoo.cfg
+-n Starting zookeeper ... 
+STARTED
+```
+
 ---
 
 ## Install Apache Kafka
