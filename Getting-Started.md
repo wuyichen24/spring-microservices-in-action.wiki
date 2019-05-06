@@ -63,4 +63,5 @@ STARTED
 
 
 ## References
-- [Zookeeper Installation - Tutorialspoint](https://www.tutorialspoint.com/zookeeper/zookeeper_installation.htm)
+- [Zookeeper Installation](https://www.tutorialspoint.com/zookeeper/zookeeper_installation.htm)
+- [Apache ZooKeeper - Command Line Utilities: "zkCli"](http://www.mtitek.com/tutorials/zookeeper/zkCli.php)
