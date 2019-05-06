@@ -26,6 +26,18 @@ mkdir data
 ```
 
 #### Step 2.4: Create configuration file
+Create **zoo.cfg** under the **conf** directory:
+```
+nano conf/zoo.cfg
+```
+Set the content of **zoo.cfg**:
+```
+tickTime = 2000
+dataDir = /Users/wuyichen/zookeeper-3.4.14/data     (Change this path for your case, see Step 2.3)
+clientPort = 2181
+initLimit = 5
+syncLimit = 2
+```
 
 ---
 
