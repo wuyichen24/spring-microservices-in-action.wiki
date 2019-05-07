@@ -11,6 +11,7 @@ For integrating microservices with Kafka, you need to do several things:
    - [Change the application configuration](#change-the-application-configuration-1)
    - [Create corresponding POJO class for deserializing JSON from the message broker](#create-corresponding-pojo-class-for-deserializing-json-from-the-message-broker)
    - [Implement a class for handling the deserialized Java object from the message in JSON](#create-corresponding-pojo-class-for-deserializing-json-from-the-message-broker)
+- [Verification](#verification)
 
 ---
 
@@ -143,4 +144,35 @@ public class OrganizationChangeHandler {
     	logger.info("Received an event for organization id {}", orgChange.getOrganizationId());
     }
 }
+```
+---
+
+## Verification
+
+In this example, we are using the organization service as the message producer and use the licensing service as the message consumer. When a user hit the API endpoint of the organization service for updating the organization data, the organization service will publish a new message to the message queue about that update operation. The licensing service will poll the message queue to check there is any new message or not. If there is a new message, the licensing service will grab the new message and print a piece of log information about that message.
+
+To verify the integration between the message queue with the organization service and the licensing service, we will send an HTTP request to the organization service for updating the organization data. After that, we will check the log of the licensing service to see we can the information about the organization update operation or not.
+
+- **URL**: http://localhost:8060/v1/organizations/e254f8c-c442-4ebe-a82a-e2fc1d1ff78a
+- **Method**: PUT
+- **Headers**:
+
+| Key | Value |
+|---|---|
+| Authorization | [{"key":"Authorization","value":"Bearer cb0a4eb5-17ff-41e8-bf05-da9866eefeac"}] |
+| Content-Type | application/json |
+- **Body**
+```json
+{
+  "id": "e254f8c-c442-4ebe-a82a-e2fc1d1ff78a",
+  "name": "customer-crm-co",
+  "contactName": "Mark Balster",
+  "contactEmail": "mark.balster@customercrmco.com",
+  "contactPhone": "832-555-2222"
+}
+```
+
+After sending this request to the organization service, you should see the log information for this update operation:
+```
+Received an event for organization id e254f8c-c442-4ebe-a82a-e2fc1d1ff78a
 ```
