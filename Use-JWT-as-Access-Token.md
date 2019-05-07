@@ -5,16 +5,16 @@ JSON Web Token (JWT) is a JSON-based open standard (RFC 7519) for creating acces
 - JWT allows you to add custom fields into JSON.
 
 For changing your authentication eco-system to use JWT token, you need to do several things:
-- [**Configure the authentication service**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Use-JWT-as-Access-Token#configure-the-authentication-service)
-   - [Set dependencies](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Use-JWT-as-Access-Token#set-dependencies)
-   - [Add signing key](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Use-JWT-as-Access-Token#add-signing-key)
-   - [Define the logic of creating, signing and translating JWT token](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Use-JWT-as-Access-Token#define-the-logic-of-creating-signing-and-translating-jwt-token)
-   - [Hook the authentication service with the logic of JWT token](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Use-JWT-as-Access-Token#hook-the-authentication-service-with-the-logic-of-jwt-token)
-   - [Generate the access token](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Use-JWT-as-Access-Token#generate-the-access-token)
-- [**Configure the protected service**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Use-JWT-as-Access-Token#configure-the-protected-service)
-   - [Set dependencies](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Use-JWT-as-Access-Token#set-dependencies-1)
-   - [Add the logic of creating, signing and translating JWT token](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Use-JWT-as-Access-Token#add-the-logic-of-creating-signing-and-translating-jwt-token)
-   - [Define permissions](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Use-JWT-as-Access-Token#define-permissions)
+- [**Configure the authentication service**](#configure-the-authentication-service)
+   - [Set dependencies](#set-dependencies)
+   - [Add signing key](#add-signing-key)
+   - [Define the logic of creating, signing and translating JWT token](#define-the-logic-of-creating-signing-and-translating-jwt-token)
+   - [Hook the authentication service with the logic of JWT token](#hook-the-authentication-service-with-the-logic-of-jwt-token)
+   - [Generate the access token](#generate-the-access-token)
+- [**Configure the protected service**](#configure-the-protected-service)
+   - [Set dependencies](#set-dependencies-1)
+   - [Add the logic of creating, signing and translating JWT token](#add-the-logic-of-creating-signing-and-translating-jwt-token)
+   - [Define permissions](#define-permissions)
 
 ---
 
