@@ -1,16 +1,16 @@
 ## Overview
 This page will cover several topics about Hystrix configuration:
-- [**Configure at Different Levels**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Configure-Hystrix#configure-at-different-levels)
-   - [Apply at Class Level](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Configure-Hystrix#apply-at-class-level)
-   - [Apply at Function Level](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Configure-Hystrix#apply-at-function-level)
-- [**Configure on Different Properties**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Configure-Hystrix#configure-on-different-properties)
-   - [Command Properties](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Configure-Hystrix#command-properties)
-   - [Thread Pool Properties](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Configure-Hystrix#thread-pool-properties)
-   - [Collapser Properties](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Configure-Hystrix#collapser-properties)
-- [**Configuration Parameter Quick Lookup**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Configure-Hystrix#configuration-parameter-quick-lookup)
-   - [Thread Pool Properties](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Configure-Hystrix#thread-pool-properties-1)
-   - [Command Properties](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Configure-Hystrix#command-properties-1)
-   - [Collapser Properties](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Configure-Hystrix#collapser-properties-1)
+- [**Configure at Different Levels**](#configure-at-different-levels)
+   - [Apply at Class Level](#apply-at-class-level)
+   - [Apply at Function Level](#apply-at-function-level)
+- [**Configure on Different Properties**](#configure-on-different-properties)
+   - [Command Properties](#command-properties)
+   - [Thread Pool Properties](#thread-pool-properties)
+   - [Collapser Properties](#collapser-properties)
+- [**Configuration Parameter Quick Lookup**](#configuration-parameter-quick-lookup)
+   - [Thread Pool Properties](#thread-pool-properties-1)
+   - [Command Properties](#command-properties-1)
+   - [Collapser Properties](#collapser-properties-1)
    
 ----
 
