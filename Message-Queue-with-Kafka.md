@@ -116,7 +116,7 @@ For deserializing the message in JSON from the message broker, the POJO class ne
 **OrganizationChangeModel.java**
 ```java
 public class OrganizationChangeModel {
-    public OrganizationChangeModel() {   // This default constructor is mandatory, otherwise the Spring Cloud Stream can not deserialize the JSON to Java object
+    public OrganizationChangeModel() {
     	super();
     }
     /* omit fields and their getters and setter*/
