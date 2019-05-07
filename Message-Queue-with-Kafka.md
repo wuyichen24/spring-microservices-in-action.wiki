@@ -5,13 +5,13 @@
 There are several components in the structure of the integration of Spring microservices and message queue:
 - **Message Broker**
 - **Message Producer**
-   - Source: The interface for serializing the object of POJO and publish it to a channel.
-   - Channel: The queue to hold the published messages.
-   - Binder: The adapter for integrating your Spring application with different message queue platforms.
+   - *Source*: The interface for serializing the object of POJO and publish it to a channel.
+   - *Channel*: The queue to hold the published messages.
+   - *Binder*: The adapter for integrating your Spring application with different message queue platforms.
 - **Message Consumer**
-   - Binder: The interface for listening to a channel for incoming messages and deserializing the message back to the object of POJO.
-   - Channel: The queue to hold the received messages.
-   - Sink: The adapter for integrating your Spring application with different message queue platforms.
+   - *Binder*: The adapter for integrating your Spring application with different message queue platforms.
+   - *Channel*: The queue to hold the received messages.
+   - *Sink*: The interface for listening to a channel for incoming messages and deserializing the message back to the object of POJO.
 
 For integrating microservices with Kafka, you need to do several things:
 - [**Install Message Broker: ZooKeeper and Kafka**](#install-message-broker-zookeeper-and-kafka)
