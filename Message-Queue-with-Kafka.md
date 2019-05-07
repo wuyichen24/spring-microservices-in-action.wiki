@@ -19,6 +19,8 @@ Kafka is a distributed system and uses Zookeeper to track status of kafka cluste
 - [Install Apache ZooKeeper](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Getting-Started#install-apache-zookeeper)
 - [Install Apache Kafka](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Getting-Started#install-apache-kafka)
 
+---
+
 ## Set Up Message Producer
 ### Set dependencies
 
