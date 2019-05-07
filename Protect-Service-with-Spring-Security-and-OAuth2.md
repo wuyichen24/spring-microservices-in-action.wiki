@@ -257,6 +257,8 @@ After setting up the protected service, when you sent a HTTP request to that pro
 |---|---|
 | Authorization | Bearer 945ab1d3-beec-4e57-839b-bee7ef2cb167 |
 
+(You may need to get a new access token for your case)
+
 ---
 ## References
 - [Bean Creation Exception with org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration](https://stackoverflow.com/questions/48296972/bean-creation-exception-with-org-springframework-security-config-annotation-web)
