@@ -109,7 +109,9 @@ spring:
 ```
 
 ### Create corresponding POJO class for deserializing JSON from the message broker
+For deserializing the message in JSON from the message broker, the POJO class need to have a default constructor (the constructor with no input parameter). If you implement a constructor with parameters, it will suppress the default constructor created by compiler automatically. In that case, you need to create the default constructor explicitly.
 
+**OrganizationChangeModel.java**
 ```java
 public class OrganizationChangeModel {
     public OrganizationChangeModel() {   // This default constructor is mandatory, otherwise the Spring Cloud Stream can not deserialize the JSON to Java object
@@ -117,6 +119,10 @@ public class OrganizationChangeModel {
     }
     /* omit fields and their getters and setter*/
 }
+```
+Otherwise you will see the error like:
+```
+Can not construct instance of xxx.OrganizationChangeModel: no suitable constructor found, can not deserialize from Object value (missing default constructor or creator, or perhaps need to add/enable type information?)
 ```
 
 ### Implement a class for handling the deserialized Java object from the message in JSON
