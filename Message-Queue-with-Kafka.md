@@ -12,5 +12,63 @@ Kafka is a distributed system and uses Zookeeper to track status of kafka cluste
 - [Install Apache Kafka](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Getting-Started#install-apache-kafka)
 
 ## Set Up Message Producer
+### Set dependencies
+
+**build.gradle**
+```gradle
+dependencies {
+    compile group: 'org.springframework.cloud', name: 'spring-cloud-stream',               version: '1.3.3.RELEASE'
+    compile group: 'org.springframework.cloud', name: 'spring-cloud-starter-stream-kafka', version: '1.3.3.RELEASE'  // This is telling Spring Cloud Stream to use Kafka as message broker
+}
+```
+
+### Change the application configuration
+
+**application.yml**
+```yaml
+spring:
+  cloud:
+    stream:
+      bindings:
+        output:
+          destination:  orgChangeTopic              # The message topic name or message queue name
+          content-type: application/json            # The type of messages are going to be sent and received
+        kafka:
+          binder:
+             zkNodes: localhost                     # The location of ZooKeeper
+             brokers: localhost                     # The location of message broker (Kafka)
+```
+
+### Change the application bootstrap class
+```java
+@SpringBootApplication
+@EnableBinding(Source.class)    // Binds the application with the message broker
+                                // This service will communicate with the message broker through the channels defined in the Source class
+public class Application {
+    public static void main(String[] args) {
+        SpringApplication.run(Application.class, args);
+    }
+}
+```
+
+### Implement the class for publishing messages
+```java
+@Component
+public class SimpleSourceBean {
+    private Source source;
+
+    private static final Logger logger = LoggerFactory.getLogger(SimpleSourceBean.class);
+
+    @Autowired
+    public SimpleSourceBean(Source source) {                                   // Spring Cloud Stream will inject the implementation of Source interface to here
+        this.source = source;
+    }
+
+    public void publish(OrganizationChangeModel change){                       // The change object will be serialized into JSON and published
+        source.output().send(MessageBuilder.withPayload(change).build());      // The source.output() will return a channel and allow you to call send() for sending a message
+    }
+```
 
 ## Set Up Message Consumer
+
+
