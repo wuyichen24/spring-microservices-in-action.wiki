@@ -1,10 +1,10 @@
 ## Overview
 For improving resiliency, you need to utilize Netflix Hystrix and finish following steps:
-- [**Set up Hystrix in Application Level**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Resiliency-Patterns-with-Hystrix#set-up-hystrix-in-application-level)
-- [**Implement Different Resiliency Patterns**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Resiliency-Patterns-with-Hystrix#implement-different-resiliency-patterns)
-    - [Circuit Breaker (熔断)](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Resiliency-Patterns-with-Hystrix#circuit-breaker)
-    - [Fallback Processing (降级)](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Resiliency-Patterns-with-Hystrix#fallback-processing)
-    - [Bulkheads (隔舱／隔离)](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Resiliency-Patterns-with-Hystrix#bulkheads)
+- [**Set up Hystrix in Application Level**](#set-up-hystrix-in-application-level)
+- [**Implement Different Resiliency Patterns**](#implement-different-resiliency-patterns)
+    - [Circuit Breaker (熔断)](#circuit-breaker)
+    - [Fallback Processing (降级)](#fallback-processing)
+    - [Bulkheads (隔舱／隔离)](#bulkheads)
 
 ---
 
