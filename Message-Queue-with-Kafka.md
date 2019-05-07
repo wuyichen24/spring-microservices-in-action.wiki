@@ -6,7 +6,11 @@ For integrating microservices with Kafka, you need to do several things:
    - [Change the application configuration](#change-the-application-configuration)
    - [Change the application bootstrap class](#change-the-application-bootstrap-class)
    - [Implement a class for publishing messages](#implement-a-class-for-publishing-messages)
-- [**Set Up Message Consumer**]()
+- [**Set Up Message Consumer**](#set-up-message-consumer)
+   - [Set dependencies](#set-dependencies-1)
+   - [Change the application configuration](#change-the-application-configuration-1)
+   - [Create corresponding POJO class for deserializing JSON from the message broker](#create-corresponding-pojo-class-for-deserializing-json-from-the-message-broker)
+   - []()
 
 ---
 
@@ -115,7 +119,7 @@ public class OrganizationChangeModel {
 }
 ```
 
-### Implement a class for handling the deserialized Java object from the JSON
+### Implement a class for handling the deserialized Java object from the message in JSON
 ```java
 @EnableBinding(Sink.class)                  // Binds the class with the message broker by the default Spring Sink interface
 public class OrganizationChangeHandler {
