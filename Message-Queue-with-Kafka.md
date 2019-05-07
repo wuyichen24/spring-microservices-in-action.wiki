@@ -10,7 +10,7 @@ For integrating microservices with Kafka, you need to do several things:
    - [Set dependencies](#set-dependencies-1)
    - [Change the application configuration](#change-the-application-configuration-1)
    - [Create corresponding POJO class for deserializing JSON from the message broker](#create-corresponding-pojo-class-for-deserializing-json-from-the-message-broker)
-   - []()
+   - [Implement a class for handling the deserialized Java object from the message in JSON](#create-corresponding-pojo-class-for-deserializing-json-from-the-message-broker)
 
 ---
 
