@@ -1,25 +1,25 @@
 ## Overview
 For protecting your services with Spring Security and OAuth2, you need to do several things
-- [**Configure the authentication service**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#configure-the-authentication-service)
-   - [Set dependencies](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#set-dependencies)
-   - [Change the application configuration](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#change-the-application-configuration)
-   - [Set the client application's credential](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#set-the-client-applications-credential)
-      - [Store in memory](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#store-in-memory)
-	  - [Store in database](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#store-in-database)
-   - [Set the client users' credentials and roles](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#set-the-client-users-credentials-and-roles)
-      - [Store in memory](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#store-in-memory-1)
-	  - [Store in database](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#store-in-database-1)
-	  - [Store in LDAP server](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#store-in-ldap-server)
-   - [Generate the access token]()
-- [**Configure the protected service**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#configure-the-protected-service)
-   - [Set dependencies](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#set-dependencies-1)
-   - [Change the application configuration](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#change-the-application-configuration-1)
-   - [Add the annotation to the bootstrap class](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#add-the-annotation-to-the-bootstrap-class)
-   - [Define permissions](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#define-permissions)
-      - [Give permissions to all authenticated users](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#give-permissions-to-all-authenticated-users)
-      - [Give permissions to a group of users with certain role](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#give-permissions-to-a-group-of-users-with-certain-role)
-   - [Verify: Send the HTTP request to the protected service with the access token](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#verify-send-the-http-request-to-the-protected-service-with-the-access-token)
-- [**References**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#references)
+- [**Configure the authentication service**](#configure-the-authentication-service)
+   - [Set dependencies](#set-dependencies)
+   - [Change the application configuration](#change-the-application-configuration)
+   - [Set the client application's credential](#set-the-client-applications-credential)
+      - [Store in memory](#store-in-memory)
+      - [Store in database](#store-in-database)
+   - [Set the client users' credentials and roles](#set-the-client-users-credentials-and-roles)
+      - [Store in memory](#store-in-memory-1)
+      - [Store in database](#store-in-database-1)
+      - [Store in LDAP server](#store-in-ldap-server)
+   - [Generate the access token](#generate-the-access-token)
+- [**Configure the protected service**](#configure-the-protected-service)
+   - [Set dependencies](#set-dependencies-1)
+   - [Change the application configuration](#change-the-application-configuration-1)
+   - [Add the annotation to the bootstrap class](#add-the-annotation-to-the-bootstrap-class)
+   - [Define permissions](#define-permissions)
+      - [Give permissions to all authenticated users](#give-permissions-to-all-authenticated-users)
+      - [Give permissions to a group of users with certain role](#give-permissions-to-a-group-of-users-with-certain-role)
+   - [Verify: Send the HTTP request to the protected service with the access token](#verify-send-the-http-request-to-the-protected-service-with-the-access-token)
+- [**References**](#references)
 
 ---
 
@@ -55,8 +55,8 @@ security:
 
 ### Set the client application's credential
 For storing client application's credential, it can be stored in
-- [Memory (hard coded in code)](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#store-in-memory)
-- [Database](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#store-in-database)
+- [Memory (hard coded in code)](#store-in-memory)
+- [Database](#store-in-database)
 
 ### Store in memory
 
@@ -95,9 +95,9 @@ public class OAuth2Config extends AuthorizationServerConfigurerAdapter {
 
 ### Set the client users' credentials and roles
 For storing client users' credentials and roles, it can be stored in
-- [Memory (hard coded in code)]()
-- [Database]()
-- [LDAP server]()
+- [Memory (hard coded in code)](#store-in-memory-1)
+- [Database](#store-in-database-1)
+- [LDAP server](#store-in-ldap-server)
 
 ### Store in memory
 
@@ -208,8 +208,8 @@ public class Application {
 
 ### Define permissions
 You can give permissions to:
-- [Authenticated users](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#give-permissions-to-all-authenticated-users)
-- [A group of users with a certain role](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Protect-Service-with-Spring-Security-and-OAuth2#give-permissions-to-a-group-of-users-with-certain-role)
+- [Authenticated users](#give-permissions-to-all-authenticated-users)
+- [A group of users with a certain role](#give-permissions-to-a-group-of-users-with-certain-role)
 
 ### Give permissions to all authenticated users
 
