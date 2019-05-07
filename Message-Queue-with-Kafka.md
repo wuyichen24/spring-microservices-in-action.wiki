@@ -1,11 +1,11 @@
 ## Overview
 For integrating microservices with Kafka, you need to do several things:
-- [**Install Message Broker: ZooKeeper and Kafka**]()
-- [**Set Up Message Producer**]()
-   - [Set dependencies]()
-   - [Change the application configuration]()
-   - [Change the application bootstrap class]()
-   - [Implement a class for publishing messages]()
+- [**Install Message Broker: ZooKeeper and Kafka**](#install-message-broker-zookeeper-and-kafka)
+- [**Set Up Message Producer**](#set-up-message-producer)
+   - [Set dependencies](#set-dependencies)
+   - [Change the application configuration](#change-the-application-configuration)
+   - [Change the application bootstrap class](#change-the-application-bootstrap-class)
+   - [Implement a class for publishing messages](#implement-a-class-for-publishing-messages)
 - [**Set Up Message Consumer**]()
 
 ---
@@ -35,12 +35,12 @@ spring:
     stream:
       bindings:
         output:
-          destination:  orgChangeTopic              # The message topic name or message queue name
-          content-type: application/json            # The type of messages are going to be sent and received
+          destination:  orgChangeTopic    # The message topic name or message queue name
+          content-type: application/json  # The type of messages are going to be sent and received
         kafka:
           binder:
-             zkNodes: localhost                     # The location of ZooKeeper
-             brokers: localhost                     # The location of message broker (Kafka)
+             zkNodes: localhost           # The location of ZooKeeper
+             brokers: localhost           # The location of message broker (Kafka)
 ```
 
 ### Change the application bootstrap class
@@ -56,6 +56,7 @@ public class Application {
 ```
 
 ### Implement a class for publishing messages
+
 ```java
 @Component
 public class SimpleSourceBean {
@@ -74,5 +75,53 @@ public class SimpleSourceBean {
 ```
 
 ## Set Up Message Consumer
+### Set dependencies
 
+**build.gradle**
+```gradle
+dependencies {
+    compile group: 'org.springframework.cloud', name: 'spring-cloud-stream',               version: '1.3.3.RELEASE'
+    compile group: 'org.springframework.cloud', name: 'spring-cloud-starter-stream-kafka', version: '1.3.3.RELEASE'  // This is telling Spring Cloud Stream to use Kafka as message broker
+}
+```
 
+### Change the application configuration
+
+**application.yml**
+```yaml
+spring:
+  cloud:
+    stream:
+      bindings:
+        input:
+          destination: orgChangeTopic     # The message topic name or message queue name
+          content-type: application/json  # The type of messages are going to be sent and received
+          group: licensingGroup           # The group name of consumers
+        binder:
+          zkNodes: localhost              # The location of ZooKeeper
+          brokers: localhost              # The location of message broker (Kafka)
+```
+
+### Create corresponding POJO class for deserializing JSON from the message broker
+
+```java
+public class OrganizationChangeModel {
+    public OrganizationChangeModel() {   // This default constructor is mandatory, otherwise the Spring Cloud Stream can not deserialize the JSON to Java object
+    	super();
+    }
+    /* omit fields and their getters and setter*/
+}
+```
+
+### Implement a class for handling the deserialized Java object from the JSON
+```java
+@EnableBinding(Sink.class)                  // Binds the class with the message broker by the default Spring Sink interface
+public class OrganizationChangeHandler {
+    private static final Logger logger = LoggerFactory.getLogger(OrganizationChangeHandler.class);
+
+    @StreamListener(Sink.INPUT)             // Tells Spring Cloud Stream to execute this method every time a message is received off the input channel
+    public void loggerSink(OrganizationChangeModel orgChange) {
+    	logger.info("Received an event for organization id {}", orgChange.getOrganizationId());
+    }
+}
+```
