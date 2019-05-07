@@ -1,8 +1,12 @@
 ## Overview
 For integrating microservices with Kafka, you need to do several things:
-- [Install Message Broker: ZooKeeper and Kafka]()
-- [Set Up Message Producer]()
-- [Set Up Message Consumer]()
+- [**Install Message Broker: ZooKeeper and Kafka**]()
+- [**Set Up Message Producer**]()
+   - [Set dependencies]()
+   - [Change the application configuration]()
+   - [Change the application bootstrap class]()
+   - [Implement a class for publishing messages]()
+- [**Set Up Message Consumer**]()
 
 ---
 
@@ -51,7 +55,7 @@ public class Application {
 }
 ```
 
-### Implement the class for publishing messages
+### Implement a class for publishing messages
 ```java
 @Component
 public class SimpleSourceBean {
