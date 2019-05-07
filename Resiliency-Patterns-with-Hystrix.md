@@ -33,9 +33,9 @@ public class Application {
 
 ## Implement Different Resiliency Patterns
 There are 3 client resilency patterns which will be implememented in there:
-- [Circuit Breaker](#circuit-breaker-熔断)
-- [Fallback Processing](#fallback-processing-降级)
-- [Bulkheads](#bulkheads-隔舱隔离)
+- [Circuit Breaker (熔断)](#circuit-breaker-熔断)
+- [Fallback Processing (降级)](#fallback-processing-降级)
+- [Bulkheads (隔舱／隔离)](#bulkheads-隔舱隔离)
 
 ---
 
