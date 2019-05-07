@@ -1,14 +1,14 @@
 ## Overview
 For building up a service gateway with Zuul, there are several topics:
-- [**Enable Zuul server**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Gateway-with-Zuul#enable-zuul-server)
-- [**Integrate Zuul server with Eureka server**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Gateway-with-Zuul#integrate-zuul-server-with-eureka-server)
-- [**Map Routes to Downstream Services through Eureka server**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Gateway-with-Zuul#map-routes-to-downstream-services-through-eureka-server)
-- [**Configure Zuul server**](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Gateway-with-Zuul#configure-zuul-server)
-   - [Customize routes to service](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Gateway-with-Zuul#customize-routes-to-service)
-   - [Customize routes to URL endpoint](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Gateway-with-Zuul#customize-routes-to-url-endpoint)
-   - [Customize routes to a group of URL endpoints](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Gateway-with-Zuul#customize-routes-to-a-group-of-url-endpoints)
-   - [Exclude the auto-generated routes between the Eureka service ID and the registered service]()
-   - [Add prefix to the route to a service](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Gateway-with-Zuul#add-prefix-to-the-route-to-a-service)
+- [**Enable Zuul server**](#enable-zuul-server)
+- [**Integrate Zuul server with Eureka server**](#integrate-zuul-server-with-eureka-server)
+- [**Map Routes to Downstream Services through Eureka server**](#map-routes-to-downstream-services-through-eureka-server)
+- [**Configure Zuul server**](#configure-zuul-server)
+   - [Customize routes to service](#customize-routes-to-service)
+   - [Customize routes to URL endpoint](#customize-routes-to-url-endpoint)
+   - [Customize routes to a group of URL endpoints](#customize-routes-to-a-group-of-url-endpoints)
+   - [Exclude the auto-generated routes between the Eureka service ID and the registered service](#exclude-the-auto-generated-routes-between-the-eureka-service-id-and-the-registered-service)
+   - [Add prefix to the route to a service](#add-prefix-to-the-route-to-a-service)
 
 ---
 
@@ -77,11 +77,11 @@ Call By Zuul:  http://localhost:5555/licensingservice/v1/organizations/e254f8c-c
 
 ## Configure Zuul server
 You can do several things by changing the configuration of the Zuul server:
-- [Customize routes to service](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Gateway-with-Zuul#customize-routes-to-service)
-- [Customize routes to URL endpoint](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Gateway-with-Zuul#customize-routes-to-url-endpoint)
-- [Customize routes to a group of URL endpoints](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Gateway-with-Zuul#customize-routes-to-a-group-of-url-endpoints)
-- [Exclude the auto-generated routes between the Eureka service ID and the registered service]()
-- [Add prefix to the route to a service](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Service-Gateway-with-Zuul#add-prefix-to-the-route-to-a-service)
+- [Customize routes to service](#customize-routes-to-service)
+- [Customize routes to URL endpoint](#customize-routes-to-url-endpoint)
+- [Customize routes to a group of URL endpoints](#customize-routes-to-a-group-of-url-endpoints)
+- [Exclude the auto-generated routes between the Eureka service ID and the registered service](#exclude-the-auto-generated-routes-between-the-eureka-service-id-and-the-registered-service)
+- [Add prefix to the route to a service](#add-prefix-to-the-route-to-a-service)
 
 ### Customize routes to service
 You can customize the route to a service. For example
