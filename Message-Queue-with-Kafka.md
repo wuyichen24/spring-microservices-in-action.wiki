@@ -74,6 +74,8 @@ public class SimpleSourceBean {
     }
 ```
 
+---
+
 ## Set Up Message Consumer
 ### Set dependencies
 
