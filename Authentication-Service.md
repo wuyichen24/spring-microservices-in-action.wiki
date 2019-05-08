@@ -14,8 +14,8 @@ Issue and validate access tokens.
 ## Available API Calls
 | Method | URL | Description |
 |---|---|---|
-| Post | http://localhost:8901/auth/oauth/token | Get an access token (by the application credential and the user credential) |
-| Get | http://localhost:8901/auth/user | Retrieve the user information (by the access token) |
+| **POST** | http://localhost:8901/auth/oauth/token | Get an access token (by the application credential and the user credential) |
+| **GET** | http://localhost:8901/auth/user | Retrieve the user information (by the access token) |
 
 ## Database Table(s)
 - users
