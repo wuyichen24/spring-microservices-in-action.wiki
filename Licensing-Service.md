@@ -6,9 +6,6 @@
 - Netflix Eureka
 - Netflix Hystrix
 
-## Database Table(s)
-- licenses
-
 ## Available API Calls
 | Method | URL | Headers | Body | Description |
 |---|---|---|---|---|
@@ -18,3 +15,6 @@
 | **PUT** | http://localhost:8080/v1/organizations/{orgId}/licenses/{licId} | "Content-Type"="application/json" | (License in JSON) | Update a license by the license ID. |
 | **POST** | http://localhost:8080/v1/organizations/{orgId}/licenses/ | "Content-Type"="application/json" | (License in JSON) | Add a new license. |
 | **DELETE** | http://localhost:8080/v1/organizations/{orgId}/licenses/{licId} |  |  | Delete a license by the license ID. |
+
+## Database Table(s)
+- licenses
