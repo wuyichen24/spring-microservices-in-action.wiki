@@ -39,6 +39,7 @@
 ## Message Queue
 
 | Application | Host | Port | Version |
+|---|---|---|---|
 | Apache ZooKeeper | localhost | 2181 | 3.4.14 |
 | Apache Kafka | localhost | 9092 | 2.2.0 |
 
