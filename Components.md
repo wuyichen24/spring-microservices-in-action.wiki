@@ -53,5 +53,5 @@
 | 4 | Organization Service |  | Eureka Server, Config Server, ZooKeeper, Kafka | None |
 | 5 | Licensing Service |  | Eureka Server, Config Server, ZooKeeper, Kafka | Organization Service |
 | 6 | Special Routes Service | Provide an alternate endpoint for a certain service | Eureka Server, Config Server | None |
-| 7 | Authentication Service |  | Eureka Server, Config Server | None |
+| 7 | Authentication Service | Issue and validate access tokens. | Eureka Server, Config Server | None |
 
