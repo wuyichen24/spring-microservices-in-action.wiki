@@ -29,7 +29,7 @@
 | No. | Server/Service Name | Description | Hard Dependencies | Soft Dependencies |
 |---|---|---|---|---|
 | 1 | Config Server | Provide the configuration parameters for other services | None | None |
-| 1 | Eureka Server | Provide the service discovery functionality | None | None |
+| 2 | Eureka Server | Provide the service discovery functionality | None | None |
 | 3 | Zuul Server | Provide the service gateway functionality | Eureka Server | Special Routes Service |
 | 4 | Organization Service |  | Eureka Server, Config Server, ZooKeeper, Kafka | None |
 | 5 | Licensing Service |  | Eureka Server, Config Server, ZooKeeper, Kafka | Organization Service |
