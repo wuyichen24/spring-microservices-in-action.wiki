@@ -1,4 +1,5 @@
 ## Description
+Manage (query, add, update, delete) license records.
 
 ## Technique
 - Spring Data JPA
