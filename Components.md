@@ -3,8 +3,8 @@
 ## Overview
 - [Servers](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#servers)
 - [Services](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#services)
-- [Server/Service Starting Dependencies](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#serverservice-starting-dependencies)
 - [Database](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#database)
+- [Server/Service Starting Dependencies](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#serverservice-starting-dependencies)
 
 ## Servers
 
@@ -31,8 +31,8 @@
 | 1 | Config Server | Provide the configuration parameters for other services | None | None |
 | 1 | Eureka Server | Provide the service discovery functionality | None | None |
 | 3 | Zuul Server | Provide the service gateway functionality | Eureka Server | Special Routes Service |
-| 4 | Organization Service |  | Eureka Server, Config Server | None |
-| 5 | Licensing Service |  | Eureka Server, Config Server | Organization Service |
+| 4 | Organization Service |  | Eureka Server, Config Server, ZooKeeper, Kafka | None |
+| 5 | Licensing Service |  | Eureka Server, Config Server, ZooKeeper, Kafka | Organization Service |
 | 6 | Special Routes Service | Provide an alternate endpoint for a certain service | Eureka Server, Config Server | None |
 | 7 | Authentication Service |  | Eureka Server, Config Server | None |
 
