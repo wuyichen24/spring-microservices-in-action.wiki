@@ -50,8 +50,8 @@
 | 1 | Config Server | Provide the configuration parameters for other services | None | None |
 | 2 | Eureka Server | Provide the service discovery functionality | None | None |
 | 3 | Zuul Server | Provide the service gateway functionality | Eureka Server | Special Routes Service |
-| 4 | Organization Service |  | Eureka Server, Config Server, ZooKeeper, Kafka | None |
-| 5 | Licensing Service |  | Eureka Server, Config Server, ZooKeeper, Kafka | Organization Service |
+| 4 | Organization Service | Manage (query, add, update, delete) organization records. | Eureka Server, Config Server, ZooKeeper, Kafka | None |
+| 5 | Licensing Service | Manage (query, add, update, delete) license records. | Eureka Server, Config Server, ZooKeeper, Kafka | Organization Service |
 | 6 | Special Routes Service | Provide an alternate endpoint for a certain service | Eureka Server, Config Server | None |
 | 7 | Authentication Service | Issue and validate access tokens. | Eureka Server, Config Server | None |
 
