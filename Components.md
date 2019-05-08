@@ -4,6 +4,7 @@
 - [Servers](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#servers)
 - [Services](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#services)
 - [Database](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#database)
+- [Message Queue](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#message-queue)
 - [Server/Service Starting Dependencies](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#serverservice-starting-dependencies)
 
 ## Servers
@@ -34,6 +35,12 @@
 | localhost | 3306 | test | user_roles | Authentication Service |
 | localhost | 3306 | test | user_orgs | Authentication Service |
 | localhost | 3306 | test | abtesting | Special Routes Service |
+
+## Message Queue
+
+| Application | Host | Port | Version |
+| Apache ZooKeeper | localhost | 2181 | 3.4.14 |
+| Apache Kafka | localhost | 9092 | 2.2.0 |
 
 ## Server/Service Starting Dependencies
 
