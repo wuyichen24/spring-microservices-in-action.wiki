@@ -147,4 +147,33 @@ public class OrganizationRedisRepositoryImpl implements OrganizationRedisReposit
 }
 ```
 
+## Use the basic operations with Redis in your application
+After setting up the integration with Redis, you can use the interface of the Redis operations directly by using the `@Autowired` annotation.
 
+[**OrganizationRestTemplateClient**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/licensing-service/src/java/com/thoughtmechanix/licenses/clients/OrganizationRestTemplateClient.java)
+```java
+@Component
+public class OrganizationRestTemplateClient {
+    @Autowired
+    OrganizationRedisRepository orgRedisRepo;                       // With @Autowired, the `OrganizationRedisRepositoryImpl` will be injected in here automatically
+
+    /* Omit other fields and methods */
+
+    private Organization checkRedisCache(String organizationId) {
+        try {
+            return orgRedisRepo.findOrganization(organizationId);   // Use the Redis operations
+        } catch (Exception ex){
+            logger.error("Error encountered while trying to retrieve organization {} check Redis Cache.  Exception {}", organizationId, ex);
+            return null;
+        }
+    }
+
+    private void cacheOrganizationObject(Organization org) {
+        try {
+            orgRedisRepo.saveOrganization(org);                     // Use the Redis operations
+        } catch (Exception ex){
+            logger.error("Unable to cache organization {} in Redis. Exception {}", org.getId(), ex);
+        }
+    }
+}
+```
