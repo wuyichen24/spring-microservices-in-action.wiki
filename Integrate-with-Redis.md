@@ -57,4 +57,35 @@ public class ServiceConfig{
 }
 ```
 
+## Build connection
+You need to add 2 bean methods in the application bootstrap class for build the connection with Redis.
+
+[**Application.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/licensing-service/src/java/com/thoughtmechanix/licenses/Application.java)
+```java
+@SpringBootApplication
+@RefreshScope
+public class Application {
+    private ServiceConfig serviceConfig;
+	
+    @Bean
+    public JedisConnectionFactory jedisConnectionFactory() {                    // Build the connection to Redis server
+        JedisConnectionFactory jedisConnFactory = new JedisConnectionFactory();
+        jedisConnFactory.setHostName(serviceConfig.getRedisServer());
+        jedisConnFactory.setPort(serviceConfig.getRedisPort());
+        return jedisConnFactory;
+    }
+
+    @Bean
+    public RedisTemplate<String, Object> redisTemplate() {                      // Create a RedisTemplate object for executing operations with Redis
+        RedisTemplate<String, Object> template = new RedisTemplate<>();
+        template.setConnectionFactory(jedisConnectionFactory());
+        return template;
+    }
+	
+    public static void main(String[] args) {
+        SpringApplication.run(Application.class, args);
+    }
+}
+```
+
 
