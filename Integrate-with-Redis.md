@@ -33,4 +33,27 @@ redis.server: "127.0.0.1"
 redis.port: "6379"
 ```
 
+Also, you need to change the corresponding config class for loading those 2 new parameters into the service.
+[**ServiceConfig.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/licensing-service/src/java/com/thoughtmechanix/licenses/config/ServiceConfig.java)
+```java
+@Component
+public class ServiceConfig{
+    // Omit other fields and methods
+
+    @Value("${redis.server}")
+    private String redisServer="";
+
+    @Value("${redis.port}")
+    private String redisPort="";
+	
+	public String getRedisServer(){
+		return redisServer;
+	}
+
+	public Integer getRedisPort(){
+		return new Integer(redisPort).intValue();
+	}
+}
+```
+
 
