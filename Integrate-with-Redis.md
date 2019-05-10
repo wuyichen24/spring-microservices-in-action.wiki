@@ -1,11 +1,11 @@
 ## Overview
 
 For integrating microservices with Redis, you need to do several things:
-- [**Install Redis**]()
-- [**Set dependencies**]()
-- [**Set configuration**]()
-- [**Build connection**]()
-- [**Define and implement basic operations with Redis**]()
+- [**Install Redis**](#install-redis)
+- [**Set dependencies**](#set-dependencies)
+- [**Set configuration**](#set-configuration)
+- [**Build connection**](#build-connection)
+- [**Define and implement basic operations with Redis**](#define-and-implement-basic-operations-with-redis)
 
 ## Install Redis
 Redis is an in-memory data structure project implementing a distributed, in-memory key-value database with optional durability.
