@@ -1,6 +1,7 @@
 ## Overview
 - [Install Apache ZooKeeper](#install-apache-zookeeper)
 - [Install Apache Kafka](#install-apache-kafka)
+- [Install Redis](#install-redis)
 - [References](#references)
 
 ---
@@ -86,6 +87,57 @@ cd kafka_2.11-2.2.0
 sh bin/kafka-server-start.sh config/server.properties
 ```
 **NOTE: Please make sure the ZooKeeper server is running also.**
+
+---
+
+## Install Redis
+#### Step 4.1: Download Redis
+If you are using Mac Terminal, you should use this command to download the latest stable Redis version.
+```
+curl http://download.redis.io/redis-stable.tar.gz -o redis-stable.tar.gz
+```
+If You are using Linux, you should use this command to download the latest stable Redis version.
+```
+wget http://download.redis.io/redis-stable.tar.gz
+```
+
+#### Step 4.2: Unzip and compile Redis
+```
+tar xvzf redis-stable.tar.gz
+cd redis-stable
+make
+```
+
+#### Step 4.3: Verify the build of Redis
+```
+make test
+```
+
+#### Step 4.4: Install Redis to your machine
+This command will copy both the Redis server and the command line interface into `/usr/local/bin/`.
+```
+sudo make install
+```
+
+#### Step 4.5: Start Redis server
+If `/usr/local/bin` is in your `PATH` environment variable, you can run the following command to start your Redis server.
+```
+redis-server
+```
+
+#### Step 4.6: Verify your installation
+Use the ping command to verify your installation.
+```
+redis-cli ping
+```
+If it responses
+```
+PONG
+```
+It means that your installation is successful.
+
+#### Other useful command
+- Enter the Redis command line interface: `redis-cli`.
 
 ---
 
