@@ -146,3 +146,4 @@ It means that your installation is successful.
 - [Apache ZooKeeper - Command Line Utilities: "zkCli"](http://www.mtitek.com/tutorials/zookeeper/zkCli.php)
 - [Apache Kafka - Installation Steps](https://www.tutorialspoint.com/apache_kafka/apache_kafka_installation_steps.htm)
 - [Quickstart - Apache Kafka](https://kafka.apache.org/quickstart)
+- [Redis Quick Start](https://redis.io/topics/quickstart)
