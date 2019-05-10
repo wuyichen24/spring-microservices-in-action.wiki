@@ -3,6 +3,8 @@
 - [Install Apache Kafka](#install-apache-kafka)
 - [References](#references)
 
+---
+
 ## Install Apache ZooKeeper
 ### Step 1: Verify Java Installation
 Use this command to verify the Java environment
