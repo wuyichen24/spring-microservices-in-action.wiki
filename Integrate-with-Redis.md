@@ -6,6 +6,7 @@ For integrating microservices with Redis, you need to do several things:
 - [**Set configuration**](#set-configuration)
 - [**Build connection**](#build-connection)
 - [**Define and implement basic operations with Redis**](#define-and-implement-basic-operations-with-redis)
+- [**Use the basic operations with Redis in your application**](#use-the-basic-operations-with-redis-in-your-application)
 
 ## Install Redis
 Redis is an in-memory data structure project implementing a distributed, in-memory key-value database with optional durability.
@@ -58,7 +59,7 @@ public class ServiceConfig{
 ```
 
 ## Build connection
-You need to add 2 bean methods in the application bootstrap class for build the connection with Redis.
+You need to add 2 bean methods in the application bootstrap class for building the connection with Redis.
 
 [**Application.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/licensing-service/src/java/com/thoughtmechanix/licenses/Application.java)
 ```java
