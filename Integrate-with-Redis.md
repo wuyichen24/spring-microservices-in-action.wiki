@@ -88,4 +88,63 @@ public class Application {
 }
 ```
 
+## Define and implement basic operations with Redis
+Like Spring Data JPA, you need to create an interface to define the basic operations with Redis.
+
+[**OrganizationRedisRepository.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/licensing-service/src/java/com/thoughtmechanix/licenses/repository/OrganizationRedisRepository.java)
+```java
+public interface OrganizationRedisRepository {
+    void saveOrganization(Organization org);      // Add a new organization record to Redis
+    void updateOrganization(Organization org);    // Update a organization record in Redis
+    void deleteOrganization(String orgId);        // Delete a organization record by the organization ID from Redis
+    Organization findOrganization(String orgId);  // Search a organization record by the organization ID
+}
+```
+
+After that, you need to create a concrete class for implementing the basic operations defined in the interface.
+[**OrganizationRedisRepositoryImpl.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/licensing-service/src/java/com/thoughtmechanix/licenses/repository/OrganizationRedisRepositoryImpl.java)
+```java
+@Repository
+public class OrganizationRedisRepositoryImpl implements OrganizationRedisRepository {
+    private static final String HASH_NAME = "organization";
+
+    private RedisTemplate<String, Object>          redisTemplate;
+    private HashOperations<String, String, Object> hashOperations;
+
+    public OrganizationRedisRepositoryImpl(){
+        super();
+    }
+
+    @Autowired
+    private OrganizationRedisRepositoryImpl(RedisTemplate<String, Object> redisTemplate) {
+        this.redisTemplate = redisTemplate;
+    }
+
+    @PostConstruct
+    private void init() {
+        hashOperations = redisTemplate.opsForHash();
+    }
+
+    @Override
+    public void saveOrganization(Organization org) {
+        hashOperations.put(HASH_NAME, org.getId(), org);
+    }
+
+    @Override
+    public void updateOrganization(Organization org) {
+        hashOperations.put(HASH_NAME, org.getId(), org);
+    }
+
+    @Override
+    public void deleteOrganization(String organizationId) {
+        hashOperations.delete(HASH_NAME, organizationId);
+    }
+
+    @Override
+    public Organization findOrganization(String organizationId) {
+    	return (Organization) hashOperations.get(HASH_NAME, organizationId);
+    }
+}
+```
+
 
