@@ -174,7 +174,7 @@ public class Application {
 ```
 
 ### Netflix Feign via Ribbon
-You can trigger the organization service by Ribbon-backed Spring RestTemplate. There is the client class:
+You can trigger the organization service by Feign client. There is the client class:
 
 **OrganizationFeignClient.java**
 ```java
