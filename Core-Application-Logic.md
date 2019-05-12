@@ -1,12 +1,6 @@
 ## Architecture
 ![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/core_application.png)
 
-## Data Model
-- There are 2 types of records:
-   - License
-   - Organization
-- One or multiple licenses can belong to one organization.
-
 ## Application Logic
 ### Licensing Service
 - **When a client makes a call to the licensing service for getting a license record associated with the organization record**:
@@ -24,3 +18,9 @@
 ### Organization Service
 - **When a client makes a call to the organization service for modifying (add, update or delete) an organization record**:
    - Insert a new message into the Kafka message queue to notify the licensing service that there is an update for the organization record.
+
+## Data Model
+- There are 2 types of records:
+   - License
+   - Organization
+- One or multiple licenses can belong to one organization.
