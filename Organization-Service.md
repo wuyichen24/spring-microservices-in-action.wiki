@@ -9,13 +9,70 @@ Manage (query, add, update, delete) organization records.
 
 
 ## Available API Calls
+### Request 1: Get an organization record by organizatiion ID.
+- **URL**: http://localhost:8060/v1/organizations/{organizationId}
+- **Method**: GET
+- **Parameters**: 
+   - organizationId: The organization ID for looking up.
+- **Headers**
+   - "Authorization"="Bearer {access_token}"
+- **Body**
+- **Notes**:
+   - Because of the organization service is protected and only be accessible with the valid access token, you need to add a valid access token to the header of this call.
+   
+### Request 2: Update an organization record by organization ID.
+- **URL**: http://localhost:8060/v1/organizations/{organizationId}
+- **Method**: PUT
+- **Parameters**:
+   - organizationId: The organization ID for looking up.
+- **Headers**
+   - "Authorization"="Bearer {access_token}"
+- **Body**
+```json
+{
+   "id": "e254f8c-c442-4ebe-a82a-e2fc1d1ff78a",
+   "name": "customer-crm-co",
+   "contactName": "Mark Balster",
+   "contactEmail": "mark.balster@customercrmco.com",
+   "contactPhone": "832-555-2222"
+}
+```
+- **Notes**:
+   - Because of the organization service is protected and only be accessible with the valid access token, you need to add a valid access token to the header of this call.
+   - After the organization service received this request, it will insert a new message into Kafka message queue to notify the licensing service that there is an update for the organization record.
 
-| Method | URL | Headers | Body | Description |
-|---|---|---|---|---|
-| GET | http://localhost:8060/v1/organizations/{orgId} | "Authorization"="Bearer {access_token}" |  | Query a organization by the organization ID. |
-| PUT | http://localhost:8060/v1/organizations/{orgId} | "Content-Type"="application/json", "Authorization"="Bearer {access_token}" | (Organization in JSON) | Update a organization by the organization ID. |
-| POST | http://localhost:8060/v1/organizations/{orgId} | "Content-Type"="application/json", "Authorization"="Bearer {access_token}" | (Organization in JSON) | Add a new organization. |
-| DELETE | http://localhost:8060/v1/organizations/{orgId} | "Authorization"="Bearer {access_token}" |  | Delete a organization by the organization ID. |
+### Request 3: Add a new organization record.
+- **URL**: http://localhost:8060/v1/organizations/{organizationId}
+- **Method**: POST
+- **Parameters**
+- **Headers**
+   - "Authorization"="Bearer {access_token}"
+- **Body**
+```json
+{
+   "id": "e254f8c-c442-4ebe-a82a-e2fc1d1ff78a",
+   "name": "customer-crm-co",
+   "contactName": "Mark Balster",
+   "contactEmail": "mark.balster@customercrmco.com",
+   "contactPhone": "832-555-2222"
+}
+```
+- **Notes**:
+   - Because of the organization service is protected and only be accessible with the valid access token, you need to add a valid access token to the header of this call.
+   - After the organization service received this request, it will insert a new message into Kafka message queue to notify the licensing service that there is an update for the organization record.
+
+
+### Request 4: 
+- **URL**: http://localhost:8060/v1/organizations/{organizationId}
+- **Method**: DELETE
+- **Parameters**
+   - organizationId: The organization ID for identifying the record needs to be deleted.
+- **Headers**
+   - "Authorization"="Bearer {access_token}"
+- **Body**
+- **Notes**:
+   - Because of the organization service is protected and only be accessible with the valid access token, you need to add a valid access token to the header of this call.
+   - After the organization service received this request, it will insert a new message into Kafka message queue to notify the licensing service that there is an update for the organization record.
 
 ## Database Table(s)
 - organizations
