@@ -41,7 +41,7 @@ Manage (query, add, update, delete) license records.
       - feign: Feign client to call.
       - discovery: Use Spring DiscoveryClient with the Spring RestTemplate to call.
 - **Headers**
-   - "Authorization"="Bearer f8ad3928-4606-4153-b776-e000bec24477"
+   - "Authorization"="Bearer {accss_token}"
 - **Body**
 - **Notes**:
    - This call will get the license record and also get an organization record, so it will trigger another call from the licensing service to the organization service.
