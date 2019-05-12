@@ -45,7 +45,7 @@ Manage (query, add, update, delete) license records.
 - **Body**
 - **Notes**:
    - This call will get the license record and also get an organization record, so it will trigger another call from the licensing service to the organization service.
-   - Because of the organization service is protected and only be accessible with the valid access token, you need to the authorization to the header of this call.
+   - Because of the organization service is protected and only be accessible with the valid access token, you need to add a valid access token to the header of this call.
 
 ### Request 4: Update a license by organization ID and license ID.
 - **URL**: http://localhost:8080/v1/organizations/{organizationId}/licenses/{licenseId}
