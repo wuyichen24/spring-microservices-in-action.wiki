@@ -1,4 +1,5 @@
 ## Architecture
+![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/core_application.png)
 
 ## Data Model
 - There are 2 types of records:
