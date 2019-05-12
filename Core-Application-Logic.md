@@ -17,3 +17,7 @@
          - If it is not cached:
             - Make a call to the organization service to retrieve the matched organization record.
             - Cache the matched organization record into Redis.
+
+### Organization Service
+- When a client makes a call to the organization service for modifying (add, update or delete) an organization record:
+   - Insert a new message into the Kafka message queue to notify the licensing service that there is an update for the organization record.
