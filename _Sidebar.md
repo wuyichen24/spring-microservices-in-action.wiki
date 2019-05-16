@@ -30,5 +30,5 @@
       - [Authentication](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Authentication-Service)
       - [Special Routes](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Special-Routes-Service)
    - [Database](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Database)
-   - [Message Queue (Kafka)](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Message-Queue-(Kafka))
-   - [Cache (Redis)](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Cache-(Redis))
+   - [Message Queue](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Message-Queue)
+   - [Cache](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Cache)
