@@ -2,7 +2,7 @@
 Redis
 
 ## Structure
-
+This is the logical structure for Spring interacts with Redis:
 - Key: "organization".
 - Hash Key: The organization ID.
 - Hash Value: The object of Organization class.
