@@ -47,6 +47,7 @@
 ## Cache
 
 | Application | Host | Port | Version |
+|---|---|---|---|
 | Redis | localhost | 6379 | 5.0.4 |
 
 ## Server/Service Starting Dependencies
