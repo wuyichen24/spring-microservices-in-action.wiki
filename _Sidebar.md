@@ -29,3 +29,4 @@
       - [Organization](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Organization-Service)
       - [Authentication](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Authentication-Service)
       - [Special Routes](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Special-Routes-Service)
+   - [Database](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Database)
