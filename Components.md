@@ -5,6 +5,7 @@
 - [Services](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#services)
 - [Database](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#database)
 - [Message Queue](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#message-queue)
+- [Cache](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#cache)
 - [Server/Service Starting Dependencies](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#serverservice-starting-dependencies)
 
 ## Servers
@@ -42,6 +43,11 @@
 |---|---|---|---|
 | Apache ZooKeeper | localhost | 2181 | 3.4.14 |
 | Apache Kafka | localhost | 9092 | 2.2.0 |
+
+## Cache
+
+| Application | Host | Port | Version |
+| Redis | localhost | 6379 | 5.0.4 |
 
 ## Server/Service Starting Dependencies
 
