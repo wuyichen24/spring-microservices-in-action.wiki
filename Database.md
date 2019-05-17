@@ -1,4 +1,4 @@
-## Schema
+## Schemas
 ### licenses
 
 ### organizations
@@ -11,4 +11,4 @@
 
 ### abtesting
 
-## Relationship
+## Relationships
