@@ -1,4 +1,5 @@
-## Schemas
+![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/erd.png)
+
 ### licenses
 - **Description**: Define licenses.
 - **Owner**: Licensing Service.
@@ -55,5 +56,3 @@
 | user_name | VARCHAR(100) | PRIMARY KEY |
 
 ### abtesting
-
-## Relationships
