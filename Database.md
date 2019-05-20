@@ -22,10 +22,33 @@
 | contact_phone | TEXT | |
 
 ### users
+- Description: Define users and their credentials.
+- Owner: Authentication Service
+
+| Column | Type | Properties |
+|---|---|---|
+| user_name | VARCHAR(100) | PRIMARY KEY |
+| password | VARCHAR(100) |  |
+| enabled boolean NOT NULL |  |
 
 ### user_roles
+- Description: Define users' role.
+- Owner: Authentication Service
+
+| Column | Type | Properties |
+|---|---|---|
+| user_role_id | SERIAL | PRIMARY KEY |
+| user_name | VARCHAR(100) |  | 
+| role | VARCHAR(100) |  |
 
 ### user_orgs
+- Description: Define each user belongs to which organization.
+- Owner: Authentication Service
+
+| Column | Type | Properties |
+|---|---|---|
+| organization_id | VARCHAR(100) |  |
+| user_name | VARCHAR(100) | PRIMARY KEY |
 
 ### abtesting
 
