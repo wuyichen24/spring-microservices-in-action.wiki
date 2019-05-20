@@ -1,5 +1,7 @@
 ## Schemas
 ### licenses
+- **Description**: Define licenses.
+- **Owner**: Licensing Service.
 
 | Column | Type | Properties |
 |---|---|---|
@@ -12,6 +14,8 @@
 | comment | VARCHAR(100) | |
 
 ### organizations
+- **Description**: Define organizations.
+- **Owner**: Organization Service.
 
 | Column | Type | Properties |
 |---|---|---|
@@ -22,8 +26,8 @@
 | contact_phone | TEXT | |
 
 ### users
-- Description: Define users and their credentials.
-- Owner: Authentication Service
+- **Description**: Define users and their credentials.
+- **Owner**: Authentication Service.
 
 | Column | Type | Properties |
 |---|---|---|
@@ -32,8 +36,8 @@
 | enabled boolean NOT NULL |  |
 
 ### user_roles
-- Description: Define users' role.
-- Owner: Authentication Service
+- **Description**: Define users' role.
+- **Owner**: Authentication Service.
 
 | Column | Type | Properties |
 |---|---|---|
@@ -42,8 +46,8 @@
 | role | VARCHAR(100) |  |
 
 ### user_orgs
-- Description: Define each user belongs to which organization.
-- Owner: Authentication Service
+- **Description**: Define each user belongs to which organization.
+- **Owner**: Authentication Service.
 
 | Column | Type | Properties |
 |---|---|---|
