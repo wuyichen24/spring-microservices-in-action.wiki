@@ -33,7 +33,7 @@
 |---|---|---|
 | user_name | VARCHAR(100) | PRIMARY KEY |
 | password | VARCHAR(100) |  |
-| enabled boolean NOT NULL |  |
+| enabled | boolean |  |
 
 ### user_roles
 - **Description**: Define users' role.
