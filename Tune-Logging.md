@@ -51,11 +51,11 @@ This is the basic template for `logback-spring.xml`:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
-	<appender>
-            <!-- appender parameters -->
-  	</appender>
-  	<root level="INFO">
-    	    <!-- appender references -->
-  	</root>
+    <appender>
+        <!-- appender parameters -->
+    </appender>
+    <root level="INFO">
+        <!-- appender references -->
+    </root>
 </configuration>
 ```
