@@ -52,10 +52,10 @@ This is the basic template for `logback-spring.xml`:
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
 	<appender>
-		<!-- appender parameters -->
+            <!-- appender parameters -->
   	</appender>
   	<root level="INFO">
-    	<!-- appender references -->
+    	    <!-- appender references -->
   	</root>
 </configuration>
 ```
