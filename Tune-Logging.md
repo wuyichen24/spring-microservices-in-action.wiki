@@ -26,7 +26,7 @@ Spring Boot (starter) uses [Logback](https://logback.qos.ch/) by default and it 
 You can change the application configuration for tuning the logging.
 
 **application.properties**
-```
+```properties
 logging.config=                                      # Location of the logging configuration file. For instance, `classpath:logback.xml` for Logback.
 logging.exception-conversion-word=%wEx               # Conversion word used when logging exceptions.
 logging.file=                                        # Log file name (for instance, `myapp.log`). Names can be an exact location or relative to the current directory.
