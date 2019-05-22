@@ -82,6 +82,7 @@ After adding the `logback-spring.xml` file, the default logging configuration of
 
 ### Output to log file
 The logging information can be exported to log files too.
+
 **logback-spring.xml**
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
