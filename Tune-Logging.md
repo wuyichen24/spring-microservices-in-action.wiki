@@ -59,3 +59,23 @@ This is the basic template for `logback-spring.xml`:
     </root>
 </configuration>
 ```
+
+### Output to console
+After adding the `logback-spring.xml` file, the default logging configuration of Spring Boot will be disabled partially and the logging information will not be outputted to console. You need to change the `logback-spring.xml` file for outputting the logging information to console.
+
+**logback-spring.xml**
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>    <!-- load Spring default values for logback  -->
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">           <!-- output the log to console (standard output) -->
+        <encoder>
+            <pattern>${CONSOLE_LOG_PATTERN}</pattern>                              <!-- use Spring default log pattern -->
+            <charset>utf8</charset>
+        </encoder>
+    </appender>
+    <root level="INFO">
+        <appender-ref ref="STDOUT" />
+    </root>
+</configuration>
+```
