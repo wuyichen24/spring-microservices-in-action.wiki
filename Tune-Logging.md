@@ -42,4 +42,19 @@ logging.pattern.level=%5p                            # Appender pattern for log 
 logging.register-shutdown-hook=false                 # Register a shutdown hook for the logging system when it is initialized.
 ```
 
-## Output log to different destinations
+## Output log to different destination
+In the resources directory of your application, you can add `logback-spring.xml` file to acquire advanced logging options with Logback.
+This is the basic template for `logback-spring.xml`
+
+**logback-spring.xml**
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <appender>
+        <!-- appender parameters -->
+    </appender>
+    <root level="INFO">
+    	<!-- appender references -->
+    </root>
+</configuration>
+```
