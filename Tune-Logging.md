@@ -79,3 +79,28 @@ After adding the `logback-spring.xml` file, the default logging configuration of
     </root>
 </configuration>
 ```
+
+### Output to log file
+The logging information can be exported to log files too.
+**logback-spring.xml**
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>             <!-- load Spring default values for logback  -->
+    <appender name="ROLLING" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>mylog.txt</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">               
+            <fileNamePattern>mylog-%d{yyyy-MM-dd}.%i.txt</fileNamePattern>                  <!-- rollover daily -->
+            <maxFileSize>100MB</maxFileSize>                                                <!-- each file should be at most 100MB, keep 60 days worth of history, but at most 20GB -->
+            <maxHistory>60</maxHistory>
+            <totalSizeCap>20GB</totalSizeCap>
+        </rollingPolicy>
+        <encoder>
+            <pattern>${CONSOLE_LOG_PATTERN}</pattern>                                       <!-- use Spring default log pattern -->
+        </encoder>
+    </appender>
+    <root level="DEBUG">
+        <appender-ref ref="ROLLING" />
+    </root>
+</configuration>
+```
