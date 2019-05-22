@@ -44,7 +44,8 @@ logging.register-shutdown-hook=false                 # Register a shutdown hook 
 
 ## Output log to different destination
 In the resources directory of your application, you can add the `logback-spring.xml` file to acquire advanced logging options with Logback. Spring Boot will scan that file when it is starting.
-This is the basic template for `logback-spring.xml`
+
+This is the basic template for `logback-spring.xml`:
 
 **logback-spring.xml**
 ```xml
