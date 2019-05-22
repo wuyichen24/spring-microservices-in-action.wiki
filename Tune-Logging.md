@@ -1,1 +1,7 @@
-test
+- [**Logging Framework**]()
+- [**Default Configuration for logging**]()
+- [**Modify application configuration**]()
+- [**Output log to different destination**]()
+   - [Output to console]()
+   - [Output to log file]()
+   - [Output to syslog endpoint]()
