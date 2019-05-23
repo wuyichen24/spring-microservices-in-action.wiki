@@ -118,7 +118,7 @@ This is the example for sending logging to Papertrail syslog endpoint: `logs6.pa
         <syslogHost>logs6.papertrailapp.com</syslogHost>
         <facility>SYSLOG</facility>
         <port>50395</port>
-        <suffixPattern>eurekaserver [%thread] %logger %msg</suffixPattern>
+        <suffixPattern> [%thread] %logger %msg</suffixPattern>
     </appender>
     <root level="INFO">
         <appender-ref ref="SYSLOG" />
