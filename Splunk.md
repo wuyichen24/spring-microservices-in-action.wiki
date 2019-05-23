@@ -1,11 +1,11 @@
 ## Overview
-- [**Step 1: Sign Up on Splunk Website**]()
-- [**Step 2: Download Splunk Free**]()
-- [**Step 3: Install Splunk Enterprise on Mac OS**]()
-   - [Step 3.1: Open `dmg` file]()
-   - [Step 3.2: Click the Install Splunk icon and follow the steps]()
-   - [Step 3.3: Set up the administrator's username and password]()
-- [**Step 4: Login Splunk Web Portal**]()
+- [**Step 1: Sign Up on Splunk Website**](#step-1-sign-up-on-splunk-website)
+- [**Step 2: Download Splunk Free**](#step-2-download-splunk-free)
+- [**Step 3: Install Splunk Enterprise on Mac OS**](#step-3-install-splunk-enterprise-on-mac-os)
+   - [Step 3.1: Open `dmg` file](#step-31-open-dmg-file)
+   - [Step 3.2: Click the Install Splunk icon and follow the steps](#step-32-click-the-install-splunk-icon-and-follow-the-steps)
+   - [Step 3.3: Set up the administrator's username and password](#step-33-set-up-the-administrators-username-and-password)
+- [**Step 4: Login Splunk Web Portal**](#step-4-login-splunk-web-portal)
 
 ## Step 1: Sign Up on Splunk Website
 ![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/splunk/splunk-signup.png)
