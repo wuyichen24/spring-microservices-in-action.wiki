@@ -38,7 +38,7 @@ There are 2 main log aggregation solutions:
 - **Host**
    - Splunk can track the log sender by DNS (hostname) or IP (address).
 - **Index**
-   - Choose "Default"
+   - Choose "Default".
 
 #### Step 1.6: Review
 ![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/splunk/splunk-review.png)
@@ -66,7 +66,10 @@ If you set the type of the data input point as "UDP" in Splunk, you need to chan
 </configuration>
 ```
 
-
 #### Option 2: Use TCP traffic
+
+### Step 3: Verification
+After you start the Spring application with the updated `logback-spring.xml`, you should see the log coming into the Splunk (with the app you chose).
+![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/splunk/splunk-log-search.png)
 
 ## Send log to Papertrail
