@@ -13,17 +13,22 @@ There are 2 main log aggregation solutions:
 ## Send log to Splunk (Local)
 ### Step 1: Set up a data input point
 #### Step 1.1: Login the Splunk web portal
+![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/splunk/splunk-login.png)
 
 #### Step 1.2: Click "Add Data" under "Explore Splunk Enterprise" dashboard
+![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/splunk/splunk-home-page.png)
 
 #### Step 1.3: Choose "Monitor" under "Or get data in with the following methods" section
+![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/splunk/splunk-add-data.png)
 
 #### Step 1.4: Select Source
+![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/splunk/splunk-select-source.png)
 - On the left side, select "TCP / UDP".
 - For choosing TCP or UDP, if you want to send the log by syslog traffic, use "UDP". You can also send the log by TCP traffic for better transmission reliability.
 - Set the port number.
 
 #### Step 1.5: Input Settings
+![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/splunk/splunk-input-settings.png)
 - **Source type**
    - Choose "Select".
    - Select Source Type: Choosing "Application" -> "catalina".
@@ -36,8 +41,10 @@ There are 2 main log aggregation solutions:
    - Choose "Default"
 
 #### Step 1.6: Review
+![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/splunk/splunk-review.png)
 
 #### Step 1.7: Done
+![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/splunk/splunk-done.png)
 
 ### Step 2: Let Spring application send the log to Splunk
 
