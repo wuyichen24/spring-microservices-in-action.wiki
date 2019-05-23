@@ -105,3 +105,23 @@ The logging information can be exported to log files too.
     </root>
 </configuration>
 ```
+
+### Output to syslog endpoint
+You can also send the logging information to a syslog endpoint, that syslog server can be local or remote (in cloud).
+This is the example for sending logging to Papertrail syslog endpoint: `logs6.papertrailapp.com:50395`
+
+**logback-spring.xml**
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <appender name="SYSLOG" class="ch.qos.logback.classic.net.SyslogAppender">     <!-- redirect the log to syslog endpoint -->
+        <syslogHost>logs6.papertrailapp.com</syslogHost>
+        <facility>SYSLOG</facility>
+        <port>50395</port>
+        <suffixPattern>eurekaserver [%thread] %logger %msg</suffixPattern>
+    </appender>
+    <root level="INFO">
+        <appender-ref ref="SYSLOG" />
+    </root>
+</configuration>
+```
