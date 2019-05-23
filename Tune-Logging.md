@@ -108,7 +108,9 @@ The logging information can be exported to log files too.
 
 ### Output to syslog endpoint
 You can also send the logging information to a syslog endpoint, that syslog server can be local or remote (in cloud).
-This is the example for sending logging to Papertrail syslog endpoint: `logs6.papertrailapp.com:50395`
+This is the example for sending logging to Papertrail syslog endpoint: 
+
+`syslog://logs6.papertrailapp.com:50395`
 
 **logback-spring.xml**
 ```xml
