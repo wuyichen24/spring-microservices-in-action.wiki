@@ -12,8 +12,8 @@
 - [Create Your Account](https://www.splunk.com/page/sign_up?redirecturl=https://www.splunk.com/)
 
 ## Step 2: Download Splunk Free
-![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/splunk/splunk-download.png)
 - [Splunk Enterprise 7.2.6](https://www.splunk.com/en_us/download/splunk-enterprise.html)
+![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/splunk/splunk-download.png)
 
 ## Step 3: Install Splunk Enterprise on Mac OS
 ### Step 3.1: Open `dmg` file
