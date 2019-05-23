@@ -1,9 +1,9 @@
 ## Overview
-- [Log aggregation basics]()
-- [Send log to Splunk (Local)]()
+- [**Log aggregation basics**]()
+- [**Send log to Splunk (Local)**]()
    - [Step 1: Set up a data input point]()
    - [Step 2: Set Spring application for sending the log to Splunk]()
-- [Send log to Papertrail (Cloud)]()
+- [**Send log to Papertrail (Cloud)**]()
 
 ## Log aggregation basics
 There are 2 main log aggregation solutions:
