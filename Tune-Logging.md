@@ -1,10 +1,10 @@
-- [**Logging Framework**]()
-- [**Default Configuration for logging**]()
-- [**Modify application configuration**]()
-- [**Output log to different destination**]()
-   - [Output to console]()
-   - [Output to log file]()
-   - [Output to syslog endpoint]()
+- [**Logging Framework**](#logging-framework)
+- [**Default Configuration for logging**](#default-configuration-for-logging)
+- [**Modify application configuration**](#modify-application-configuration)
+- [**Output log to different destination**](#output-log-to-different-destination)
+   - [Output to console](#output-to-console)
+   - [Output to log file](#output-to-log-file)
+   - [Output to syslog endpoint (UDP)](#output-to-syslog-endpoint-udp)
    
 ---
 
