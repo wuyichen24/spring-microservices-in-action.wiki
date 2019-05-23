@@ -106,7 +106,7 @@ The logging information can be exported to log files too.
 </configuration>
 ```
 
-### Output to syslog endpoint
+### Output to syslog endpoint (UDP)
 You can also send the logging information to a syslog endpoint, that syslog server can be local or remote (in cloud).
 This is the example for sending logging to Papertrail syslog endpoint: 
 
