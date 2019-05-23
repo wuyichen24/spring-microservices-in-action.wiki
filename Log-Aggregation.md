@@ -47,5 +47,26 @@ There are 2 main log aggregation solutions:
 ![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/splunk/splunk-done.png)
 
 ### Step 2: Let Spring application send the log to Splunk
+#### Option 1: Use UDP traffic
+If you set the type of the data input point as "UDP" in Splunk, you need to change the `logback-spring.xml` file under the resources directory like this:
+
+**logback-spring.xml**
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <appender name="SYSLOG" class="ch.qos.logback.classic.net.SyslogAppender">
+        <syslogHost>127.0.0.1</syslogHost>                                      <!-- Splunk server is running in local  -->
+        <facility>SYSLOG</facility>
+        <port>50000</port>                                                      <!-- Use the port number when you set up the UDP data input point  -->
+        <suffixPattern> [%thread] %logger %msg</suffixPattern>
+    </appender>
+    <root level="INFO">
+        <appender-ref ref="SYSLOG" />
+    </root>
+</configuration>
+```
+
+
+#### Option 2: Use TCP traffic
 
 ## Send log to Papertrail
