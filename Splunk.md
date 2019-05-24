@@ -48,10 +48,10 @@
    - Remove an app: `./splunk remove app [appname] -auth <username>:<password>`
 - **Manage data inputs**
    - Add a data input
-      - UDP: ./splunk add udp [portnumber] 
-      - TCP: ./splunk add tcp [portnumber] 
+      - UDP: `./splunk add udp [portnumber]`
+      - TCP: `./splunk add tcp [portnumber]` 
    - Remove a data input:
-      - UDP: ./splunk remove udp [portnumber] 
-      - TCP: ./splunk remove tcp [portnumber]
+      - UDP: `./splunk remove udp [portnumber]` 
+      - TCP: `./splunk remove tcp [portnumber]`
 - **Run a command with authentication**
    - Append `-auth <username>:<password>` at the end of the command.
