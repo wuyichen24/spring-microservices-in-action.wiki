@@ -5,6 +5,7 @@
    - [Output to console](#output-to-console)
    - [Output to log file](#output-to-log-file)
    - [Output to syslog endpoint (UDP)](#output-to-syslog-endpoint-udp)
+- [****]()
    
 ---
 
@@ -121,6 +122,26 @@ This is the example for sending logging to Papertrail syslog endpoint:
         <facility>SYSLOG</facility>
         <port>50395</port>
         <suffixPattern> [%thread] %logger %msg</suffixPattern>
+    </appender>
+    <root level="INFO">
+        <appender-ref ref="SYSLOG" />
+    </root>
+</configuration>
+```
+
+## Load parameters from application configuration (.yml or .properties) into logback-spring.xml
+You can use values in the application configuration (.yml or .properties) into logback-spring.xml.
+
+**logback-spring.xml**
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <springProperty scope="context" name="appName" source="spring.application.name"/>  <!-- load application name from application configuration -->
+    <appender name="SYSLOG" class="ch.qos.logback.classic.net.SyslogAppender">
+        <syslogHost>127.0.0.1</syslogHost>                                             <!-- Splunk server is running in local  -->
+        <facility>SYSLOG</facility>
+        <port>50000</port>                                                             <!-- use the port number when you set up the UDP data input point  -->
+        <suffixPattern>${appName} [%thread] %logger %msg</suffixPattern>               <!-- use ${appName} as application name -->
     </appender>
     <root level="INFO">
         <appender-ref ref="SYSLOG" />
