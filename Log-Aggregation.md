@@ -7,6 +7,7 @@
       - [Option 2: Use TCP traffic](#option-2-use-tcp-traffic)
    - [Step 3: Verification](#step-3-verification)
 - [**Send log to Papertrail (Cloud)**](#send-log-to-papertrail)
+- [**References**](#references)
 
 ## Log aggregation basics
 There are 2 main log aggregation solutions:
@@ -77,3 +78,9 @@ After you start the Spring application with the updated `logback-spring.xml`, yo
 ![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/splunk/splunk-log-search.png)
 
 ## Send log to Papertrail
+
+---
+
+## References
+- [Spring: Spring Boot with SLF4J/Logback sending to syslog](https://fabianlee.org/2017/03/20/spring-spring-boot-with-slf4j-logback-sending-to-syslog/)
+- [Enable logging to TCP inputs in your Java project](http://dev.splunk.com/view/splunk-logging-java/SP-CAAAE3R)
