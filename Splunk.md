@@ -6,6 +6,9 @@
    - [Step 3.2: Click the Install Splunk icon and follow the steps](#step-32-click-the-install-splunk-icon-and-follow-the-steps)
    - [Step 3.3: Set up the administrator's username and password](#step-33-set-up-the-administrators-username-and-password)
 - [**Step 4: Login Splunk Web Portal**](#step-4-login-splunk-web-portal)
+- []
+
+---
 
 ## Step 1: Sign Up on Splunk Website
 ![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/splunk/splunk-signup.png)
@@ -28,3 +31,27 @@
 ![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/splunk/splunk-login.png)
 - Use the administrator's username and password to log in.
 
+---
+
+## Manage Splunk by CLI (Command-Line Interface)
+### The path of Splunk CLI file (Mac OS): 
+`/Applications/splunk/bin/splunk`
+
+### Common commands
+- **Manage Splunk server**
+   - Start server: `./splunk start`
+   - Stop server: `./splunk stop`
+   - Restart server: `./splunk restart`
+   - Check server's status: `./splunk status`
+- **Manage apps**
+   - Add an app: `./splunk create app [appname] -auth <username>:<password>`
+   - Remove an app: `./splunk remove app [appname] -auth <username>:<password>`
+- **Manage data inputs**
+   - Add a data input
+      - UDP: ./splunk add udp [portnumber] 
+      - TCP: ./splunk add tcp [portnumber] 
+   - Remove a data input:
+      - UDP: ./splunk remove udp [portnumber] 
+      - TCP: ./splunk remove tcp [portnumber]
+- **Run a command with authentication**
+   - Append `-auth <username>:<password>` at the end of the command.
