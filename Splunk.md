@@ -7,6 +7,7 @@
    - [Step 3.3: Set up the administrator's username and password](#step-33-set-up-the-administrators-username-and-password)
 - [**Step 4: Login Splunk Web Portal**](#step-4-login-splunk-web-portal)
 - [**Manage Splunk by CLI**](#manage-splunk-by-cli-command-line-interface)
+- [**References**](#references)
 
 ---
 
@@ -55,3 +56,8 @@
       - TCP: `./splunk remove tcp [portnumber]`
 - **Run a command with authentication**
    - Append `-auth <username>:<password>` at the end of the command.
+
+## References
+- [About the CLI](https://docs.splunk.com/Documentation/Splunk/7.2.6/Admin/AbouttheCLI)
+- [Get data from TCP and UDP ports](https://docs.splunk.com/Documentation/Splunk/7.2.4/Data/Monitornetworkports)
+- [Manage app and add-on objects](https://docs.splunk.com/Documentation/Splunk/7.2.6/Admin/Managingappobjects)
