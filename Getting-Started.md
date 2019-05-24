@@ -1,8 +1,8 @@
 ## Overview
-- [Install Apache ZooKeeper](#install-apache-zookeeper)
-- [Install Apache Kafka](#install-apache-kafka)
-- [Install Redis](#install-redis)
-- [References](#references)
+- [**Install Apache ZooKeeper**](#install-apache-zookeeper)
+- [**Install Apache Kafka**](#install-apache-kafka)
+- [**Install Redis**](#install-redis)
+- [**References**](#references)
 
 ---
 
