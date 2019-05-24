@@ -57,6 +57,8 @@
 - **Run a command with authentication**
    - Append `-auth <username>:<password>` at the end of the command.
 
+---
+
 ## References
 - [About the CLI](https://docs.splunk.com/Documentation/Splunk/7.2.6/Admin/AbouttheCLI)
 - [Get data from TCP and UDP ports](https://docs.splunk.com/Documentation/Splunk/7.2.4/Data/Monitornetworkports)
