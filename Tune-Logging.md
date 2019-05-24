@@ -155,7 +155,7 @@ You can use values in the application configuration (.yml or .properties) into l
 ## References
 - [Spring - Logging](https://docs.spring.io/spring-boot/docs/current/reference/html/boot-features-logging.html)
 - [Logback - SyslogAppender](https://logback.qos.ch/manual/appenders.html#SyslogAppender)
-- [Logback - SocketAppender and SSLSocketAppender] (https://logback.qos.ch/manual/appenders.html#SocketAppender)
+- [Logback - SocketAppender and SSLSocketAppender](https://logback.qos.ch/manual/appenders.html#SocketAppender)
 - [Spring - Common application properties](https://docs.spring.io/spring-boot/docs/current/reference/html/common-application-properties.html)
 - [Accessing the application properties in logback.xml](https://stackoverflow.com/questions/36743386/accessing-the-application-properties-in-logback-xml)
 - [How can I configure Logback to log different levels for a logger to different destinations?](https://stackoverflow.com/questions/5653062/how-can-i-configure-logback-to-log-different-levels-for-a-logger-to-different-de)
