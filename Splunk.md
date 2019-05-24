@@ -6,7 +6,7 @@
    - [Step 3.2: Click the Install Splunk icon and follow the steps](#step-32-click-the-install-splunk-icon-and-follow-the-steps)
    - [Step 3.3: Set up the administrator's username and password](#step-33-set-up-the-administrators-username-and-password)
 - [**Step 4: Login Splunk Web Portal**](#step-4-login-splunk-web-portal)
-- []
+- [**Manage Splunk by CLI**](#manage-splunk-by-cli-command-line-interface)
 
 ---
 
