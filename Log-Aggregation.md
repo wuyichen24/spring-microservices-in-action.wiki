@@ -1,9 +1,12 @@
 ## Overview
-- [**Log aggregation basics**]()
-- [**Send log to Splunk (Local)**]()
-   - [Step 1: Set up a data input point]()
-   - [Step 2: Set Spring application for sending the log to Splunk]()
-- [**Send log to Papertrail (Cloud)**]()
+- [**Log aggregation basics**](#log-aggregation-basics)
+- [**Send log to Splunk (Local)**](#send-log-to-splunk-local)
+   - [Step 1: Set up a data input point](#step-1-set-up-a-data-input-point)
+   - [Step 2: Set Spring application for sending the log to Splunk](#step-2-let-spring-application-send-the-log-to-splunk)
+      - [Option 1: Use UDP traffic](#option-1-use-udp-traffic)
+      - [Option 2: Use TCP traffic](#option-2-use-tcp-traffic)
+   - [Step 3: Verification](#step-3-verification)
+- [**Send log to Papertrail (Cloud)**](#send-log-to-papertrail)
 
 ## Log aggregation basics
 There are 2 main log aggregation solutions:
@@ -67,6 +70,7 @@ If you set the type of the data input point as "UDP" in Splunk, you need to chan
 ```
 
 #### Option 2: Use TCP traffic
+> (Need to fix the data encoding and event boundary problem)
 
 ### Step 3: Verification
 After you start the Spring application with the updated `logback-spring.xml`, you should see the log coming into the Splunk (with the app you chose).
