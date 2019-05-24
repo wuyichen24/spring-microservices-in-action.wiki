@@ -5,7 +5,7 @@
    - [Output to console](#output-to-console)
    - [Output to log file](#output-to-log-file)
    - [Output to syslog endpoint (UDP)](#output-to-syslog-endpoint-udp)
-- [**Load parameters from application configuration (.yml or .properties) into logback-spring.xml**]()
+- [**Load parameters from application configuration into logback-spring.xml**](#load-parameters-from-application-configuration-yml-or-properties-into-logback-springxml)
    
 ---
 
