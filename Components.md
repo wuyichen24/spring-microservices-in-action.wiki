@@ -1,11 +1,12 @@
 ![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/whole_structure.png)
 
 ## Overview
-- [Servers](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#servers)
-- [Services](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#services)
-- [Database](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#database)
-- [Message Queue](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#message-queue)
-- [Cache](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#cache)
+- [Servers](#servers)
+- [Services](#services)
+- [Database](#database)
+- [Message Queue](#message-queue)
+- [Cache](#cache)
+- [Log Server](#log-server)
 - [Server/Service Starting Dependencies](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Components#serverservice-starting-dependencies)
 
 ## Servers
@@ -49,6 +50,13 @@
 | Application | Host | Port | Version |
 |---|---|---|---|
 | Redis | localhost | 6379 | 5.0.4 |
+
+## Log Server
+
+| Location | Solution | Host | Port | Version |
+|---|---|---|---|---
+| Local | Splunk | localhost | 8000 |  |
+| Remote | Papertrail | logs6.papertrailapp.com | 50395 | 7.2.6 |
 
 ## Server/Service Starting Dependencies
 
