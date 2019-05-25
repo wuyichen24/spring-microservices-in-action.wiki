@@ -9,6 +9,8 @@
 - [**Send log to Papertrail (Cloud)**](#send-log-to-papertrail)
 - [**References**](#references)
 
+---
+
 ## Log aggregation basics
 There are 2 main log aggregation solutions:
 - **Local**: Send log to the local log server.
