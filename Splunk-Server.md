@@ -1,3 +1,4 @@
+![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/whole_structure_log.png)
 
 ## Services/Servers send their logs to Splunk
 - Eureka Server
