@@ -33,8 +33,3 @@ http://localhost:8000
       - TCP: `./splunk remove tcp [portnumber]`
 - **Run a command with authentication**
    - Append `-auth <username>:<password>` at the end of the command.
-
--password
--web portal
--commands
-- log aggregation diagram
