@@ -1,3 +1,5 @@
+![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/whole_structure_eureka.png)
+
 ## Description
 The service discovery engine which could register and de-register services with a load balancer on the fly.
 
@@ -5,8 +7,7 @@ The service discovery engine which could register and de-register services with 
 - Spring Cloud
 - Netflix Eureka
 
-## Services/Servers need to register with Eureka server (See yellow lines):
-![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/whole_structure_eureka.png)
+## Services/Servers need to register with Eureka server:
 - Zuul Server
 - Licensing Service
 - Organization Service
