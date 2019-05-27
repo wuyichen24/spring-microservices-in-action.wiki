@@ -1,11 +1,12 @@
+![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/whole_structure_config.png)
+
 ## Description
 Build an API endpoint which could return configuration parameters based on different services and different environments.
 
 ## Technique
 - Spring Cloud Configuration server
 
-## Provide configuration for following servers/services (See green lines):
-![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/whole_structure_config.png)
+## Provide configuration for following servers/services:
 - Licensing Service
 - Organization Service
 - Special Routes Service
