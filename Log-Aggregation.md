@@ -73,7 +73,7 @@ If you set the type of the data input point as "UDP" in Splunk, you need to chan
 ```
 
 #### Option 2: Use TCP traffic
-> (Need to fix the data encoding and event boundary problem)
+(Need to add)
 
 ### Step 3: Verification
 After you start the Spring application with the updated `logback-spring.xml`, you should see the log coming into the Splunk (with the app you chose).
