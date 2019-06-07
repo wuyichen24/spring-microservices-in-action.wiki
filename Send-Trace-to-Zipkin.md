@@ -12,7 +12,8 @@
    - [Ways for sending tracing data to Zipkin server]()
    - [Basic setting (for sending by HTTP)]()
       - [Set dependencies]()
-      - [Set configurtion]()
+      - [Set configuration]()
+      - [Specify the way for sending tracing data]()
       - [Set percentage for transaction sampling]()
    - [Setting for sending trace by other ways]()
       - [Send by Kafka]()
@@ -72,8 +73,40 @@ There are several ways to send tracing data to Zipkin server:
 - By RabbitMQ
 
 ### Basic setting (for sending by HTTP)
+#### Set dependencies
 
+[**build.gradle**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/server/zuul-server/build.gradle)
+```gradle
+dependencies {
+    compile group: 'org.springframework.cloud', name: 'spring-cloud-starter-sleuth', version: '1.3.5.RELEASE'
+    compile group: 'org.springframework.cloud', name: 'spring-cloud-sleuth-zipkin',  version: '1.3.5.RELEASE'
+}
+```
 
+#### Set configuration
+You need to let the client service know where is the location of the Zipkin server.
+
+[**application.yml**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/server/zuul-server/src/resources/application.yml)
+```yml
+spring:
+  zipkin:
+     baseUrl: http://localhost:9411/              # send tracing data to Zipkin server
+```
+
+#### Specify the way for sending tracing data
+By default, the client service will send tracing data to the Zipkin server by HTTP.
+But if `spring-cloud-starter-stream-kafka` is in the classpath of the client service (it needs to integrate with Kafka for other purposes), Spring will deem that you want to send tracing data by Kafka and the service will do so. If you still want to send tracing data by HTTP, you need to specify it in the application configuration explicitly by adding `zipkin.sender.type`. The possible values for that parameter can be `web`, `kafka` or `rabbit`. 
+
+[**bootstrap.yml**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/licensing-service/src/resources/bootstrap.yml)
+```yml
+spring:
+  zipkin:
+     baseUrl: http://localhost:9411/  # send tracing information to Zipkin server
+     sender:
+       type: web                      # because spring-cloud-starter-stream-kafka is included in classpath, 
+                                      # so Spring will send the trace into Kafka automatically.
+                                      # if you still want to send the trace by http, you need to specify the way you want to send explicitly
+```
 
 
 
