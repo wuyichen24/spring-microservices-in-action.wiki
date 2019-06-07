@@ -108,5 +108,35 @@ spring:
                                       # if you still want to send the trace by http, you need to specify the way you want to send explicitly
 ```
 
+#### Set percentage for transaction sampling
+By default, the client service will only write 10% of tracing data to the Zipkin server. If you want the client service to send all the tracing data to the Zipkin server, you can do it in 2 ways:
+- Add the parameter `spring.sleuth.sampler.percentage` to the application configuration.
+- Replace the default `Sampler` class by the `AlwaysSampler` class.
+
+##### Way 1: Add the parameter `spring.sleuth.sampler.percentage` to the application configuration
+
+**application.yml**
+```yml
+spring:
+  sleuth:
+    sampler:
+      percentage: 1.0
+```
+
+##### Way 2: Replace the default `Sampler` class by the `AlwaysSampler` class
+
+[**Application.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/licensing-service/src/java/com/thoughtmechanix/licenses/Application.java)
+```java
+public class Application {
+    @Bean
+    public Sampler defaultSampler() {
+        return new AlwaysSampler();          // Use AlwaysSampler to replace the default Sampler
+    }
+
+    public static void main(String[] args) {
+        SpringApplication.run(Application.class, args);
+    }
+}
+```
 
 
