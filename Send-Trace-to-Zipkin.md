@@ -18,6 +18,7 @@
    - [Setting for sending trace by other ways]()
       - [Send by Kafka]()
       - [Send by RabbitMQ]()
+- [**Verification**]()
 - [**References**]()
 
 ----
@@ -145,6 +146,12 @@ public class Application {
 (Need to add)
 #### Send by RabbitMQ
 (Need to add)
+
+----
+
+## Verification
+After setting both sides, if you hitting any client service, you should see the tracing data in the Zipkin portal.
+![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/web_portal/zipkin_portal.png)
 
 ----
 
