@@ -18,6 +18,7 @@
    - [Setting for sending trace by other ways]()
       - [Send by Kafka]()
       - [Send by RabbitMQ]()
+- [**References**]()
 
 ----
 
@@ -113,7 +114,7 @@ By default, the client service will only write 10% of tracing data to the Zipkin
 - Add the parameter `spring.sleuth.sampler.percentage` to the application configuration.
 - Replace the default `Sampler` class by the `AlwaysSampler` class.
 
-##### Way 1: Add the parameter `spring.sleuth.sampler.percentage` to the application configuration
+#### Way 1: Add the parameter `spring.sleuth.sampler.percentage` to the application configuration
 
 **application.yml**
 ```yml
@@ -123,7 +124,7 @@ spring:
       percentage: 1.0
 ```
 
-##### Way 2: Replace the default `Sampler` class by the `AlwaysSampler` class
+#### Way 2: Replace the default `Sampler` class by the `AlwaysSampler` class
 
 [**Application.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/licensing-service/src/java/com/thoughtmechanix/licenses/Application.java)
 ```java
@@ -139,4 +140,15 @@ public class Application {
 }
 ```
 
+### Setting for sending trace by other ways
+#### Send by Kafka
+(Need to add)
+#### Send by RabbitMQ
+(Need to add)
 
+----
+
+## References
+- [spring-cloud-sleuth/1.2.x - Span Data as Messages](https://cloud.spring.io/spring-cloud-sleuth/1.2.x/multi/multi__span_data_as_messages.html)
+- [spring-cloud-sleuth/1.3.x - Sending spans to Zipkin](https://cloud.spring.io/spring-cloud-sleuth/1.3.x/multi/multi__sending_spans_to_zipkin.html)
+- [spring-cloud-sleuth/2.0.x - Sending Spans to Zipkin](https://cloud.spring.io/spring-cloud-sleuth/2.0.x/multi/multi__sending_spans_to_zipkin.html)
