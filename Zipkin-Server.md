@@ -11,4 +11,4 @@ Act as Zipkin server to collect tracing data from other services.
 
 ## Zipkin Web Portal
 http://localhost:9411/
-![](eureka_portal.png)
+![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/web_portal/zipkin_portal.png)
