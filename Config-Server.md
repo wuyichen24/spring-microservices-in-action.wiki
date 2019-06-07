@@ -1,4 +1,4 @@
-![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/whole_structure_config.png)
+![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/whole_structure/whole_structure_config.png)
 
 ## Description
 Build an API endpoint which could return configuration parameters based on different services and different environments.
