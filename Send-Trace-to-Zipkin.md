@@ -62,4 +62,18 @@ public class ZipkinServerApplication {
 #### Store in Elasticsearch
 (Need to add)
 
+---
+
+## Set up client service to send tracing data to Zipkin server
+### Ways for sending tracing data to Zipkin server
+There are several ways to send tracing data to Zipkin server: 
+- By HTTP (default)
+- By Kafka
+- By RabbitMQ
+
+### Basic setting (for sending by HTTP)
+
+
+
+
 
