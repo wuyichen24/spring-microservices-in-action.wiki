@@ -1,6 +1,6 @@
 ## Overview 
 - [**Set up Zipkin server**]()
-   - [Places for storing the tracing data]()
+   - [Places for storing tracing data]()
    - [Basic setting (for storing in memory)]()
       - [Set dependencies]()
          - [Set application bootstrap class]()
@@ -17,3 +17,15 @@
    - [Setting for sending trace by other ways]()
       - [Send by Kafka]()
 	  - [Send by RabbitMQ]()
+
+----
+
+## Set up Zipkin server
+### Places for storing tracing data
+There are several options for storing the collected tracing data:
+- Store in memory (default)
+- Store in MySQL database
+- Store in Cassandra database
+- Store in Elasticsearch
+By default, Zipkin uses an in-memory data store for storing tracing data.
+
