@@ -4,12 +4,12 @@
    - [Basic setting (for storing in memory)]()
       - [Set dependencies]()
       - [Set application bootstrap class]()
-   - [Setting for storing the tracing data into other places]()
+   - [Setting for storing tracing data into other places]()
       - [Store in MySQL]()
-         - [Store in Cassandra]()
-         - [Store in Elasticsearch]()
-- [**Set up client service to send trace to Zipkin server**]()
-   - [Ways for sending the tracing data to Zipkin server]()
+      - [Store in Cassandra]()
+      - [Store in Elasticsearch]()
+- [**Set up client service to send tracing data to Zipkin server**]()
+   - [Ways for sending tracing data to Zipkin server]()
    - [Basic setting (for sending by HTTP)]()
       - [Set dependencies]()
       - [Set configurtion]()
@@ -40,4 +40,26 @@ dependencies {
     compile group: 'io.zipkin.java',  name: 'zipkin-autoconfigure-ui',  version: '1.30.0'
 }
 ```
+
+#### Set application bootstrap class
+
+[**ZipkinServerApplication.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/server/zipkin-server/src/java/com/thoughtmechanix/zipkinsvr/ZipkinServerApplication.java)
+```java
+@SpringBootApplication
+@EnableZipkinServer                // Start Spring Boot application as Zipkin server
+public class ZipkinServerApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(ZipkinServerApplication.class, args);
+    }
+}
+```
+
+### Setting for storing tracing data into other places
+#### Store in MySQL database
+(Need to add)
+#### Store in Cassandra database
+(Need to add)
+#### Store in Elasticsearch
+(Need to add)
+
 
