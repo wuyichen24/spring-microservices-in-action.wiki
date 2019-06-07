@@ -1,3 +1,5 @@
+![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/whole_structure/whole_structure_zipkin.png)
+
 ## Description
 Act as Zipkin server to collect tracing data from other services.
 
