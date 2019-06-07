@@ -9,7 +9,7 @@
 - Authentication Service
 - Specialroutes Service
 
-## Splunk Web
+## Splunk Web Portal
 http://localhost:8000
 
 ## Credential
