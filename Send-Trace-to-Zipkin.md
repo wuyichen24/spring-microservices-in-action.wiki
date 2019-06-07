@@ -36,8 +36,8 @@ By default, Zipkin uses an in-memory data store for storing tracing data.
 [**build.gradle**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/server/zipkin-server/build.gradle)
 ```gradle
 dependencies {
-	compile group: 'io.zipkin.java',  name: 'zipkin-server',            version: '1.30.0'
-	compile group: 'io.zipkin.java',  name: 'zipkin-autoconfigure-ui',  version: '1.30.0'
+    compile group: 'io.zipkin.java',  name: 'zipkin-server',            version: '1.30.0'
+    compile group: 'io.zipkin.java',  name: 'zipkin-autoconfigure-ui',  version: '1.30.0'
 }
 ```
 
