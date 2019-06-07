@@ -1,4 +1,4 @@
-![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/whole_structure_eureka.png)
+![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/whole_structure/whole_structure_eureka.png)
 
 ## Description
 The service discovery engine which could register and de-register services with a load balancer on the fly.
