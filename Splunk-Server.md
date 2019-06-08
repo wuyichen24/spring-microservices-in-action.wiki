@@ -11,6 +11,7 @@
 
 ## Splunk Web Portal
 http://localhost:8000
+![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/splunk/splunk-login.png)
 
 ## Credential
 - **Username**:admin 
