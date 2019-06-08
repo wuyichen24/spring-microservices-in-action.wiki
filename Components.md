@@ -15,7 +15,7 @@
 |---|---|---|---|---|
 | Config Server | config-server | configserver | localhost | 8888 |
 | Eureka Server | eureka-server | eurekaserver | localhost | 8761 |
-| Zipkin Server | zipkin-server | | localhost | 9411 |
+| Zipkin Server | zipkin-server | zipkinserver | localhost | 9411 |
 | Zuul Server | zuul-server | zuulservice | localhost | 5555 |
 
 ## Services
