@@ -19,7 +19,7 @@
       - [Send by Kafka](#send-by-kafka)
       - [Send by RabbitMQ](#send-by-rabbitmq)
 - [**Verification**](#verification)
-- [**Send custom trace to Zipkin**]()
+- [**Send custom trace to Zipkin**](#send-custom-trace-to-zipkin)
 - [**References**](#references)
 
 ----
