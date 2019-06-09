@@ -19,6 +19,7 @@
       - [Send by Kafka](#send-by-kafka)
       - [Send by RabbitMQ](#send-by-rabbitmq)
 - [**Verification**](#verification)
+- [**Send custom trace to Zipkin**]()
 - [**References**](#references)
 
 ----
@@ -152,6 +153,30 @@ public class Application {
 ## Verification
 After setting both sides, if you hitting any client service, you should see the tracing data in the Zipkin portal.
 ![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/web_portal/zipkin_portal.png)
+
+---- 
+
+## Send custom trace to Zipkin
+You can also send custom trace to Zipkin.
+```java
+@Component
+public class SomeClass {
+    @Autowired
+    Tracer tracer;
+
+    public void someFunction() {
+        Span newSpan = tracer.createSpan("yyyy");    // create a custom span (yyyy will show as call name)
+    	
+        try {
+            /* some lines */
+        } finally {
+            newSpan.tag("peer.service", "xxxx");     // tag the custom span, (xxxx will show as service name)
+            newSpan.logEvent(Span.CLIENT_RECV);      // log the event to tell Spring Cloud Sleuth that it should capture the time when the call is complete
+            tracer.close(newSpan);                   // Close the trace
+        }
+    }
+}
+```
 
 ----
 
