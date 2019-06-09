@@ -159,6 +159,9 @@ After setting both sides, if you hitting any client service, you should see the 
 ## Send custom trace to Zipkin
 You can also send custom trace to Zipkin.
 ```java
+import org.springframework.cloud.sleuth.Span;
+import org.springframework.cloud.sleuth.Tracer;
+
 @Component
 public class SomeClass {
     @Autowired
