@@ -41,7 +41,7 @@ Manage (query, add, update, delete) organization records.
    - Because of the organization service is protected and only be accessible with the valid access token, you need to add a valid access token to the header of this call.
    - After the organization service received this request, it will insert a new message into Kafka message queue to notify the licensing service that there is an update for the organization record.
 
-### Request 3: Add a new organization record.
+### OS3: Add a new organization record.
 - **URL**: http://localhost:8060/v1/organizations/{organizationId}
 - **Method**: POST
 - **Parameters**
@@ -62,7 +62,7 @@ Manage (query, add, update, delete) organization records.
    - After the organization service received this request, it will insert a new message into Kafka message queue to notify the licensing service that there is an update for the organization record.
 
 
-### Request 4: 
+### OS4: Update an organization record by organization ID.
 - **URL**: http://localhost:8060/v1/organizations/{organizationId}
 - **Method**: DELETE
 - **Parameters**
