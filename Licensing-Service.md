@@ -8,7 +8,7 @@ Manage (query, add, update, delete) license records.
 - Netflix Hystrix
 
 ## Available API Calls
-### Request 1: Get a list of license records by organization ID.
+### LS1: Get a list of license records by organization ID.
 - **URL**: http://localhost:8080/v1/organizations/{organizationId}/licenses/
 - **Method**: GET
 - **Parameters**: 
@@ -19,7 +19,7 @@ Manage (query, add, update, delete) license records.
    - This call will get license records only, so it will not trigger another call from licensing service to organization service.
    - This call will simulate the long-running randomly to trigger the time out exception from circuit breaker (Sometime you will see 500 error as the response).
 
-### Request 2: Get a license record by organizatiion ID and license ID.
+### LS2: Get a license record by organizatiion ID and license ID.
 - **URL**: http://localhost:8080/v1/organizations/{organizationId}/licenses/{licenseId}
 - **Method**: GET
 - **Parameters**:
@@ -30,7 +30,7 @@ Manage (query, add, update, delete) license records.
 - **Notes**:
    - This call will get the license record only, so it will not trigger another call from licensing service to organization service.
 
-### Request 3: Get a license record associated with the organization record by organization ID and license ID.
+### LS3: Get a license record associated with the organization record by organization ID and license ID.
 - **URL**: http://localhost:8080/v1/organizations/{organizationId}/licenses/{licenseId}/{clientType}
 - **Method**: GET
 - **Parameters**:
@@ -47,7 +47,7 @@ Manage (query, add, update, delete) license records.
    - This call will get the license record and also get an organization record, so it will trigger another call from the licensing service to the organization service.
    - Because of the organization service is protected and only be accessible with the valid access token, you need to add a valid access token to the header of this call.
 
-### Request 4: Update a license by organization ID and license ID.
+### LS4: Update a license by organization ID and license ID.
 - **URL**: http://localhost:8080/v1/organizations/{organizationId}/licenses/{licenseId}
 - **Method**: PUT
 - **Parameters**:
@@ -69,7 +69,7 @@ Manage (query, add, update, delete) license records.
 ```
 - **Notes**
 
-### Request 5: Add a new license.
+### LS5: Add a new license.
 - **URL**: http://localhost:8080/v1/organizations/{organizationId}/licenses/
 - **Method**: POST
 - **Parameters**:
@@ -89,7 +89,7 @@ Manage (query, add, update, delete) license records.
 ```
 - **Notes**
 
-### Request 6: Delete a license by the license ID.
+### LS6: Delete a license by the license ID.
 - **URL**: http://localhost:8080/v1/organizations/{organizationId}/licenses/{licenseId}
 - **Method**: DELETE
 - **Parameters**:
