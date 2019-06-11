@@ -9,7 +9,7 @@ Manage (query, add, update, delete) organization records.
 
 
 ## Available API Calls
-### Request 1: Get an organization record by organizatiion ID.
+### OS1: Get an organization record by organizatiion ID.
 - **URL**: http://localhost:8060/v1/organizations/{organizationId}
 - **Method**: GET
 - **Parameters**: 
@@ -20,7 +20,7 @@ Manage (query, add, update, delete) organization records.
 - **Notes**:
    - Because of the organization service is protected and only be accessible with the valid access token, you need to add a valid access token to the header of this call.
    
-### Request 2: Update an organization record by organization ID.
+### OS2: Update an organization record by organization ID.
 - **URL**: http://localhost:8060/v1/organizations/{organizationId}
 - **Method**: PUT
 - **Parameters**:
