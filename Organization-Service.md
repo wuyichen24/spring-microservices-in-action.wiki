@@ -62,7 +62,7 @@ Manage (query, add, update, delete) organization records.
    - After the organization service received this request, it will insert a new message into Kafka message queue to notify the licensing service that there is an update for the organization record.
 
 
-### OS4: Update an organization record by organization ID.
+### OS4: Delete an organization record by organization ID.
 - **URL**: http://localhost:8060/v1/organizations/{organizationId}
 - **Method**: DELETE
 - **Parameters**
