@@ -23,4 +23,4 @@ http://localhost:8761
 | No. | Method | URL | Description |
 |---|---|---|---|
 | **ES1** | GET | http://localhost:8761/eureka/apps | Display all the services registered with Eureka |
-| **ES2-OS** | GET | http://localhost:8761/eureka/apps/ORGANIZATIONSERVICE | Display the information of the organization service registered with Eureka (Note: App ID should be all upper case) |
+| **ES2-OS** | GET | http://localhost:8761/eureka/apps/ORGANIZATIONSERVICE | Display the information of the organization service (Note: App ID should be all upper case) |
