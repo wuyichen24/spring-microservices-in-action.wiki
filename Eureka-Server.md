@@ -20,7 +20,7 @@ http://localhost:8761
 ![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/web_portal/eureka_portal.png)
 
 ## Available API Calls
-| Method | URL | Description |
-|---|---|---|
-| **GET** | http://localhost:8761/eureka/apps | Display all the services registered with Eureka |
-| **GET** | http://localhost:8761/eureka/apps/ORGANIZATIONSERVICE | Display the information of the organization service registered with Eureka (Note: App ID should be all upper case) |
+| No. | Method | URL | Description |
+|---|---|---|---|
+| **ES1** | GET | http://localhost:8761/eureka/apps | Display all the services registered with Eureka |
+| **ES2** | GET | http://localhost:8761/eureka/apps/ORGANIZATIONSERVICE | Display the information of the organization service registered with Eureka (Note: App ID should be all upper case) |
