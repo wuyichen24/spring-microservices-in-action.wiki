@@ -1,7 +1,7 @@
 ## Overview
-- [**Check Gradle Version**]()
-- [**Modify build.gradle**]()
-- [**References**]()
+- [**Check Gradle Version**](#check-gradle-version)
+- [**Modify build.gradle**](#modify-buildgradle)
+- [**References**](#references)
 
 ---
 
