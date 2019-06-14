@@ -46,7 +46,7 @@ dependencies {
 }
 ```
 
-If you project consists several sub-projects and each sub-project is a microservice. You need to apply the `pring-boot-gradle-plugin` to sub-project level rather root project level.
+If your project consists several sub-projects and each sub-project is a microservice. You need to apply the `spring-boot-gradle-plugin` to **sub-project level** rather **root project level**.
 
 ```gradle
 buildscript {
