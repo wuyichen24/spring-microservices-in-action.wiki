@@ -10,7 +10,7 @@ For checking the gradle version, you can use the following command:
 gradle -v
 ```
 
-## Modify `build.gradle`
+## Modify build.gradle
 The key point of modifying `build.gradle` is applying the gradle plugin `pring-boot-gradle-plugin`. With this plugin, you don't have to specify where is the class has the main function, that plugin will automatically figure out where it is.
 
 **build.gradle**
