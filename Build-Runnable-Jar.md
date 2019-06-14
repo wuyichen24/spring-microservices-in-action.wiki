@@ -1,7 +1,9 @@
 ## Overview
 - [**Check Gradle Version**]()
 - [**Modify build.gradle**]()
+- [**References**]()
 
+---
 
 ## Check Gradle Version
 Before configuring `build.gradle` file, you need to check the version of Gradle and make sure the version is > 4.0. Because we need to apply a Gradle plugin called `spring-boot-gradle-plugin` to all the sub-projects, that plugin needs the Gradle version is > 4.0.
@@ -67,3 +69,9 @@ subprojects{
     // omit other lines
 }
 ```
+
+----
+
+## References
+- [Gradle build with fatJar plugin and SpringBoot application gives 'Application startup failed'](https://stackoverflow.com/questions/43366015/gradle-build-with-fatjar-plugin-and-springboot-application-gives-application-st)
+- [Spring Boot with Docker](https://spring.io/guides/gs/spring-boot-docker/#initial)
