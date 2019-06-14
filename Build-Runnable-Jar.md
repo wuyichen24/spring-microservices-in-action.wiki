@@ -48,6 +48,7 @@ dependencies {
 
 If your project consists several sub-projects and each sub-project is a microservice. You need to apply the `spring-boot-gradle-plugin` to **sub-project level** rather **root project level**.
 
+**build.gradle**
 ```gradle
 buildscript {
     repositories {
@@ -60,7 +61,6 @@ buildscript {
 
 apply plugin: 'io.spring.dependency-management'                                           // apply the plugin in root project level
 
-**build.gradle**
 subprojects{
     apply plugin: 'org.springframework.boot'                                              // apply the pluin in sub-project level
 
