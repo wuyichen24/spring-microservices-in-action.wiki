@@ -52,11 +52,5 @@ public class OrganizationRestTemplateClient {
 ```
 After using `@Autowired`, the dependency injection of orgRedisRepo field will be finished automatically and it will map to the `OrganizationRedisRepositoryImpl` class.
 
-## Autowired a Setter
-(Need to add)
-
-## Autowired a Constructor
-(Need to add)
-
 ## References
 * [Guide to Spring @Autowired](https://www.baeldung.com/spring-autowire)
