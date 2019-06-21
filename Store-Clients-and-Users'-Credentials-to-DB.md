@@ -6,6 +6,8 @@ For clients and users' credentials, you can store them into memory or database. 
    - [For clients](#for-clients)
    - [For users](#for-users)
 - [**Configure Spring to validate credentials with DB**](#configure-spring-to-validate-credentials-with-db)
+   - [For clients](#for-clients-1)
+   - [For users](#for-users-1)
 - [**Encode password**]()
 - [**References**]()
 
