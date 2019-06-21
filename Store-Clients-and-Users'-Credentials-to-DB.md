@@ -13,8 +13,8 @@ For storing clients' details, you need to create the following tables:
 - oauth_client_details
 
 You need to create the [`schema.sql`](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/authentication-service/src/resources/schema.sql) into the resources directory.
-**schema.sql**
 
+**schema.sql**
 ```sql
 DROP TABLE IF EXISTS oauth_client_details;
 
