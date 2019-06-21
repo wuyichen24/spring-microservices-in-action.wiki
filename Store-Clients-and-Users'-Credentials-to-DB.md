@@ -1,11 +1,11 @@
 ## Overview
 For clients and users' credentials, you can store them into memory or database. It is better to store in a database rather than hard-coded in code. If you want to add a new client after starting the authentication service, you can insert a new record to the database rather than changing the code.
 
-- [**Set dependencies**]()
-- [**Create DB schema**]()
-   - [For clients]()
-   - [For users]()
-- [**Configure Spring to validate credentials with DB**]()
+- [**Set dependencies**](#set-dependencies)
+- [**Create DB schema**](#create-db-schema)
+   - [For clients](#for-clients)
+   - [For users](#for-users)
+- [**Configure Spring to validate credentials with DB**](#configure-spring-to-validate-credentials-with-db)
 - [**Encode password**]()
 - [**References**]()
 
