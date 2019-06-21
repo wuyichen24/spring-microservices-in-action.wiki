@@ -34,8 +34,6 @@ You need to create the [`schema.sql`](https://github.com/wuyichen24/spring-micro
 
 **schema.sql**
 ```sql
-DROP TABLE IF EXISTS oauth_client_details;
-
 CREATE TABLE oauth_client_details (
   client_id                VARCHAR(256) PRIMARY KEY,  -- the id of the client
   resource_ids             VARCHAR(256),
@@ -76,9 +74,6 @@ You can add the SQL statements in [`schema.sql`](https://github.com/wuyichen24/s
 
 **schema.sql**
 ```sql
-DROP TABLE IF EXISTS users;
-DROP TABLE IF EXISTS authorities;
-
 CREATE TABLE users (
   username  VARCHAR(256)  NOT NULL  PRIMARY KEY,
   password  VARCHAR(256)  NOT NULL,
