@@ -54,7 +54,7 @@ VALUES
 ### For users
 For storing users' details, you need to create the following tables:
 - users
-- authorities
+- authorities  (for roles)
 
 You can add the SQL statements in [`schema.sql`](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/authentication-service/src/resources/schema.sql) for creating those tables.
 
@@ -75,12 +75,16 @@ CREATE TABLE authorities (
 );
 ```
 
-You can also create user records when you start the authentication service, you can also insert new users to the database when the service is running. For example
+You can also create user records with authorities when you start the authentication service, you can also insert new users and authorities to the database when the service is running. For example
 
 **schema.sql**
 ```sql
-INSERT INTO users(username,password,enabled) VALUES ('john.carnell','password1', true);
+INSERT INTO users(username,password,enabled) VALUES ('john.carnell',    'password1', true);
 INSERT INTO users(username,password,enabled) VALUES ('william.woodward','password2', true);
+
+INSERT INTO authorities(username,authority) VALUES ('john.carnell',    'ADMIN');
+INSERT INTO authorities(username,authority) VALUES ('john.carnell',    'USER');
+INSERT INTO authorities(username,authority) VALUES ('william.woodward','ADMIN');
 ```
 
 Note that if you don't use any password encoder, you need to store plain text in the password column.
