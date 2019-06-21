@@ -28,11 +28,59 @@ CREATE TABLE oauth_client_details (
   authorized_grant_types   VARCHAR(256),              -- the list of the authorization grant types, separated by comma (,)
   web_server_redirect_uri  VARCHAR(256),
   authorities              VARCHAR(256),              -- the list of roles for the client
-  access_token_validity    INTEGER,                   -- the expiry of an access token
-  refresh_token_validity   INTEGER,                   -- the expiry of a refresh token
+  access_token_validity    INTEGER,                   -- the expiry of an access token, by second
+  refresh_token_validity   INTEGER,                   -- the expiry of a refresh token, by second
   additional_information   VARCHAR(4096),
   autoapprove              VARCHAR(256)              
 );
 ```
 
+You can also create client records when you start the authentication service, you can also insert new clients to the database when the service is running. For example
+
+**schema.sql**
+```sql
+INSERT INTO oauth_client_details
+    (client_id, client_secret, scope, authorized_grant_types,
+    web_server_redirect_uri, authorities, 
+    access_token_validity, refresh_token_validity, 
+    additional_information, autoapprove)
+VALUES
+    ('eagleeye', 'thisissecret', 'webclient,mobileclient', 'refresh_token,password,client_credentials', 
+    null, null, 
+    36000, 36000, 
+    null, true);
+```
+
 ### For users
+For storing users' details, you need to create the following tables:
+- users
+- authorities
+
+You can add the SQL statements in [`schema.sql`](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/authentication-service/src/resources/schema.sql) for creating those tables.
+
+**schema.sql**
+```sql
+DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS authorities;
+
+CREATE TABLE users (
+  username  VARCHAR(256)  NOT NULL  PRIMARY KEY,
+  password  VARCHAR(256)  NOT NULL,
+  enabled   BOOLEAN       NOT NULL
+);
+  
+CREATE TABLE authorities (
+  username   VARCHAR(256),
+  authority  VARCHAR(256)
+);
+```
+
+You can also create user records when you start the authentication service, you can also insert new users to the database when the service is running. For example
+
+**schema.sql**
+```sql
+INSERT INTO users(username,password,enabled) VALUES ('john.carnell','password1', true);
+INSERT INTO users(username,password,enabled) VALUES ('william.woodward','password2', true);
+```
+
+Note that if you don't use any password encoder, you need to store plain text in the password column.
