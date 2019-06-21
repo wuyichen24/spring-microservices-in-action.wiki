@@ -1,11 +1,24 @@
 ## Overview
 For clients and users' credentials, you can store them into memory or database. It is better to store in a database rather than hard-coded in code. If you want to add a new client after starting the authentication service, you can insert a new record to the database rather than changing the code.
 
+- [**Set dependencies**]()
 - [**Create DB schema**]()
    - [For clients]()
    - [For users]()
 - [**Configure Spring to validate credentials with DB**]()
 - [**Encode password**]()
+
+## Set dependencies
+For connecting the database, you need to set the dependencies for JDBC connections.
+
+**build.gradle**
+```gradle
+dependencies {
+    compile group: 'org.springframework.boot',           name: 'spring-boot-starter-data-jpa', version: '1.5.0.RELEASE'
+    compile group: 'org.springframework.boot',           name: 'spring-boot-autoconfigure',    version: '1.5.0.RELEASE'
+    compile group: 'mysql',                              name: 'mysql-connector-java',         version: '5.1.38'
+}
+```
 
 ## Create DB schema
 You need to create tables for storing clients' details and users' details to the database.
