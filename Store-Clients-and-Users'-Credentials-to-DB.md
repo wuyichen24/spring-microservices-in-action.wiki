@@ -99,3 +99,62 @@ INSERT INTO authorities(username,authority) VALUES ('william.woodward','ADMIN');
 ```
 
 Note that if you don't use any password encoder, you need to store plain text in the password column.
+
+## Configure Spring to validate credentials with DB
+If you want to store credentials in DB and also validate clients and users with DB to give access tokens, you need to configure Spring to do them with DB rather than memory.
+
+### For clients
+
+[**OAuth2Config.java**]
+```java
+@Configuration
+public class OAuth2Config extends AuthorizationServerConfigurerAdapter {
+    @Autowired
+    private AuthenticationManager authenticationManager;
+    
+    @Autowired
+    private DataSource dataSource;                            // autowire the DataSource for building the connection with DB
+
+    @Autowired
+    private UserDetailsService userDetailsService;
+
+    @Override
+    public void configure(ClientDetailsServiceConfigurer clients) throws Exception {
+    	clients.jdbc(dataSource);                             // specify Spring to use JDBC (DB) for client's authentication
+    }
+
+    @Override
+    public void configure(AuthorizationServerEndpointsConfigurer endpoints) throws Exception {
+        endpoints.authenticationManager(authenticationManager)
+                 .userDetailsService(userDetailsService);
+    }
+}
+```
+
+### For users
+
+[**WebSecurityConfigurer.java**]()
+```java
+@Configuration
+public class WebSecurityConfigurer extends WebSecurityConfigurerAdapter {
+    @Autowired
+    private DataSource dataSource;                         // autowire the DataSource for building the connection with DB
+	
+    @Override
+    @Bean
+    public AuthenticationManager authenticationManagerBean() throws Exception {
+        return super.authenticationManagerBean();
+    }
+
+    @Override
+    @Bean
+    public UserDetailsService userDetailsServiceBean() throws Exception {
+        return super.userDetailsServiceBean();
+    }
+
+    @Override
+    protected void configure(AuthenticationManagerBuilder auth) throws Exception {
+        auth.jdbcAuthentication().dataSource(dataSource);  // specify Spring to use JDBC (DB) for client's authentication
+    }
+}
+```
