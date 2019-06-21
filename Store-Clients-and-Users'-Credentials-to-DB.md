@@ -7,6 +7,9 @@ For clients and users' credentials, you can store them into memory or database. 
    - [For users]()
 - [**Configure Spring to validate credentials with DB**]()
 - [**Encode password**]()
+- [**References**]()
+
+----
 
 ## Set dependencies
 For connecting the database, you need to set the dependencies for JDBC connections.
