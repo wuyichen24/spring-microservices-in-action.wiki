@@ -105,7 +105,7 @@ If you want to store credentials in DB and also validate clients and users with 
 
 ### For clients
 
-[**OAuth2Config.java**]
+[**OAuth2Config.java**]()
 ```java
 @Configuration
 public class OAuth2Config extends AuthorizationServerConfigurerAdapter {
