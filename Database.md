@@ -32,7 +32,7 @@
 
 | Column | Type | Properties |
 |---|---|---|
-| user_name | VARCHAR(100) | PRIMARY KEY |
+| username | VARCHAR(100) | PRIMARY KEY |
 | password | VARCHAR(100) |  |
 | enabled | boolean |  |
 
