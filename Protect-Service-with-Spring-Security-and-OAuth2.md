@@ -89,7 +89,7 @@ public class OAuth2Config extends AuthorizationServerConfigurerAdapter {
 ```
 
 ### Store in database
-(Need to do)
+See [Store Clients and Users' Credentials to DB](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Store-Clients-and-Users'-Credentials-to-DB)
 
 ---
 
@@ -130,7 +130,7 @@ public class WebSecurityConfigurer extends WebSecurityConfigurerAdapter {
 ````
 
 ### Store in database
-(Need to do)
+See [Store Clients and Users' Credentials to DB](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Store-Clients-and-Users'-Credentials-to-DB)
 
 ### Store in LDAP server
 (Need to do)
@@ -227,7 +227,7 @@ public class ResourceServerConfiguration extends ResourceServerConfigurerAdapter
 }
 ```
 
-### Give permissions to a group of users with certain role
+### Give permissions to a group of users with a certain role
 
 **ResourceServerConfiguration.java**
 ```java
