@@ -9,6 +9,9 @@ For clients and users' credentials, you can store them into memory or database. 
    - [For clients](#for-clients-1)
    - [For users](#for-users-1)
 - [**Encode password**]()
+   - [Select a password encoder]()
+   - [Set the password encoder]()
+   - [Get the encrypted password]()
 - [**References**]()
 
 ----
