@@ -12,7 +12,7 @@ For clients and users' credentials, you can store them into memory or database. 
    - [Select a password encoder](#select-a-password-encoder)
    - [Set the password encoder](#set-the-password-encoder)
    - [Get the encrypted password](#get-the-encrypted-password)
-- [**References**]()
+- [**References**](#references)
 
 ----
 
