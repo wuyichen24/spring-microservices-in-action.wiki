@@ -198,7 +198,7 @@ public class WebSecurityConfigurer extends WebSecurityConfigurerAdapter {
 }
 ```
 
-### Get encrypted passwords
+### Get the encrypted password
 In the database, you need to store the encrypted password based on the password encoder you chose. There are several ways to get the encrypted password:
 
 #### Way 1: Write a small program to generate the encrypted password
