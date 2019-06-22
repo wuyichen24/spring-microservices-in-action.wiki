@@ -47,6 +47,6 @@
 
 ----
 
-### Out-Of-Book Topics
+### Out-Of-Book Essentials
 - [Store Clients and Users' Credentials to DB](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Store-Clients-and-Users'-Credentials-to-DB)
 - [Build Runnable Jar](https://github.com/wuyichen24/spring-microservices-in-action/wiki/Build-Runnable-Jar)
