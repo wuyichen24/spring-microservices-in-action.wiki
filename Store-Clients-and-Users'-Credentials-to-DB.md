@@ -194,3 +194,28 @@ public class WebSecurityConfigurer extends WebSecurityConfigurerAdapter {
     }
 }
 ```
+
+### Get encrypted passwords
+In the database, you need to store the encrypted password based on the password encoder you chose. There are several ways to get the encrypted password:
+
+#### Way 1: Write a small program to generate the encrypted password
+You can create a Java class with the main function so that you can run it independently for generating the encrypted password.
+
+```java
+public class Run {
+    public static void main(String[] args) {
+        BCryptPasswordEncoder passwordEncoder   = new BCryptPasswordEncoder();
+        String                encryptedPassword = passwordEncoder.encode("password1");
+        System.out.println(encryptedPassword);
+    }
+}
+```
+
+#### Way 2: Use online password encryptor to generate the encrypted password
+You can use online tools to generate an encrypted password.
+
+| Encoder | Tool |
+|---|---|
+| BCryptPasswordEncoder | https://www.devglan.com/online-tools/bcrypt-hash-generator | 
+| Pbkdf2PasswordEncoder | https://8gwifi.org/pbkdf.jsp |
+| SCryptPasswordEncoder | https://8gwifi.org/scrypt.jsp | 
