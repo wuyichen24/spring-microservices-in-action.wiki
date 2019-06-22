@@ -8,10 +8,10 @@ For clients and users' credentials, you can store them into memory or database. 
 - [**Configure Spring to validate credentials with DB**](#configure-spring-to-validate-credentials-with-db)
    - [For clients](#for-clients-1)
    - [For users](#for-users-1)
-- [**Encode password**]()
-   - [Select a password encoder]()
-   - [Set the password encoder]()
-   - [Get the encrypted password]()
+- [**Encode password**](#encode-password)
+   - [Select a password encoder](#select-a-password-encoder)
+   - [Set the password encoder](#set-the-password-encoder)
+   - [Get the encrypted password](#get-the-encrypted-password)
 - [**References**]()
 
 ----
@@ -222,3 +222,18 @@ You can use online tools to generate an encrypted password.
 | BCryptPasswordEncoder | https://www.devglan.com/online-tools/bcrypt-hash-generator | 
 | Pbkdf2PasswordEncoder | https://8gwifi.org/pbkdf.jsp |
 | SCryptPasswordEncoder | https://8gwifi.org/scrypt.jsp | 
+
+#### Way 3: You can create an API endpoint to encrypt the password
+You can create an API endpoint to encrypt the password based on the password encoder you chose.
+
+#### Way 4: You can create an API endpoint for managing clients and users
+You can create an API endpoint for adding clients and users. Before inserting a new client or a user into the database, you can encrypt the password.
+
+---
+
+## References
+- [OAuth2.0 and Dynamic Client Registration](https://www.baeldung.com/spring-security-oauth-dynamic-client-registration)
+- [Set up an Authorization Server and Resource Server with JDBC backends](https://github.com/spring-projects/spring-security-oauth/tree/master/tests/annotation/jdbc)
+- [Spring Boot Security + REST + Basic Authentication](https://www.devglan.com/spring-security/spring-boot-security-rest-basic-authentication)
+- [How to add a client using JDBC for ClientDetailsServiceConfigurer in Spring?
+](https://stackoverflow.com/questions/35039656/how-to-add-a-client-using-jdbc-for-clientdetailsserviceconfigurer-in-spring)
