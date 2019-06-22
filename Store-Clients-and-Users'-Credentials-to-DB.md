@@ -160,3 +160,15 @@ public class WebSecurityConfigurer extends WebSecurityConfigurerAdapter {
     }
 }
 ```
+
+## Encode password
+Without password encoders, any password will be stored as plain text in the database, and it is not a good practice for security. Spring supports several types of password encoder so that any password can be stored as encrypted text in the database.
+
+There are several password encoders in Spring Security (Deprecated password encoders are not listed):
+
+| Package | Class | Description |
+|---|---|---|---|
+| org.springframework.security.crypto.bcrypt | [BCryptPasswordEncoder](https://docs.spring.io/spring-security/site/docs/4.2.12.RELEASE/apidocs/org/springframework/security/crypto/bcrypt/BCryptPasswordEncoder.html) | BCrypt strong hashing |
+| org.springframework.security.crypto.password | [Pbkdf2PasswordEncoder](https://docs.spring.io/spring-security/site/docs/4.2.12.RELEASE/apidocs/org/springframework/security/crypto/password/Pbkdf2PasswordEncoder.html) | PBKDF2 with a configurable number of iterations and a random 8-byte random salt value |
+| org.springframework.security.crypto.scrypt | [SCryptPasswordEncoder](https://docs.spring.io/spring-security/site/docs/4.2.12.RELEASE/apidocs/org/springframework/security/crypto/scrypt/SCryptPasswordEncoder.html) | SCrypt hashing |
+| org.springframework.security.crypto.password | [DelegatingPasswordEncoder](https://docs.spring.io/spring-security/site/docs/4.2.12.RELEASE/apidocs/org/springframework/security/crypto/password/DelegatingPasswordEncoder.html) | A password encoder that delegates to another PasswordEncoder based upon a prefixed identifier (format: `{password_encoder_name}encrypted_password)` |
