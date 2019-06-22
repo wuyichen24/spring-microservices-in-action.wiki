@@ -185,7 +185,9 @@ public class WebSecurityConfigurer extends WebSecurityConfigurerAdapter {
     private DataSource dataSource;
 	
     private BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();            // define password encoder
-	
+    
+    /* omit other lines */
+
     @Override
     protected void configure(AuthenticationManagerBuilder auth) throws Exception {
     	auth.jdbcAuthentication().dataSource(dataSource).passwordEncoder(passwordEncoder);  // set password encoder
