@@ -175,3 +175,20 @@ There are several password encoders in Spring Security (Deprecated password enco
 | org.springframework.security.crypto.password | [DelegatingPasswordEncoder](https://docs.spring.io/spring-security/site/docs/4.2.12.RELEASE/apidocs/org/springframework/security/crypto/password/DelegatingPasswordEncoder.html) | A password encoder that delegates to another PasswordEncoder based upon a prefixed identifier (format: `{password_encoder_name}encrypted_password`) |
 
 ### Set the password encoder
+You can set the password encoder for clients and users. This is an example of setting `BCryptPasswordEncoder` at user level.
+
+[**WebSecurityConfigurer.java**]()
+```java
+@Configuration
+public class WebSecurityConfigurer extends WebSecurityConfigurerAdapter {
+    @Autowired
+    private DataSource dataSource;
+	
+    private BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();            // define password encoder
+	
+    @Override
+    protected void configure(AuthenticationManagerBuilder auth) throws Exception {
+    	auth.jdbcAuthentication().dataSource(dataSource).passwordEncoder(passwordEncoder);  // set password encoder
+    }
+}
+```
