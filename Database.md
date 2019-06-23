@@ -26,26 +26,6 @@
 | contact_email | TEXT | |
 | contact_phone | TEXT | |
 
-### users
-- **Description**: Define users and their credentials.
-- **Owner**: Authentication Service.
-
-| Column | Type | Properties |
-|---|---|---|
-| username | VARCHAR(100) | PRIMARY KEY |
-| password | VARCHAR(100) |  |
-| enabled | boolean |  |
-
-### user_roles
-- **Description**: Define users' role.
-- **Owner**: Authentication Service.
-
-| Column | Type | Properties |
-|---|---|---|
-| user_role_id | SERIAL | PRIMARY KEY |
-| user_name | VARCHAR(100) |  | 
-| role | VARCHAR(100) |  |
-
 ### user_orgs
 - **Description**: Define each user belongs to which organization.
 - **Owner**: Authentication Service.
@@ -54,5 +34,42 @@
 |---|---|---|
 | organization_id | VARCHAR(100) |  |
 | user_name | VARCHAR(100) | PRIMARY KEY |
+
+### oauth_client_details
+- **Description**: Define clients and their credentials.
+- **Owner**: Authentication Service.
+
+| Column | Type | Properties |
+|---|---|---|
+| client_id | VARCHAR(256) | PRIMARY KEY |
+| resource_ids | VARCHAR(256) |  |
+| client_secret | VARCHAR(256) |  |
+| scope | VARCHAR(256) |  |
+| authorized_grant_types | VARCHAR(256) |  |
+| web_server_redirect_uri | VARCHAR(256) |  |
+| authorities | VARCHAR(256) |  |
+| access_token_validity | INTEGER |  |
+| refresh_token_validity | INTEGER |  |
+| additional_information | VARCHAR(4096) |  |
+| autoapprove | VARCHAR(256) |  |
+
+### users
+- **Description**: Define users and their credentials.
+- **Owner**: Authentication Service.
+
+| Column | Type | Properties |
+|---|---|---|
+| username | VARCHAR(256) | PRIMARY KEY |
+| password | VARCHAR(256) |  |
+| enabled | boolean |  |
+
+### authorities
+- **Description**: Define users' authority (role).
+- **Owner**: Authentication Service.
+
+| Column | Type | Properties |
+|---|---|---|
+| username | VARCHAR(256) |  |
+| authority | VARCHAR(256) |  |
 
 ### abtesting
