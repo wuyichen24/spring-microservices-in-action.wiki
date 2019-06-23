@@ -73,3 +73,12 @@
 | authority | VARCHAR(256) |  |
 
 ### abtesting
+- **Description**: Define alternate endpoints for different services.
+- **Owner**: Specialroutes Service.
+
+| Column | Type | Properties |
+|---|---|---|
+| service_name | VARCHAR(100) | PRIMARY KEY |
+| active | VARCHAR(1) |  |
+| endpoint | VARCHAR(100) |  |
+| weight | INTEGER |  |
