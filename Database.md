@@ -33,7 +33,7 @@
 | Column | Type | Properties |
 |---|---|---|
 | organization_id | VARCHAR(100) |  |
-| user_name | VARCHAR(100) | PRIMARY KEY |
+| username | VARCHAR(100) | PRIMARY KEY |
 
 ### oauth_client_details
 - **Description**: Define clients and their credentials.
