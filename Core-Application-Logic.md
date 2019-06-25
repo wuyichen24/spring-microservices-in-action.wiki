@@ -1,7 +1,7 @@
 ## Architecture
 ![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/core_application.png)
 
-## Application Logic
+## Application Logic (Cache-Aside Pattern)
 ### Licensing Service
 - **When a client makes a call to the licensing service for getting a license record associated with the organization record**:
    - If the client type is "**feign**", the licensing service will make a call to organization service for retrieving the organization record directly.
