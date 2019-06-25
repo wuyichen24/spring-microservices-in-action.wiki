@@ -18,6 +18,7 @@ Issue and validate access tokens.
 | **AS2** | GET | http://localhost:8901/auth/user | Retrieve the user information (by the access token) |
 
 ## Database Table(s)
+- oauth_client_details
 - users
-- user_roles
+- authorities
 - user_orgs
