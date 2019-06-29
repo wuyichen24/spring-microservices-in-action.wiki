@@ -50,6 +50,7 @@ Issue and validate access tokens and manage clients and users.
 - **URL**: http://localhost:8901/auth/client/{clientId}
 - **Method**: GET
 - **Parameters**
+   - clientId: The client ID for looking up.
 - **Headers**
 
 | KEY | VALUE |
@@ -121,7 +122,7 @@ Issue and validate access tokens and manage clients and users.
 - **URL**: http://localhost:8901/auth/client/{clientId}
 - **Method**: DELETE
 - **Parameters**
-   - clientId
+   - clientId: The client ID for identifying the record needs to be deleted.
 - **Headers**
 
 | KEY | VALUE |
@@ -135,7 +136,7 @@ Issue and validate access tokens and manage clients and users.
 - **URL**: http://localhost:8901/auth/user/{username}
 - **Method**: GET
 - **Parameters**
-   - username
+   - username: The username for looking up.
 - **Headers**
 
 | KEY | VALUE |
@@ -203,7 +204,7 @@ Issue and validate access tokens and manage clients and users.
 - **URL**: http://localhost:8901/auth/user/{username}
 - **Method**: DELETE
 - **Parameters**
-   - username
+   - username: The username for identifying the record needs to be deleted.
 - **Headers**
 
 | KEY | VALUE |
