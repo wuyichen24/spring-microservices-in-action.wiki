@@ -41,7 +41,11 @@ Manage (query, add, update, delete) license records.
       - feign: Feign client to call.
       - discovery: Use Spring DiscoveryClient with the Spring RestTemplate to call.
 - **Headers**
-   - "Authorization"="Bearer {accss_token}"
+
+| KEY | VALUE |
+|---|---|
+| Authorization | Bearer {access_token} |
+
 - **Body**
 - **Notes**:
    - This call will get the license record and also get an organization record, so it will trigger another call from the licensing service to the organization service.
@@ -54,7 +58,11 @@ Manage (query, add, update, delete) license records.
    - organizationId: The organization ID for looking up.
    - licenseId: The license ID for looking up.
 - **Headers**:
-   - "Content-Type"="application/json"
+
+| KEY | VALUE |
+|---|---|
+| Content-Type | application/json |
+
 - **Body** (example):
 ```json
 {
@@ -74,7 +82,11 @@ Manage (query, add, update, delete) license records.
 - **Method**: POST
 - **Parameters**:
 - **Headers**:
-   - "Content-Type"="application/json"
+
+| KEY | VALUE |
+|---|---|
+| Content-Type | application/json |
+
 - **Body** (example):
 ```json
 {
