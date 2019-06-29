@@ -69,6 +69,7 @@
 
 | Column | Type | Properties |
 |---|---|---|
+| id | SERIAL | PRIMARY KEY |
 | username | VARCHAR(256) |  |
 | authority | VARCHAR(256) |  |
 
