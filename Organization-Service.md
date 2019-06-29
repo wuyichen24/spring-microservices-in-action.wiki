@@ -15,7 +15,11 @@ Manage (query, add, update, delete) organization records.
 - **Parameters**: 
    - organizationId: The organization ID for looking up.
 - **Headers**
-   - "Authorization"="Bearer {access_token}"
+
+| KEY | VALUE |
+|---|---|
+| Authorization | Bearer {access_token} |
+
 - **Body**
 - **Notes**:
    - Because of the organization service is protected and only be accessible with the valid access token, you need to add a valid access token to the header of this call.
@@ -26,7 +30,12 @@ Manage (query, add, update, delete) organization records.
 - **Parameters**:
    - organizationId: The organization ID for looking up.
 - **Headers**
-   - "Authorization"="Bearer {access_token}"
+
+| KEY | VALUE |
+|---|---|
+| Authorization | Bearer {access_token} |
+| Content-Type | application/json |
+
 - **Body**
 ```json
 {
@@ -46,7 +55,12 @@ Manage (query, add, update, delete) organization records.
 - **Method**: POST
 - **Parameters**
 - **Headers**
-   - "Authorization"="Bearer {access_token}"
+
+| KEY | VALUE |
+|---|---|
+| Authorization | Bearer {access_token} |
+| Content-Type | application/json |
+
 - **Body**
 ```json
 {
@@ -68,7 +82,11 @@ Manage (query, add, update, delete) organization records.
 - **Parameters**
    - organizationId: The organization ID for identifying the record needs to be deleted.
 - **Headers**
-   - "Authorization"="Bearer {access_token}"
+
+| KEY | VALUE |
+|---|---|
+| Authorization | Bearer {access_token} |
+
 - **Body**
 - **Notes**:
    - Because of the organization service is protected and only be accessible with the valid access token, you need to add a valid access token to the header of this call.
