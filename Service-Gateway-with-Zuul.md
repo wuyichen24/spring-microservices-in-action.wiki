@@ -13,21 +13,21 @@ For building up a service gateway with Zuul, there are several topics:
 ---
 
 ## Enable Zuul server
-**build.gradle**
+[**build.gradle**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/server/smia-zuul-server/build.gradle)
 ```gradle
 dependencies {
     compile group: 'org.springframework.cloud', name: 'spring-cloud-starter-zuul', version: '1.4.4.RELEASE'
 }
 ```
 
-**application.yml**
+[**application.yml**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/server/smia-zuul-server/src/resources/application.yml)
 ```yml
 
 server:
   port: 5555                                         # Port for Zuul server
 ```
 
-**Application Bootstrap Class**
+[**ZuulServerApplication.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/server/smia-zuul-server/src/java/com/thoughtmechanix/zuulsvr/ZuulServerApplication.java)
 ```java
 @SpringBootApplication
 @EnableZuulProxy                                  // Enables the service to be a Zuul server
@@ -44,7 +44,7 @@ public class ZuulServerApplication {
 You can integrate the Zuul server with the Eureka server so that the Zuul server can use the Eureka server as the lookup reference of downstream services.
 ![](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/readme/pics/zuul_eureka_integration.png)
 
-**application.yml**
+[**application.yml**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/server/smia-zuul-server/src/resources/application.yml)
 ```yml
 eureka:                                              # Let Zuul server talk to Eureka server
   instance:
@@ -86,7 +86,7 @@ You can do several things by changing the configuration of the Zuul server:
 ### Customize routes to service
 You can customize the route to a service. For example
 
-**application.yml**
+[**application.yml**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/server/smia-zuul-server/src/resources/application.yml)
 ```yml
 zuul:
   routes:
@@ -100,7 +100,7 @@ http://localhost:5555/abcd/**
 ### Customize routes to URL endpoint
 You can customize the route to any URL endpoint. For example
 
-**application.yml**
+[**application.yml**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/server/smia-zuul-server/src/resources/application.yml)
 ```yml
 zuul:
   routes:
@@ -117,7 +117,7 @@ http://localhost:5555/abcd/**
 ### Customize routes to a group of URL endpoints
 You can manually configure Zuul to disable Ribbon integration with Eureka and then list the individual service instances that Ribbon will load balance against.
 
-**application.yml**
+[**application.yml**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/server/smia-zuul-server/src/resources/application.yml)
 ```yml
 zuul:
   routes:
