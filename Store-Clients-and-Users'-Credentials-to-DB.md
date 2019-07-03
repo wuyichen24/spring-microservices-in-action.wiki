@@ -19,7 +19,7 @@ For clients and users' credentials, you can store them into memory or database. 
 ## Set dependencies
 For connecting the database, you need to set the dependencies for JDBC connections.
 
-**build.gradle**
+[**build.gradle**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-authentication-service/build.gradle)
 ```gradle
 dependencies {
     compile group: 'org.springframework.boot',           name: 'spring-boot-starter-data-jpa', version: '1.5.0.RELEASE'
@@ -37,7 +37,7 @@ For storing clients' details, you need to create the following tables:
 
 You need to create the [`schema.sql`](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/authentication-service/src/resources/schema.sql) into the resources directory.
 
-**schema.sql**
+[**schema.sql**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-authentication-service/src/resources/schema.sql)
 ```sql
 CREATE TABLE oauth_client_details (
   client_id                VARCHAR(256) PRIMARY KEY,  -- the id of the client
@@ -56,7 +56,7 @@ CREATE TABLE oauth_client_details (
 
 You can also create client records when you start the authentication service, you can also insert new clients to the database when the service is running. For example
 
-**schema.sql**
+[**schema.sql**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-authentication-service/src/resources/schema.sql)
 ```sql
 INSERT INTO oauth_client_details
     (client_id, client_secret, scope, authorized_grant_types,
@@ -77,7 +77,7 @@ For storing users' details, you need to create the following tables:
 
 You can add the SQL statements in [`schema.sql`](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/authentication-service/src/resources/schema.sql) for creating those tables.
 
-**schema.sql**
+[**schema.sql**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-authentication-service/src/resources/schema.sql)
 ```sql
 CREATE TABLE users (
   username  VARCHAR(256)  NOT NULL  PRIMARY KEY,
@@ -93,7 +93,7 @@ CREATE TABLE authorities (
 
 You can also create user records with authorities when you start the authentication service, you can also insert new users and authorities to the database when the service is running. For example
 
-**schema.sql**
+[**schema.sql**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-authentication-service/src/resources/schema.sql)
 ```sql
 INSERT INTO users(username,password,enabled) VALUES ('john.carnell',    'password1', true);
 INSERT INTO users(username,password,enabled) VALUES ('william.woodward','password2', true);
@@ -110,7 +110,7 @@ If you want to store credentials in DB and also validate clients and users with 
 
 ### For clients
 
-[**OAuth2Config.java**]()
+[**OAuth2Config.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-authentication-service/src/java/com/thoughtmechanix/authentication/security/OAuth2Config.java)
 ```java
 @Configuration
 public class OAuth2Config extends AuthorizationServerConfigurerAdapter {
@@ -138,7 +138,7 @@ public class OAuth2Config extends AuthorizationServerConfigurerAdapter {
 
 ### For users
 
-[**WebSecurityConfigurer.java**]()
+[**WebSecurityConfigurer.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-authentication-service/src/java/com/thoughtmechanix/authentication/security/WebSecurityConfigurer.java)
 ```java
 @Configuration
 public class WebSecurityConfigurer extends WebSecurityConfigurerAdapter {
@@ -180,7 +180,7 @@ There are several password encoders in Spring Security (Deprecated password enco
 ### Set the password encoder
 You can set the password encoder for clients and users. This is an example of setting `BCryptPasswordEncoder` at user level.
 
-[**WebSecurityConfigurer.java**]()
+[**WebSecurityConfigurer.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-authentication-service/src/java/com/thoughtmechanix/authentication/security/WebSecurityConfigurer.java)
 ```java
 @Configuration
 public class WebSecurityConfigurer extends WebSecurityConfigurerAdapter {
