@@ -37,7 +37,7 @@ By default, Zipkin uses an in-memory data store for storing tracing data.
 ### Basic setting (for storing in memory)
 #### Set dependencies
 
-[**build.gradle**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/server/zipkin-server/build.gradle)
+[**build.gradle**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/server/smia-zipkin-server/build.gradle)
 ```gradle
 dependencies {
     compile group: 'io.zipkin.java',  name: 'zipkin-server',            version: '1.30.0'
@@ -47,7 +47,7 @@ dependencies {
 
 #### Set application bootstrap class
 
-[**ZipkinServerApplication.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/server/zipkin-server/src/java/com/thoughtmechanix/zipkinsvr/ZipkinServerApplication.java)
+[**ZipkinServerApplication.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/server/smia-zipkin-server/src/java/com/thoughtmechanix/zipkinsvr/ZipkinServerApplication.java)
 ```java
 @SpringBootApplication
 @EnableZipkinServer                // Start Spring Boot application as Zipkin server
@@ -78,7 +78,7 @@ There are several ways to send tracing data to Zipkin server:
 ### Basic setting (for sending by HTTP)
 #### Set dependencies
 
-[**build.gradle**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/server/zuul-server/build.gradle)
+[**build.gradle**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/server/smia-zuul-server/build.gradle)
 ```gradle
 dependencies {
     compile group: 'org.springframework.cloud', name: 'spring-cloud-starter-sleuth', version: '1.3.5.RELEASE'
@@ -89,7 +89,7 @@ dependencies {
 #### Set configuration
 You need to let the client service know where is the location of the Zipkin server.
 
-[**application.yml**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/server/zuul-server/src/resources/application.yml)
+[**application.yml**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/server/smia-zuul-server/src/resources/application.yml)
 ```yml
 spring:
   zipkin:
@@ -100,7 +100,7 @@ spring:
 By default, the client service will send tracing data to the Zipkin server by HTTP.
 But if `spring-cloud-starter-stream-kafka` is in the classpath of the client service (it needs to integrate with Kafka for other purposes), Spring will deem that you want to send tracing data by Kafka and the service will do so. If you still want to send tracing data by HTTP, you need to specify it in the application configuration explicitly by adding `zipkin.sender.type`. The possible values for that parameter can be `web`, `kafka` or `rabbit`. 
 
-[**bootstrap.yml**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/licensing-service/src/resources/bootstrap.yml)
+[**bootstrap.yml**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-licensing-service/src/resources/bootstrap.yml)
 ```yml
 spring:
   zipkin:
@@ -128,7 +128,7 @@ spring:
 
 #### Way 2: Replace the default `Sampler` class by the `AlwaysSampler` class
 
-[**Application.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/licensing-service/src/java/com/thoughtmechanix/licenses/Application.java)
+[**Application.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-licensing-service/src/java/com/thoughtmechanix/licenses/Application.java)
 ```java
 public class Application {
     @Bean
