@@ -14,7 +14,7 @@ Redis is an in-memory data structure project implementing a distributed, in-memo
 
 ## Set dependencies
 
-[**build.gradle**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/licensing-service/build.gradle)
+[**build.gradle**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-licensing-service/build.gradle)
 ```gradle
 dependencies {
     compile group: 'org.springframework.data', name: 'spring-data-redis', version: '1.8.4.RELEASE'
@@ -26,7 +26,7 @@ dependencies {
 ## Set configuration
 You need to add the configuration parameters for connecting Redis. Currently, the configuration of services/server has been centralized into the config server. So you need to add 2 more parameters into the configuration YAML file of the target service which needs to integrate with Redis.
 
-[**licensingservice.yml**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/server/config-server/src/resources/config/licensingservice/licensingservice.yml)
+[**licensingservice.yml**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/server/smia-config-server/src/resources/config/licensingservice/licensingservice.yml)
 ```yaml
 # Omit other parameters
 
@@ -36,7 +36,7 @@ redis.port: "6379"
 
 Also, you need to change the corresponding config class for loading those 2 new parameters into the service.
 
-[**ServiceConfig.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/licensing-service/src/java/com/thoughtmechanix/licenses/config/ServiceConfig.java)
+[**ServiceConfig.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-licensing-service/src/java/com/thoughtmechanix/licenses/config/ServiceConfig.java)
 ```java
 @Component
 public class ServiceConfig{
@@ -61,7 +61,7 @@ public class ServiceConfig{
 ## Build connection
 You need to add 2 bean methods in the application bootstrap class for building the connection with Redis.
 
-[**Application.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/licensing-service/src/java/com/thoughtmechanix/licenses/Application.java)
+[**Application.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-licensing-service/src/java/com/thoughtmechanix/licenses/Application.java)
 ```java
 @SpringBootApplication
 @RefreshScope
@@ -92,7 +92,7 @@ public class Application {
 ## Define and implement basic operations with Redis
 Like Spring Data JPA, you need to create an interface to define the basic operations with Redis.
 
-[**OrganizationRedisRepository.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/licensing-service/src/java/com/thoughtmechanix/licenses/repository/OrganizationRedisRepository.java)
+[**OrganizationRedisRepository.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-licensing-service/src/java/com/thoughtmechanix/licenses/repository/OrganizationRedisRepository.java)
 ```java
 public interface OrganizationRedisRepository {
     void saveOrganization(Organization org);      // Add a new organization record to Redis
@@ -103,7 +103,7 @@ public interface OrganizationRedisRepository {
 ```
 
 After that, you need to create a concrete class for implementing the basic operations defined in the interface.
-[**OrganizationRedisRepositoryImpl.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/licensing-service/src/java/com/thoughtmechanix/licenses/repository/OrganizationRedisRepositoryImpl.java)
+[**OrganizationRedisRepositoryImpl.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-licensing-service/src/java/com/thoughtmechanix/licenses/repository/OrganizationRedisRepositoryImpl.java)
 ```java
 @Repository
 public class OrganizationRedisRepositoryImpl implements OrganizationRedisRepository {
@@ -151,7 +151,7 @@ public class OrganizationRedisRepositoryImpl implements OrganizationRedisReposit
 ## Use the basic operations with Redis in your application
 After setting up the integration with Redis, you can use the interface of the Redis operations directly by using the `@Autowired` annotation.
 
-[**OrganizationRestTemplateClient**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/licensing-service/src/java/com/thoughtmechanix/licenses/clients/OrganizationRestTemplateClient.java)
+[**OrganizationRestTemplateClient**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-licensing-service/src/java/com/thoughtmechanix/licenses/clients/OrganizationRestTemplateClient.java)
 ```java
 @Component
 public class OrganizationRestTemplateClient {
