@@ -39,7 +39,7 @@ Kafka is a distributed system and uses Zookeeper to track the status of Kafka cl
 ## Set Up Message Producer
 ### Set dependencies
 
-[**build.gradle**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/organization-service/build.gradle)
+[**build.gradle**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-organization-service/build.gradle)
 ```gradle
 dependencies {
     compile group: 'org.springframework.cloud', name: 'spring-cloud-stream',               version: '1.3.3.RELEASE'
@@ -49,7 +49,7 @@ dependencies {
 
 ### Change the application configuration
 
-[**application.yml**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/organization-service/src/resources/application.yml)
+[**application.yml**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-organization-service/src/resources/application.yml)
 ```yaml
 spring:
   cloud:
@@ -66,7 +66,7 @@ spring:
 
 ### Change the application bootstrap class
 
-[**Application.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/organization-service/src/java/com/thoughtmechanix/organization/Application.java)
+[**Application.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-organization-service/src/java/com/thoughtmechanix/organization/Application.java)
 ```java
 @SpringBootApplication
 @EnableBinding(Source.class)    // Binds the application with the message broker
@@ -80,7 +80,7 @@ public class Application {
 
 ### Implement a class for publishing messages
 
-[**SimpleSourceBean.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/organization-service/src/java/com/thoughtmechanix/organization/events/source/SimpleSourceBean.java)
+[**SimpleSourceBean.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-organization-service/src/java/com/thoughtmechanix/organization/events/source/SimpleSourceBean.java)
 ```java
 @Component
 public class SimpleSourceBean {
@@ -96,6 +96,7 @@ public class SimpleSourceBean {
     public void publish(OrganizationChangeModel change){                       // The change object will be serialized into JSON and published
         source.output().send(MessageBuilder.withPayload(change).build());      // The source.output() will return a channel and allow you to call send() for sending a message
     }
+}
 ```
 
 ---
@@ -103,7 +104,7 @@ public class SimpleSourceBean {
 ## Set Up Message Consumer
 ### Set dependencies
 
-[**build.gradle**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/licensing-service/build.gradle)
+[**build.gradle**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-licensing-service/build.gradle)
 ```gradle
 dependencies {
     compile group: 'org.springframework.cloud', name: 'spring-cloud-stream',               version: '1.3.3.RELEASE'
@@ -113,7 +114,7 @@ dependencies {
 
 ### Change the application configuration
 
-[**application.yml**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/licensing-service/src/resources/application.yml)
+[**application.yml**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-licensing-service/src/resources/application.yml)
 ```yaml
 spring:
   cloud:
@@ -131,7 +132,7 @@ spring:
 ### Create corresponding POJO class for deserializing JSON from the message broker
 For deserializing the message in JSON from the message broker, the POJO class need to have a default constructor (the constructor with no input parameter). If you implement a constructor with parameters, it will suppress the default constructor created by the compiler automatically. In that case, you need to create the default constructor explicitly.
 
-[**OrganizationChangeModel.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/licensing-service/src/java/com/thoughtmechanix/licenses/events/models/OrganizationChangeModel.java)
+[**OrganizationChangeModel.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-licensing-service/src/java/com/thoughtmechanix/licenses/events/models/OrganizationChangeModel.java)
 ```java
 public class OrganizationChangeModel {
     public OrganizationChangeModel() {
@@ -147,7 +148,7 @@ Can not construct instance of xxx.OrganizationChangeModel: no suitable construct
 
 ### Implement a class for handling the deserialized Java object from the message in JSON
 
-[**OrganizationChangeHandler.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/licensing-service/src/java/com/thoughtmechanix/licenses/events/handlers/OrganizationChangeHandler.java)
+[**OrganizationChangeHandler.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-licensing-service/src/java/com/thoughtmechanix/licenses/events/handlers/OrganizationChangeHandler.java)
 ```java
 @EnableBinding(Sink.class)                  // Binds the class with the message broker by the default Spring Sink interface
 public class OrganizationChangeHandler {
