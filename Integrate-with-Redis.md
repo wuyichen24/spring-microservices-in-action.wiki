@@ -103,6 +103,7 @@ public interface OrganizationRedisRepository {
 ```
 
 After that, you need to create a concrete class for implementing the basic operations defined in the interface.
+
 [**OrganizationRedisRepositoryImpl.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-licensing-service/src/java/com/thoughtmechanix/licenses/repository/OrganizationRedisRepositoryImpl.java)
 ```java
 @Repository
