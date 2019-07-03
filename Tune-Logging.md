@@ -49,7 +49,7 @@ In the resources directory of your application, you can add the `logback-spring.
 
 This is the basic template for `logback-spring.xml`:
 
-**logback-spring.xml**
+[**logback-spring.xml**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/server/smia-eureka-server/src/resources/logback-spring.xml)
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
@@ -65,7 +65,7 @@ This is the basic template for `logback-spring.xml`:
 ### Output to console
 After adding the `logback-spring.xml` file, the default logging configuration of Spring Boot will be disabled partially and the logging information will not be outputted to console. You need to change the `logback-spring.xml` file for outputting the logging information to console.
 
-**logback-spring.xml**
+[**logback-spring.xml**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/server/smia-eureka-server/src/resources/logback-spring.xml)
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
@@ -114,7 +114,7 @@ This is the example for sending logging to Papertrail syslog endpoint:
 
 `syslog://logs6.papertrailapp.com:50395`
 
-**logback-spring.xml**
+[**logback-spring.xml**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/server/smia-eureka-server/src/resources/logback-spring.xml)
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
@@ -133,7 +133,7 @@ This is the example for sending logging to Papertrail syslog endpoint:
 ## Load parameters from application configuration (.yml or .properties) into logback-spring.xml
 You can use values in the application configuration (.yml or .properties) into logback-spring.xml.
 
-**logback-spring.xml**
+[**logback-spring.xml**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/server/smia-eureka-server/src/resources/logback-spring.xml)
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
