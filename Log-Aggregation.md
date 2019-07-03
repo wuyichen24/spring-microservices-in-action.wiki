@@ -56,7 +56,7 @@ There are 2 main log aggregation solutions:
 #### Option 1: Use UDP traffic
 If you set the type of the data input point as "UDP" in Splunk, you need to change the `logback-spring.xml` file under the resources directory like this:
 
-**logback-spring.xml**
+[**logback-spring.xml**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/server/smia-eureka-server/src/resources/logback-spring.xml)
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
