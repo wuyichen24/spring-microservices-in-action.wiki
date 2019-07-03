@@ -15,7 +15,7 @@ gradle -v
 ## Modify build.gradle
 The key point of modifying `build.gradle` is applying the gradle plugin `pring-boot-gradle-plugin`. With this plugin, you don't have to specify where is the class has the main function, that plugin will automatically figure out where it is.
 
-**build.gradle**
+[**build.gradle**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/build.gradle)
 ```gradle
 buildscript {
     repositories {
@@ -50,7 +50,7 @@ dependencies {
 
 If your project consists several sub-projects and each sub-project is a microservice. You need to apply the `spring-boot-gradle-plugin` to **sub-project level** rather **root project level**.
 
-**build.gradle**
+[**build.gradle**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/build.gradle)
 ```gradle
 buildscript {
     repositories {
