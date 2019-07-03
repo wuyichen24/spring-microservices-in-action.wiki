@@ -26,7 +26,7 @@ For protecting your services with Spring Security and OAuth2, you need to do sev
 ## Configure the authentication service
 ### Set dependencies
 
-**build.gradle**
+[**build.gradle**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-authentication-service/build.gradle)
 ```gradle
 dependencies {
     // Spring Security and OAuth2
@@ -43,7 +43,7 @@ dependencies {
 ### Change the application configuration
 After Spring Boot 1.5, the order of the OAuth2 resource filter has been changed. So you need to restore it to the original default value. Otherwise when you hit the URL: `http://localhost:8901/auth/user` to retrieve the user information, it will return a login page rather than the user information in JSON.
 
-**application.yml**
+[**application.yml**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-authentication-service/src/resources/application.yml)
 ```yml
 security:
   oauth2: 
@@ -60,7 +60,7 @@ For storing client application's credential, it can be stored in
 
 ### Store in memory
 
-**OAuth2Config.java**
+[**OAuth2Config.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-authentication-service/src/java/com/thoughtmechanix/authentication/security/OAuth2Config.java)
 ```java
 @Configuration
 public class OAuth2Config extends AuthorizationServerConfigurerAdapter {
@@ -101,7 +101,7 @@ For storing client users' credentials and roles, it can be stored in
 
 ### Store in memory
 
-**WebSecurityConfigurer.java**
+[**WebSecurityConfigurer.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-authentication-service/src/java/com/thoughtmechanix/authentication/security/WebSecurityConfigurer.java)
 ```java
 @Configuration
 public class WebSecurityConfigurer extends WebSecurityConfigurerAdapter {
@@ -172,7 +172,7 @@ In this example, we will use the organization service as a protected service.
 
 ### Set dependencies
 
-**build.gradle**
+[**build.gradle**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-organization-service/build.gradle)
 ```gradle
 dependencies {
     // Spring Security and OAuth2
@@ -184,7 +184,7 @@ dependencies {
 ### Change the application configuration
 You need to let the protected service know where is the authentication service which can validate the OAuth2 access token.
 
-**application.yml**
+[**application.yml**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-organization-service/src/resources/application.yml)
 ```yml
 security:
   oauth2:
@@ -194,7 +194,7 @@ security:
 
 ### Add the annotation to the bootstrap class
 
-**Application.java**
+[**Application.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-organization-service/src/java/com/thoughtmechanix/organization/Application.java)
 ```java
 @EnableResourceServer                           // Enable this service as the protected resource by OAuth2
 public class Application {
@@ -213,7 +213,7 @@ You can give permissions to:
 
 ### Give permissions to all authenticated users
 
-**ResourceServerConfiguration.java**
+[**ResourceServerConfiguration.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-organization-service/src/java/com/thoughtmechanix/organization/security/ResourceServerConfiguration.java)
 ```java
 @Configuration
 public class ResourceServerConfiguration extends ResourceServerConfigurerAdapter {
@@ -229,7 +229,7 @@ public class ResourceServerConfiguration extends ResourceServerConfigurerAdapter
 
 ### Give permissions to a group of users with a certain role
 
-**ResourceServerConfiguration.java**
+[**ResourceServerConfiguration.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-organization-service/src/java/com/thoughtmechanix/organization/security/ResourceServerConfiguration.java)
 ```java
 @Configuration
 public class ResourceServerConfiguration extends ResourceServerConfigurerAdapter {
