@@ -10,7 +10,8 @@ For improving resiliency, you need to utilize Netflix Hystrix and finish followi
 
 ## Set up Hystrix in Application Level
 Before implementing resiliency patterns, you need to enable Hystrix in application level.
-**build.gradle**
+
+[**build.gradle**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-licensing-service/build.gradle)
 ```gradle
 dependencies {
     compile group: 'org.springframework.cloud',  name: 'spring-cloud-starter-hystrix',  version: '1.4.4.RELEASE'
@@ -18,7 +19,7 @@ dependencies {
 }
 ```
 
-**Application Bootstrap Class**
+[**Application.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-licensing-service/src/java/com/thoughtmechanix/licenses/Application.java)
 ```java
 @SpringBootApplication
 @EnableCircuitBreaker        // Enable Hystrix for your service
@@ -60,7 +61,7 @@ public List<License> getLicensesByOrg(String organizationId) {
 ### Circuit Breaker between service and service
 You can annotate a function which calls another service with the `@HystrixCommand` annotation.
 
-**LicenseService.java**
+[**LicenseService.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-licensing-service/src/java/com/thoughtmechanix/licenses/services/LicenseService.java)
 ```java
 @HystrixCommand
 public Organization getOrganization (String organizationId) {
@@ -71,7 +72,7 @@ public Organization getOrganization (String organizationId) {
 ### Customize the time out of a circuit breaker
 The default time out of a circuit breaker is 1 second (1000 milliseconds). You can also customize it with the parameter in the `@HystrixCommand` annotation.
 
-**LicenseService.java**
+[**LicenseService.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-licensing-service/src/java/com/thoughtmechanix/licenses/services/LicenseService.java)
 ```java
 @HystrixCommand(
     commandProperties={@HystrixProperty(
@@ -91,7 +92,7 @@ _**Definition**_: When a service call fails, the alternative action will be exec
 
 You can add the fallbackMethod parameter into the `@HystrixCommand` annotation. The value of the fallbackMethod parameter is the name of the function for the fallback process.
 
-**LicenseService.java**
+[**LicenseService.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-licensing-service/src/java/com/thoughtmechanix/licenses/services/LicenseService.java)
 ```java
 @HystrixCommand(fallbackMethod = "buildFallbackLicenseList")              // the name of the function will be called if the call from Hystrix fails.
 public List<License> getLicensesByOrg(String organizationId) {
@@ -125,7 +126,7 @@ To achive the bulkhead, you need to add several parameters into the `@HystrixCom
       - Use the `queueSizeRejectionThreshold` attribute.
       - The `queueSizeRejectionThreshold` attribute can be set only if the `maxQueueSize > 0`.
 
-**LicenseService.java**
+[**LicenseService.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/service/smia-licensing-service/src/java/com/thoughtmechanix/licenses/services/LicenseService.java)
 ```java
 @HystrixCommand (threadPoolKey = "licenseByOrgThreadPool",              // define the unique name of the new thread pool
                  threadPoolProperties =
