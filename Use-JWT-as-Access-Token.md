@@ -22,7 +22,7 @@ For changing your authentication eco-system to use JWT token, you need to do sev
 ### Set dependencies
 Besides the Spring Security library and the OAuth2 library, the Spring Security JWT library needs to be added.
 
-**build.gradle**
+[**build.gradle**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/example/smia-authentication-service-jwt/build.gradle)
 ```gradle
 dependencies {
     // Spring Security and OAuth2
@@ -49,7 +49,7 @@ signing:
   key: 345345fsdfsf5345
 ```
 
-**authenticationservice.yml**
+[**authenticationservice.yml**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/server/smia-config-server/src/resources/config/authenticationservice/authenticationservice.yml)
 ```yml
 signing.key: "345345fsdfsf5345"
 ```
@@ -58,7 +58,7 @@ signing.key: "345345fsdfsf5345"
 
 ### Define the logic of creating, signing and translating JWT token
 
-**JWTTokenStoreConfig.java**
+[**JWTTokenStoreConfig.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/example/smia-authentication-service-jwt/src/java/com/thoughtmechanix/authentication/security/JWTTokenStoreConfig.java)
 ```java
 @Configuration
 public class JWTTokenStoreConfig {
@@ -124,7 +124,7 @@ public class JWTTokenStoreConfig {
 
 ### Hook the authentication service with the logic of JWT token
 
-**JWTOAuth2Config.java**
+[**JWTOAuth2Config.java**](https://github.com/wuyichen24/spring-microservices-in-action/blob/master/example/smia-authentication-service-jwt/src/java/com/thoughtmechanix/authentication/security/JWTOAuth2Config.java)
 ```java
 @Configuration
 public class JWTOAuth2Config extends AuthorizationServerConfigurerAdapter {
