@@ -1,0 +1,16 @@
+### Working Laptop
+- ZooKeeper
+   - Path: `/Users/wuyichen/zookeeper-3.4.14/bin`
+   - Commands
+      - Start: `sh zkServer.sh start`
+      - Stop: `sh zkServer.sh stop`
+- Kafka
+   - Path: `/Users/wuyichen/kafka_2.11-2.2.0/bin`
+   - Commands
+      - Start: `sh kafka-server-start.sh config/server.properties`
+      - Press Crtl+C
+- Redis
+   - Path: `/Users/wuyichen/redis-stable`
+   - Commands
+      - Start: `redis-server`
+      - Press Crtl+C
