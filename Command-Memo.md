@@ -1,4 +1,3 @@
-### Working Laptop
 - ZooKeeper
    - Path: `/Users/wuyichen/zookeeper-3.4.14/bin`
    - Commands
@@ -14,3 +13,5 @@
    - Commands
       - Start: `redis-server`
       - Press Crtl+C
+
+(Paths are same between home laptop and working laptop)
