@@ -9,6 +9,7 @@
    - Commands
       - Start: `sh kafka-server-start.sh ../config/server.properties`
       - Press Crtl+C
+   - Port: 9092
 - Redis
    - Path: `/Users/wuyichen/redis-stable`
    - Commands
