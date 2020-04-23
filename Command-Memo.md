@@ -7,7 +7,7 @@
 - Kafka
    - Path: `/Users/wuyichen/kafka_2.11-2.2.0/bin`
    - Commands
-      - Start: `sh kafka-server-start.sh config/server.properties`
+      - Start: `sh kafka-server-start.sh ../config/server.properties`
       - Press Crtl+C
 - Redis
    - Path: `/Users/wuyichen/redis-stable`
