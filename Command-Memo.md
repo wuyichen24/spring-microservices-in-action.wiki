@@ -3,6 +3,7 @@
    - Commands
       - Start: `sh zkServer.sh start`
       - Stop: `sh zkServer.sh stop`
+   - Port: 2181
 - Kafka
    - Path: `/Users/wuyichen/kafka_2.11-2.2.0/bin`
    - Commands
